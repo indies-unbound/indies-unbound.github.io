@@ -407,6 +407,8 @@
         comingSoon, comingLink: comingSoon ? comingLink : "",
         coverAttached: !!(comingSoon && coverInput?.files?.[0])
       };
+      const referral = ($("#f-referral")?.value || "").trim();
+      if (referral) entry.fellow_author_referral = referral;
       const subject = comingSoon
         ? `Indies Unbound — Coming Soon listing: ${entry.title} (${entry.authorName})`
         : `Indies Unbound — New listing: ${entry.title} (${entry.authorName})`;
