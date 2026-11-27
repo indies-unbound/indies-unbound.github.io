@@ -242,8 +242,7 @@
       amazonUS: v => !v.trim() || amazonOk(v, ".com") || "Use a 10-character ASIN or an amazon.com link (or leave blank).",
       cover: v => { try { const u = new URL(v.trim()); return /^https?:$/.test(u.protocol) || "Cover link must start with https://"; } catch (e) { return "Paste a full link to your cover image (https://…)."; } },
       email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Please enter a valid email so we can reach you.",
-      social: v => v.length <= 80 || "Keep your handle under 80 characters.",
-      agree: (v, el) => el.checked || "Please tick to confirm you'll share your link — that's what keeps it free for Year 1."
+      social: v => v.length <= 80 || "Keep your handle under 80 characters."
     };
     const check = el => {
       const fn = rules[el.name]; if (!fn) return true;
