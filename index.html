@@ -139,6 +139,7 @@
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_subject" id="join-subject" value="Indies Unbound — New listing">
       <input type="hidden" name="_next" id="join-next" value="https://indies-unbound.github.io/?submitted=join#join">
+      <input type="hidden" name="_autoresponse" value="Thanks for submitting your book to Indies Unbound! We've received your details and will add your listing within 24 hours, then email you when it's live. Know a fellow indie author who'd like a free spot? Pass the link along: https://indies-unbound.github.io/#join">
       <input type="hidden" name="listingDetails" id="join-details" value="">
       <input type="text" name="_honey" class="form__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="f-author">Author name *</label><input id="f-author" name="author" required maxlength="80" autocomplete="name"><small class="err"></small></div>
@@ -185,6 +186,7 @@
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_subject" id="update-subject" value="Indies Unbound — Listing update">
         <input type="hidden" name="_next" id="update-next" value="https://indies-unbound.github.io/?submitted=update#updateListing">
+        <input type="hidden" name="_autoresponse" value="Thanks — we've received your Indies Unbound listing update request and will get it updated within 24 hours.">
         <input type="hidden" name="whatNeedsUpdating" id="u-needs-summary" value="">
         <input type="hidden" name="updateDetails" id="update-details-summary" value="">
         <input type="text" name="_honey" class="form__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -192,6 +194,7 @@
         <p class="update-listing__lede">Tell us what changed — you can upload a new cover image directly below.</p>
         <div class="field"><label for="u-author">Author name *</label><input id="u-author" name="author" required maxlength="80" autocomplete="name"><small class="err"></small></div>
         <div class="field"><label for="u-title">Book title *</label><input id="u-title" name="title" required maxlength="140"><small class="err"></small></div>
+        <div class="field"><label for="u-email">Contact email *</label><input id="u-email" name="email" type="email" required autocomplete="email"><small class="err"></small></div>
         <div class="field field--full" id="u-needs-field">
           <span class="field__label" id="u-needs-label">What needs updating *</span>
           <div class="check-grid" role="group" aria-labelledby="u-needs-label">
@@ -241,8 +244,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=20261127e"></script>
-<script src="app.js?v=20261127e"></script>
+<script src="books.js?v=20261127f"></script>
+<script src="app.js?v=20261127f"></script>
 <script>
 (function () {
   var INVITE_URL = "https://indies-unbound.github.io/#join";

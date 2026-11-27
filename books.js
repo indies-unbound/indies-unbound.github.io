@@ -104,6 +104,41 @@ window.BOOKS = [
     blurb: "Discover the conspiracy before entering the aftermath. The standalone prequel to The Narrow Water and The Solen Trilogy."
   },
   {
+    slug: "the-narrow-water",
+    title: "The Narrow Water",
+    author: "richard-pidwell",
+    series: "The Solen Trilogy · Book 1",
+    genres: ["scifi", "thriller", "horror"],
+    subgenre: "British post-apocalyptic thriller",
+    ku: true,
+    asin: "B0HP76F9CD",
+    cover: "the-narrow-water",
+    featured: true,
+    blurb: `Previously published as The Narrow Water by Richard Pidwell.
+
+THE CURE WAS THE CAUSE.
+
+The ferries have stopped. The port of Dover has fallen silent. The last government broadcast cuts off mid-sentence. And some of the people vaccinated against a deadly outbreak are changing into something terrifying.
+
+Karen Ashworth spent twenty years at the border, trained to notice what others missed. Now she has only one priority: keep her sixteen-year-old son, Tyler, alive.
+
+On Archer’s Lane, clean water is running out. Medicine is scarce. Neighbours who once barely knew one another must learn to depend on each other as the world beyond their street collapses.
+
+Then the help begins to arrive.
+
+Water-filtration equipment when they desperately need it. Essential supplies. Medical supplies a desperately ill child needs.
+
+The supplies are real. They work. And with nowhere else to turn, the survivors cannot afford to refuse them.
+
+But something about the deliveries troubles Karen.
+
+The timing is too precise. The help seems to anticipate their needs. And as she pieces together what remains of the official records, she begins to suspect that someone knows far more about the survivors of Archer’s Lane than they should.
+
+The Narrow Water is Book One of The SOLEN Trilogy, a British post-apocalyptic thriller combining family survival, psychological horror and a chilling mystery about the true price of being saved.
+
+The help is keeping them alive. But what is it keeping them alive for?`
+  },
+  {
     slug: "the-static-bride",
     title: "The Static Bride",
     author: "richard-pidwell",

@@ -451,7 +451,8 @@
 
     const rules = {
       author: v => v.trim().length >= 2 || "Please add your author name.",
-      title: v => v.trim().length >= 1 || "Please add your book title."
+      title: v => v.trim().length >= 1 || "Please add your book title.",
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Please enter a valid email so we can reach you."
     };
     const needsField = $("#u-needs-field");
     const checkNeeds = () => {
@@ -476,7 +477,7 @@
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      const els = $$("#u-author, #u-title", form);
+      const els = $$("#u-author, #u-title, #u-email", form);
       const bad = els.filter(x => !check(x));
       const needsOk = checkNeeds();
       const coverOk = checkCover(coverInput);
@@ -499,6 +500,7 @@
         "",
         `Author: ${author}`,
         `Book title: ${title}`,
+        `Contact email: ${($("#u-email").value || "").trim()}`,
         "",
         "What needs updating:",
         ...needs.map(item => `- ${item}`),
