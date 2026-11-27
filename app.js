@@ -218,12 +218,103 @@
     catch (e) { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (_) {} ta.remove(); }
     toast(msg); return text;
   }
-  function openMailto(email, subject, body, statusEl, okMsg) {
-    const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    location.href = href;
-    statusEl.className = "form__status ok";
-    statusEl.innerHTML = `${okMsg} If nothing opened, <a href="${esc(href)}">tap here to try again</a> or email us at <button type="button" class="form__copy-email" data-email="${esc(email)}">${esc(email)}</button>.`;
-    statusEl.querySelector(".form__copy-email")?.addEventListener("click", () => copy(email, "Email address copied"));
+  /* FormSubmit: official docs support file attachments only on a native
+     multipart POST (enctype="multipart/form-data") to /you@email. The /ajax/
+     endpoint is documented for JSON/text fields only, not file uploads. */
+  const INBOX = CFG.submissionEmail || "richard-pidwell-books-899pry@mail.grokbot.com";
+  const FORMSUBMIT_AJAX = "https://formsubmit.co/ajax/" + INBOX;
+  const FORMSUBMIT_POST = "https://formsubmit.co/" + INBOX;
+  const MAX_COVER_BYTES = 5 * 1024 * 1024;
+  const COVER_TYPE_OK = { "image/png": 1, "image/jpeg": 1, "image/webp": 1 };
+  const COVER_EXT_OK = /\.(png|jpe?g|webp)$/i;
+
+  function showCopyableEmail(statusEl, message) {
+    statusEl.className = "form__status bad";
+    statusEl.innerHTML = `${message} You can email us at <button type="button" class="form__copy-email">${esc(INBOX)}</button>.`;
+    statusEl.querySelector(".form__copy-email")?.addEventListener("click", () => copy(INBOX, "Email address copied"));
+  }
+  function setSending(statusEl, btn, sending) {
+    if (btn) {
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.disabled = sending;
+      btn.textContent = sending ? "Sending…" : btn.dataset.label;
+    }
+    if (sending && statusEl) {
+      statusEl.className = "form__status";
+      statusEl.textContent = "Sending your request…";
+    }
+  }
+  function coverFileError(input) {
+    const file = input?.files?.[0];
+    if (!file) return "";
+    if (file.size > MAX_COVER_BYTES) return "Please keep the cover image under 5 MB.";
+    const typeOk = !file.type || COVER_TYPE_OK[file.type];
+    const extOk = COVER_EXT_OK.test(file.name || "");
+    if (!typeOk && !extOk) return "Please upload a PNG, JPG or WebP image.";
+    return "";
+  }
+  function checkCover(input) {
+    if (!input) return true;
+    const field = input.closest(".field");
+    const err = field?.querySelector(".err");
+    const msg = coverFileError(input);
+    const ok = !msg;
+    field?.classList.toggle("invalid", !ok);
+    if (err) err.textContent = msg;
+    input.setAttribute("aria-invalid", !ok);
+    return ok;
+  }
+  async function submitViaAjax(form, statusEl, btn, successMsg, onSuccess) {
+    setSending(statusEl, btn, true);
+    try {
+      const fd = new FormData(form);
+      fd.delete("attachment");
+      const r = await fetch(FORMSUBMIT_AJAX, { method: "POST", headers: { Accept: "application/json" }, body: fd });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || data.success === "false" || data.success === false) throw new Error(data.message || String(r.status));
+      statusEl.className = "form__status ok";
+      statusEl.textContent = successMsg;
+      form.reset();
+      onSuccess?.();
+    } catch (err) {
+      showCopyableEmail(statusEl, "Sorry — the form didn't send just now.");
+    } finally {
+      setSending(statusEl, btn, false);
+    }
+  }
+  function submitViaNativePost(form, nextUrl) {
+    const next = form.querySelector('input[name="_next"]');
+    if (next) next.value = nextUrl;
+    form.action = FORMSUBMIT_POST;
+    form.method = "POST";
+    form.setAttribute("enctype", "multipart/form-data");
+    HTMLFormElement.prototype.submit.call(form);
+  }
+  function initSubmittedBanner() {
+    const submitted = new URLSearchParams(location.search).get("submitted");
+    if (submitted !== "join" && submitted !== "update") return;
+    if (submitted === "update") {
+      const panel = $("#updateListing");
+      const status = $("#updateFormStatus");
+      if (panel) panel.open = true;
+      if (status) {
+        status.className = "form__status ok";
+        status.textContent = "Thank you — your update request is in. We'll email you once the listing is updated.";
+      }
+      requestAnimationFrame(() => (panel || $("#join"))?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    } else {
+      const status = $("#formStatus");
+      if (status) {
+        status.className = "form__status ok";
+        status.textContent = "Thank you! Your listing is in — we'll email you within 48 hours.";
+      }
+      requestAnimationFrame(() => $("#join")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete("submitted");
+      history.replaceState({}, "", url.pathname + url.search + url.hash);
+    } catch (e) { /* ignore */ }
   }
 
   /* ---------- join form ---------- */
@@ -263,6 +354,10 @@
       amazon.required = !soon;
       if (amazonLabel) amazonLabel.textContent = soon ? AMAZON_LABEL_OPTIONAL : AMAZON_LABEL_REQUIRED;
       if (comingSoonBox) comingSoonBox.hidden = !soon;
+      if (!soon) {
+        const cover = $("#f-cover");
+        if (cover) { cover.value = ""; checkCover(cover); }
+      }
       const field = amazon.closest(".field");
       if (soon && !amazon.value.trim()) {
         field.classList.remove("invalid");
@@ -280,49 +375,58 @@
     form.addEventListener("input", e => { if (e.target.closest(".field.invalid")) check(e.target); });
     form.addEventListener("change", e => { if (e.target.type === "checkbox" || e.target.tagName === "SELECT") check(e.target); });
 
+    const coverInput = $("#f-cover");
+    coverInput?.addEventListener("change", () => checkCover(coverInput));
+
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const els = $$("input,select,textarea", form).filter(x => rules[x.name]);
       const bad = els.filter(x => !check(x));
+      const comingSoon = $("#f-coming-soon").checked;
+      if (!comingSoon && coverInput) { coverInput.value = ""; }
+      const coverOk = comingSoon ? checkCover(coverInput) : true;
       const status = $("#formStatus");
-      if (bad.length) { status.className = "form__status bad"; status.textContent = `Nearly there — ${bad.length} field${bad.length > 1 ? "s need" : " needs"} a look.`; bad[0].focus(); return; }
-      const d = Object.fromEntries(new FormData(form));
-      const comingSoon = !!d.comingSoon;
-      const comingLink = (d.comingLink || "").trim();
-      const asin = asinFrom(d.amazon || "") || "";
-      const entry = {
-        slug: slugify(d.title), title: d.title.trim(), author: slugify(d.author), authorName: d.author.trim(),
-        genres: d.genre ? [d.genre] : [], ku: !!d.ku, asin, amazonLink: (d.amazon || "").trim(),
-        blurb: (d.blurb || "").trim(), email: d.email.trim(), social: (d.social || "").trim(), referredBy: d.referredBy || "",
-        comingSoon, comingLink: comingSoon ? comingLink : ""
-      };
-      const bodyParts = [];
-      if (comingSoon) {
-        bodyParts.push("[Attach your cover image to this email before pressing Send]", "", "Status: Coming soon (not on Amazon yet)");
-        if (comingLink) bodyParts.push(`Pre-order / author link: ${comingLink}`);
-        bodyParts.push("");
-      }
-      bodyParts.push("NEW INDIES UNBOUND LISTING", "", JSON.stringify(entry, null, 2));
-      const body = bodyParts.join("\n");
-      const subject = comingSoon
-        ? `Indies Unbound — Coming Soon listing: ${entry.title} (${entry.authorName})`
-        : "Indies Unbound listing: " + entry.title;
-      $(".submission-preview")?.remove();
-      if (CFG.submissionEndpoint) {
-        try {
-          const r = await fetch(CFG.submissionEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(entry) });
-          if (!r.ok) throw new Error(r.status);
-          status.className = "form__status ok"; status.textContent = "Thank you! Your listing is in — we'll email you within 48 hours."; form.reset(); updateShare(); syncComingSoon(); return;
-        } catch (err) { /* fall through to manual */ }
-      }
-      if (CFG.submissionEmail) {
-        openMailto(CFG.submissionEmail, subject, body, status, "Opening your email app with your listing ready to send…");
+      const btn = form.querySelector('button[type="submit"]');
+      if (bad.length || !coverOk) {
+        const n = bad.length + (coverOk ? 0 : 1);
+        status.className = "form__status bad";
+        status.textContent = `Nearly there — ${n} field${n > 1 ? "s need" : " needs"} a look.`;
+        (bad[0] || coverInput)?.focus();
         return;
       }
-      await copy(body, "Listing details copied");
-      status.className = "form__status ok";
-      status.textContent = "All valid! Online submissions open very soon — your listing details are copied below, ready to send.";
-      form.querySelector(".form__actions").insertAdjacentHTML("afterend", `<pre class="submission-preview" aria-label="Your listing details">${esc(body)}</pre>`);
+      const comingLink = ($("#f-coming-link")?.value || "").trim();
+      const amazonVal = ($("#f-amazon").value || "").trim();
+      const title = $("#f-title").value.trim();
+      const authorName = $("#f-author").value.trim();
+      const entry = {
+        slug: slugify(title), title, author: slugify(authorName), authorName,
+        genres: $("#f-genre").value ? [$("#f-genre").value] : [], ku: $("#f-ku").checked,
+        asin: asinFrom(amazonVal) || "", amazonLink: amazonVal,
+        blurb: ($("#f-blurb").value || "").trim(), email: $("#f-email").value.trim(),
+        social: ($("#f-social").value || "").trim(), referredBy: $("#f-ref").value || "",
+        comingSoon, comingLink: comingSoon ? comingLink : "",
+        coverAttached: !!(comingSoon && coverInput?.files?.[0])
+      };
+      const subject = comingSoon
+        ? `Indies Unbound — Coming Soon listing: ${entry.title} (${entry.authorName})`
+        : `Indies Unbound — New listing: ${entry.title} (${entry.authorName})`;
+      const detailsParts = ["NEW INDIES UNBOUND LISTING"];
+      if (comingSoon) detailsParts.push("Status: Coming soon (not on Amazon yet)");
+      if (comingSoon && comingLink) detailsParts.push(`Pre-order / author link: ${comingLink}`);
+      detailsParts.push("", JSON.stringify(entry, null, 2));
+      const details = detailsParts.join("\n");
+      const subjectEl = $("#join-subject");
+      const detailsEl = $("#join-details");
+      if (subjectEl) subjectEl.value = subject;
+      if (detailsEl) detailsEl.value = details;
+      $(".submission-preview")?.remove();
+      const hasFile = !!(comingSoon && coverInput?.files?.[0]);
+      if (hasFile) {
+        setSending(status, btn, true);
+        submitViaNativePost(form, `${baseUrl()}?submitted=join#join`);
+        return;
+      }
+      await submitViaAjax(form, status, btn, "Thank you! Your listing is in — we'll email you within 48 hours.", () => { updateShare(); syncComingSoon(); });
     });
   }
 
@@ -330,13 +434,17 @@
   function initUpdateForm() {
     const form = $("#updateForm"), panel = $("#updateListing");
     if (!form || !panel) return;
-    const openIfHash = () => { if (location.hash === "#updateListing") panel.open = true; };
+    const openUpdatePanel = () => {
+      panel.open = true;
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const openIfHash = () => { if (location.hash === "#updateListing") openUpdatePanel(); };
     openIfHash();
     window.addEventListener("hashchange", openIfHash);
     document.addEventListener("click", e => {
       const a = e.target.closest('a[href="#updateListing"]');
       if (!a) return;
-      panel.open = true;
+      openUpdatePanel();
     });
 
     const rules = {
@@ -361,17 +469,22 @@
     form.addEventListener("input", e => { if (e.target.closest(".field.invalid") && rules[e.target.name]) check(e.target); });
     form.addEventListener("change", e => { if (e.target.name === "needs") checkNeeds(); });
 
-    form.addEventListener("submit", e => {
+    const coverInput = $("#u-cover");
+    coverInput?.addEventListener("change", () => checkCover(coverInput));
+
+    form.addEventListener("submit", async e => {
       e.preventDefault();
       const els = $$("#u-author, #u-title", form);
       const bad = els.filter(x => !check(x));
       const needsOk = checkNeeds();
+      const coverOk = checkCover(coverInput);
       const status = $("#updateFormStatus");
-      if (bad.length || !needsOk) {
-        const n = bad.length + (needsOk ? 0 : 1);
+      const btn = form.querySelector('button[type="submit"]');
+      if (bad.length || !needsOk || !coverOk) {
+        const n = bad.length + (needsOk ? 0 : 1) + (coverOk ? 0 : 1);
         status.className = "form__status bad";
         status.textContent = `Nearly there — ${n} field${n > 1 ? "s need" : " needs"} a look.`;
-        (bad[0] || needsField.querySelector("input"))?.focus();
+        (bad[0] || (!needsOk && needsField.querySelector("input")) || coverInput)?.focus();
         return;
       }
       const author = $("#u-author").value.trim();
@@ -391,19 +504,27 @@
         "Details:",
         details || "(none given — please pull the latest cover or blurb from Amazon if a new cover or updated blurb was requested)",
         "",
+        coverInput?.files?.[0] ? `Cover image attached: ${coverInput.files[0].name}` : "No cover image attached.",
+        "",
         "—"
       ].join("\n");
-      if (CFG.submissionEmail) {
-        openMailto(CFG.submissionEmail, subject, body, status, "Opening your email app with your update request ready to send…");
+      const subjectEl = $("#update-subject");
+      const needsSummary = $("#u-needs-summary");
+      const detailsEl = $("#update-details-summary");
+      if (subjectEl) subjectEl.value = subject;
+      if (needsSummary) needsSummary.value = needs.join(", ");
+      if (detailsEl) detailsEl.value = body;
+      const hasFile = !!coverInput?.files?.[0];
+      if (hasFile) {
+        setSending(status, btn, true);
+        submitViaNativePost(form, `${baseUrl()}?submitted=update#updateListing`);
         return;
       }
-      copy(body, "Update request copied");
-      status.className = "form__status ok";
-      status.textContent = "Your update request is copied — paste it into an email to us.";
+      await submitViaAjax(form, status, btn, "Thank you — your update request is in. We'll email you once the listing is updated.", () => {});
     });
   }
 
   /* ---------- boot ---------- */
   $("#year").textContent = new Date().getFullYear();
-  initReferral(); renderStats(); renderSpotlight(); renderPills(); renderShelves(); initFilters(); initForm(); initUpdateForm(); initModal();
+  initReferral(); renderStats(); renderSpotlight(); renderPills(); renderShelves(); initFilters(); initForm(); initUpdateForm(); initSubmittedBanner(); initModal();
 })();

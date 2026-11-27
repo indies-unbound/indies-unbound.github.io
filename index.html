@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261127c">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -134,14 +134,25 @@
       </div>
     </div>
     <div class="join__forms">
-    <form class="form" id="joinForm" novalidate>
+    <form class="form" id="joinForm" action="https://formsubmit.co/richard-pidwell-books-899pry@mail.grokbot.com" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" id="join-subject" value="Indies Unbound — New listing">
+      <input type="hidden" name="_next" id="join-next" value="https://indies-unbound.github.io/?submitted=join#join">
+      <input type="hidden" name="listingDetails" id="join-details" value="">
+      <input type="text" name="_honey" class="form__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="f-author">Author name *</label><input id="f-author" name="author" required maxlength="80" autocomplete="name"><small class="err"></small></div>
       <div class="field"><label for="f-title">Book title *</label><input id="f-title" name="title" required maxlength="140"><small class="err"></small></div>
       <div class="field field--check field--full"><label><input type="checkbox" id="f-coming-soon" name="comingSoon"> This book is Coming Soon (not on Amazon yet)</label></div>
       <div class="field field--full"><label for="f-amazon">Amazon link or ASIN (UK, US, or any store) *</label><input id="f-amazon" name="amazon" required placeholder="https://amazon.com/dp/… or https://amazon.co.uk/dp/… or B0XXXXXXXX"><small class="err"></small></div>
       <div class="coming-soon-box" id="comingSoonBox" hidden>
         <div class="field"><label for="f-coming-link">Author website, newsletter or pre-order link (optional)</label><input id="f-coming-link" name="comingLink" placeholder="https://… (where readers can follow you or pre-order)" maxlength="300"></div>
-        <p class="coming-soon-box__note">Cover image: please attach your cover image to the email that opens before pressing Send (static web forms can't attach files automatically).</p>
+        <div class="field field--file">
+          <label for="f-cover">Upload cover image (optional, PNG/JPG/WebP up to 5 MB)</label>
+          <input id="f-cover" type="file" name="attachment" accept="image/png,image/jpeg,image/webp">
+          <p class="coming-soon-box__note">Upload your cover straight here (JPG, PNG or WebP) — or leave blank and email it later.</p>
+          <small class="err"></small>
+        </div>
       </div>
       <div class="field"><label for="f-email">Contact email *</label><input id="f-email" name="email" type="email" required autocomplete="email"><small class="err"></small></div>
       <div class="field"><label for="f-genre">Genre shelf (optional)</label><select id="f-genre" name="genre"><option value="">Choose a shelf (or leave blank)…</option></select><small class="err"></small></div>
@@ -157,9 +168,16 @@
 
     <details class="update-listing" id="updateListing">
       <summary class="update-listing__toggle">Already listed? Request a cover, blurb or link update</summary>
-      <form class="form form--update" id="updateForm" novalidate>
+      <form class="form form--update" id="updateForm" action="https://formsubmit.co/richard-pidwell-books-899pry@mail.grokbot.com" method="POST" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" id="update-subject" value="Indies Unbound — Listing update">
+        <input type="hidden" name="_next" id="update-next" value="https://indies-unbound.github.io/?submitted=update#updateListing">
+        <input type="hidden" name="whatNeedsUpdating" id="u-needs-summary" value="">
+        <input type="hidden" name="updateDetails" id="update-details-summary" value="">
+        <input type="text" name="_honey" class="form__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <h3 class="update-listing__heading">Update an existing listing</h3>
-        <p class="update-listing__lede">Tell us what changed and we'll update your shelf. You can attach a new cover image to the email that opens.</p>
+        <p class="update-listing__lede">Tell us what changed — you can upload a new cover image directly below.</p>
         <div class="field"><label for="u-author">Author name *</label><input id="u-author" name="author" required maxlength="80" autocomplete="name"><small class="err"></small></div>
         <div class="field"><label for="u-title">Book title *</label><input id="u-title" name="title" required maxlength="140"><small class="err"></small></div>
         <div class="field field--full" id="u-needs-field">
@@ -173,7 +191,12 @@
           </div>
           <small class="err"></small>
         </div>
-        <div class="field field--full"><label for="u-details">Details (optional)</label><textarea id="u-details" name="details" rows="4" maxlength="1500" placeholder="Paste your new blurb/link, or tell us to pull the updated cover from Amazon. You can also attach a new cover image to the email that opens."></textarea></div>
+        <div class="field field--full"><label for="u-details">Details (optional)</label><textarea id="u-details" name="details" rows="4" maxlength="1500" placeholder="Paste your new blurb or link, or tell us to pull the updated cover from Amazon."></textarea></div>
+        <div class="field field--full field--file">
+          <label for="u-cover">Upload new cover image (optional, PNG/JPG/WebP up to 5 MB)</label>
+          <input id="u-cover" type="file" name="attachment" accept="image/png,image/jpeg,image/webp">
+          <small class="err"></small>
+        </div>
         <div class="form__actions field--full">
           <button class="btn btn--gold" type="submit">Send update request</button>
           <p class="form__status" id="updateFormStatus" role="status" aria-live="polite"></p>
@@ -206,8 +229,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js"></script>
-<script src="app.js"></script>
+<script src="books.js?v=20261127c"></script>
+<script src="app.js?v=20261127c"></script>
   <script data-goatcounter="https://indies-unbound.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
