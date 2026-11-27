@@ -222,7 +222,7 @@
   /* ---------- join form ---------- */
   const ASIN_RE = /^[A-Z0-9]{10}$/i;
   const asinFrom = v => { v = v.trim(); if (ASIN_RE.test(v)) return v.toUpperCase(); const m = v.match(/\/(?:dp|gp\/product|d)\/([A-Z0-9]{10})/i); return m ? m[1].toUpperCase() : null; };
-  const amazonOk = (v, tld) => { if (ASIN_RE.test(v.trim())) return true; try { const u = new URL(v.trim()); return /(^|\.)amazon\./i.test(u.hostname) && (!tld || u.hostname.endsWith(tld)) && !!asinFrom(v); } catch (e) { return false; } };
+  const amazonOk = v => { const t = v.trim(); if (!t) return false; if (ASIN_RE.test(t)) return true; try { const u = new URL(/^https?:\/\//i.test(t) ? t : "https://" + t); return /(^|\.)amazon\./i.test(u.hostname) || /^(a\.co|amzn\.(to|eu))$/i.test(u.hostname); } catch (e) { return false; } };
   const slugify = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
 
   function initForm() {
@@ -236,11 +236,7 @@
     const rules = {
       author: v => v.trim().length >= 2 || "Please add your author name.",
       title: v => v.trim().length >= 1 || "Please add your book title.",
-      genre: v => !!v || "Pick the shelf your book fits best.",
-      blurb: v => v.trim().length >= 40 || "Your blurb needs at least 40 characters — this is what sells the book!",
-      amazonUK: v => amazonOk(v, ".co.uk") || "Add a 10-character ASIN (e.g. B0XXXXXXXX) or an amazon.co.uk link.",
-      amazonUS: v => !v.trim() || amazonOk(v, ".com") || "Use a 10-character ASIN or an amazon.com link (or leave blank).",
-      cover: v => { try { const u = new URL(v.trim()); return /^https?:$/.test(u.protocol) || "Cover link must start with https://"; } catch (e) { return "Paste a full link to your cover image (https://…)."; } },
+      amazon: v => amazonOk(v) || "Paste any Amazon link (UK, US, a.co, amzn.to) or a 10-character ASIN.",
       email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Please enter a valid email so we can reach you.",
       social: v => v.length <= 80 || "Keep your handle under 80 characters."
     };
@@ -261,11 +257,11 @@
       const status = $("#formStatus");
       if (bad.length) { status.className = "form__status bad"; status.textContent = `Nearly there — ${bad.length} field${bad.length > 1 ? "s need" : " needs"} a look.`; bad[0].focus(); return; }
       const d = Object.fromEntries(new FormData(form));
-      const uk = asinFrom(d.amazonUK), us = d.amazonUS ? asinFrom(d.amazonUS) : uk;
+      const asin = asinFrom(d.amazon) || "";
       const entry = {
         slug: slugify(d.title), title: d.title.trim(), author: slugify(d.author), authorName: d.author.trim(),
-        genres: [d.genre], ku: !!d.ku, asin: uk, asinUS: us !== uk ? us : undefined, coverUrl: d.cover.trim(),
-        blurb: d.blurb.trim(), email: d.email.trim(), social: d.social.trim(), referredBy: d.referredBy || ""
+        genres: d.genre ? [d.genre] : [], ku: !!d.ku, asin, amazonLink: d.amazon.trim(),
+        blurb: (d.blurb || "").trim(), email: d.email.trim(), social: (d.social || "").trim(), referredBy: d.referredBy || ""
       };
       const body = `NEW INDIES UNBOUND LISTING\n\n${JSON.stringify(entry, null, 2)}`;
       $(".submission-preview")?.remove();
