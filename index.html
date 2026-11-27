@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261127c">
+<link rel="stylesheet" href="styles.css?v=20261127d">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -156,7 +156,7 @@
       </div>
       <div class="field"><label for="f-email">Contact email *</label><input id="f-email" name="email" type="email" required autocomplete="email"><small class="err"></small></div>
       <div class="field"><label for="f-genre">Genre shelf (optional)</label><select id="f-genre" name="genre"><option value="">Choose a shelf (or leave blank)…</option></select><small class="err"></small></div>
-      <div class="field field--full"><label for="f-blurb">Blurb (optional — leave blank and we'll pull your cover &amp; blurb from Amazon) <span class="count" id="blurbCount">0 / 900</span></label><textarea id="f-blurb" name="blurb" rows="3" maxlength="900" placeholder="Optional — we can grab your cover and blurb straight from your Amazon page."></textarea><small class="err"></small></div>
+      <div class="field field--full"><label for="f-blurb">Blurb (optional — leave blank and we'll pull your cover &amp; blurb from Amazon) <span class="count" id="blurbCount">0 / 3000</span></label><textarea id="f-blurb" name="blurb" rows="3" maxlength="3000" placeholder="Optional — we can grab your cover and blurb straight from your Amazon page."></textarea><small class="err"></small></div>
       <div class="field field--full"><label for="f-social">Social handle (optional)</label><input id="f-social" name="social" placeholder="@yourname on X, Facebook, Instagram, Substack…" maxlength="80"><small class="err"></small></div>
       <div class="field field--check field--full"><label><input type="checkbox" id="f-ku" name="ku"> My book is in Kindle Unlimited</label></div>
       <input type="hidden" name="referredBy" id="f-ref">
@@ -191,7 +191,7 @@
           </div>
           <small class="err"></small>
         </div>
-        <div class="field field--full"><label for="u-details">Details (optional)</label><textarea id="u-details" name="details" rows="4" maxlength="1500" placeholder="Paste your new blurb or link, or tell us to pull the updated cover from Amazon."></textarea></div>
+        <div class="field field--full"><label for="u-details">Details (optional)</label><textarea id="u-details" name="details" rows="4" maxlength="3000" placeholder="Paste your new blurb or link, or tell us to pull the updated cover from Amazon."></textarea></div>
         <div class="field field--full field--file">
           <label for="u-cover">Upload new cover image (optional, PNG/JPG/WebP up to 5 MB)</label>
           <input id="u-cover" type="file" name="attachment" accept="image/png,image/jpeg,image/webp">
@@ -229,8 +229,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=20261127c"></script>
-<script src="app.js?v=20261127c"></script>
+<script src="books.js?v=20261127d"></script>
+<script src="app.js?v=20261127d"></script>
   <script data-goatcounter="https://indies-unbound.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -112,8 +112,48 @@ window.BOOKS = [
     subgenre: "Occult horror",
     ku: false,
     asin: "B0HCM9GL3D",
-    cover: "the-static-bride",
+    cover: "the-static-bride-v2",
     featured: true,
-    blurb: "A waterlogged VHS tape rehearses a wedding that hasn't happened yet. Mara Wren is the bride. She has never worn the veil. She has never met the groom."
+    blurb: `Some vows are recorded before you speak them.
+
+In 1983, a wedding was recorded in a village that no longer appears on any map.
+
+More than forty years later, the bride finally sees the tape.
+
+Deep beneath Whitehall, the Office of Dead Letters holds the things the Crown cannot safely destroy.
+
+Archivist Mara Wren has survived seven years by following one rule: Never agree to anything you don't understand.
+
+Then an unregistered crate arrives.
+
+Inside is a wet VHS cassette labelled:
+
+BRIDE SERVICE — GREEN HOLLOW — 1983.
+
+Before Mara can play it, a disconnected monitor flickers to life.
+
+On the screen, she watches herself walking down the aisle towards a man she has never met.
+
+She has never visited Green Hollow. Never worn the veil. Never agreed to marry anyone.
+
+Then the groom steps out of the screen.
+
+His name is Rowan ap Vale, a knight bound by the ancient laws of the Briar Court. He insists the wedding was never completed.
+
+But something is determined to finish it.
+
+Screens begin showing moments that haven't happened. Official records identify Mara as the bride. And every attempt to refuse the ceremony becomes further proof that she has already agreed.
+
+Green Hollow has been erased from history.
+
+The wedding hasn't.
+
+To escape, Mara must uncover what really happened in 1983. But the only man who might help her is the groom himself — and she cannot know whether he's trying to save her or lead her back to the altar.
+
+Because the Bride Service doesn't need her permission.
+
+It only needs a record that says she gave it.
+
+The Static Bride is a British occult horror novel of cursed recordings, impossible bargains, dark fae secrets and a wedding that refuses to stay in the past.`
   }
 ];

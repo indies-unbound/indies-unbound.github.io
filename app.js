@@ -329,7 +329,7 @@
     $("#payBox").innerHTML = `<p><strong style="color:var(--gold2)">Founding Authors: Free for Year 1.</strong> No card, no payment details. We're keeping it free while founding authors build reader traffic together.</p><p style="margin:0">After Year 1 it's £15/year — only if you choose to stay.${CFG.renewalLink ? ` <a href="${esc(CFG.renewalLink)}" target="_blank" rel="noopener" style="color:var(--gold)">Renewal details →</a>` : ""}</p>`;
     const updateShare = () => { const n = slugify($("#f-author").value) || "your-name"; $("#shareExample").textContent = `${baseUrl()}?ref=${n}`; };
     updateShare(); $("#f-author").addEventListener("input", updateShare);
-    $("#f-blurb").addEventListener("input", e => $("#blurbCount").textContent = `${e.target.value.length} / 900`);
+    $("#f-blurb").addEventListener("input", e => $("#blurbCount").textContent = `${e.target.value.length} / 3000`);
 
     const rules = {
       author: v => v.trim().length >= 2 || "Please add your author name.",
