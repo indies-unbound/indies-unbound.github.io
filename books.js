@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
   renewalLink: "",
   // TODO(Richard): optional. An email address for submissions (opens the
   // visitor's email app), or a form endpoint URL (e.g. Formspree) for POST.
-  submissionEmail: "",
+  submissionEmail: "richard-pidwell-books-899pry@mail.grokbot.com",
   submissionEndpoint: ""
 };
 
