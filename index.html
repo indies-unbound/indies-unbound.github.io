@@ -133,6 +133,7 @@
         <code id="shareExample"></code>
       </div>
     </div>
+    <div class="join__forms">
     <form class="form" id="joinForm" novalidate>
       <div class="field"><label for="f-author">Author name *</label><input id="f-author" name="author" required maxlength="80" autocomplete="name"><small class="err"></small></div>
       <div class="field"><label for="f-title">Book title *</label><input id="f-title" name="title" required maxlength="140"><small class="err"></small></div>
@@ -148,6 +149,33 @@
         <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       </div>
     </form>
+
+    <details class="update-listing" id="updateListing">
+      <summary class="update-listing__toggle">Already listed? Request a cover, blurb or link update</summary>
+      <form class="form form--update" id="updateForm" novalidate>
+        <h3 class="update-listing__heading">Update an existing listing</h3>
+        <p class="update-listing__lede">Tell us what changed and we'll update your shelf. You can attach a new cover image to the email that opens.</p>
+        <div class="field"><label for="u-author">Author name *</label><input id="u-author" name="author" required maxlength="80" autocomplete="name"><small class="err"></small></div>
+        <div class="field"><label for="u-title">Book title *</label><input id="u-title" name="title" required maxlength="140"><small class="err"></small></div>
+        <div class="field field--full" id="u-needs-field">
+          <span class="field__label" id="u-needs-label">What needs updating *</span>
+          <div class="check-grid" role="group" aria-labelledby="u-needs-label">
+            <label><input type="checkbox" name="needs" value="New cover"> New cover</label>
+            <label><input type="checkbox" name="needs" value="Updated blurb"> Updated blurb</label>
+            <label><input type="checkbox" name="needs" value="Amazon / website / social link"> Amazon / website / social link</label>
+            <label><input type="checkbox" name="needs" value="Genre / KU status"> Genre / KU status</label>
+            <label><input type="checkbox" name="needs" value="Other"> Other</label>
+          </div>
+          <small class="err"></small>
+        </div>
+        <div class="field field--full"><label for="u-details">Details (optional)</label><textarea id="u-details" name="details" rows="4" maxlength="1500" placeholder="Paste your new blurb/link, or tell us to pull the updated cover from Amazon. You can also attach a new cover image to the email that opens."></textarea></div>
+        <div class="form__actions field--full">
+          <button class="btn btn--gold" type="submit">Send update request</button>
+          <p class="form__status" id="updateFormStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </details>
+    </div>
   </section>
 </main>
 
@@ -157,7 +185,7 @@
       <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand__word">Indies <em>Unbound</em></span></a>
       <p class="footer__note">A community-powered indie bookshop. Free for readers, forever — no ads, no cookies, no personal details collected. Amazon links go straight to the author's listing.</p>
     </div>
-    <div class="footer__links"><a href="#genres">Shelves</a><a href="#how">How it works</a><a href="#join">Join</a></div>
+    <div class="footer__links"><a href="#genres">Shelves</a><a href="#how">How it works</a><a href="#join">Join</a><a href="#updateListing">Already listed? Request a cover, blurb or link update</a></div>
     <div class="ref-badge" id="refBadge" hidden></div>
   </div>
   <p class="footer__copy">© <span id="year"></span> Indies Unbound · Books &amp; covers © their authors.</p>

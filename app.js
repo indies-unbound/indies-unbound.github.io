@@ -218,6 +218,13 @@
     catch (e) { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (_) {} ta.remove(); }
     toast(msg); return text;
   }
+  function openMailto(email, subject, body, statusEl, okMsg) {
+    const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    location.href = href;
+    statusEl.className = "form__status ok";
+    statusEl.innerHTML = `${okMsg} If nothing opened, <a href="${esc(href)}">tap here to try again</a> or email us at <button type="button" class="form__copy-email" data-email="${esc(email)}">${esc(email)}</button>.`;
+    statusEl.querySelector(".form__copy-email")?.addEventListener("click", () => copy(email, "Email address copied"));
+  }
 
   /* ---------- join form ---------- */
   const ASIN_RE = /^[A-Z0-9]{10}$/i;
@@ -273,8 +280,8 @@
         } catch (err) { /* fall through to manual */ }
       }
       if (CFG.submissionEmail) {
-        location.href = `mailto:${CFG.submissionEmail}?subject=${encodeURIComponent("Indies Unbound listing: " + entry.title)}&body=${encodeURIComponent(body)}`;
-        status.className = "form__status ok"; status.textContent = "Opening your email app with your listing ready to send…"; return;
+        openMailto(CFG.submissionEmail, "Indies Unbound listing: " + entry.title, body, status, "Opening your email app with your listing ready to send…");
+        return;
       }
       await copy(body, "Listing details copied");
       status.className = "form__status ok";
@@ -283,7 +290,84 @@
     });
   }
 
+  /* ---------- listing update form ---------- */
+  function initUpdateForm() {
+    const form = $("#updateForm"), panel = $("#updateListing");
+    if (!form || !panel) return;
+    const openIfHash = () => { if (location.hash === "#updateListing") panel.open = true; };
+    openIfHash();
+    window.addEventListener("hashchange", openIfHash);
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href="#updateListing"]');
+      if (!a) return;
+      panel.open = true;
+    });
+
+    const rules = {
+      author: v => v.trim().length >= 2 || "Please add your author name.",
+      title: v => v.trim().length >= 1 || "Please add your book title."
+    };
+    const needsField = $("#u-needs-field");
+    const checkNeeds = () => {
+      const ok = $$("input[name=needs]:checked", form).length > 0;
+      needsField.classList.toggle("invalid", !ok);
+      const err = needsField.querySelector(".err");
+      if (err) err.textContent = ok ? "" : "Choose at least one thing to update.";
+      return ok;
+    };
+    const check = el => {
+      const fn = rules[el.name]; if (!fn) return true;
+      const r = fn(el.value), field = el.closest(".field"), err = field.querySelector(".err");
+      const ok = r === true; field.classList.toggle("invalid", !ok); if (err) err.textContent = ok ? "" : r;
+      el.setAttribute("aria-invalid", !ok); return ok;
+    };
+    form.addEventListener("blur", e => { if (rules[e.target.name] && e.target.value) check(e.target); }, true);
+    form.addEventListener("input", e => { if (e.target.closest(".field.invalid") && rules[e.target.name]) check(e.target); });
+    form.addEventListener("change", e => { if (e.target.name === "needs") checkNeeds(); });
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const els = $$("#u-author, #u-title", form);
+      const bad = els.filter(x => !check(x));
+      const needsOk = checkNeeds();
+      const status = $("#updateFormStatus");
+      if (bad.length || !needsOk) {
+        const n = bad.length + (needsOk ? 0 : 1);
+        status.className = "form__status bad";
+        status.textContent = `Nearly there — ${n} field${n > 1 ? "s need" : " needs"} a look.`;
+        (bad[0] || needsField.querySelector("input"))?.focus();
+        return;
+      }
+      const author = $("#u-author").value.trim();
+      const title = $("#u-title").value.trim();
+      const needs = $$("input[name=needs]:checked", form).map(x => x.value);
+      const details = ($("#u-details").value || "").trim();
+      const subject = `Indies Unbound — Listing update: ${title} (${author})`;
+      const body = [
+        "LISTING UPDATE REQUEST — Indies Unbound",
+        "",
+        `Author: ${author}`,
+        `Book title: ${title}`,
+        "",
+        "What needs updating:",
+        ...needs.map(item => `- ${item}`),
+        "",
+        "Details:",
+        details || "(none given — please pull the latest cover or blurb from Amazon if a new cover or updated blurb was requested)",
+        "",
+        "—"
+      ].join("\n");
+      if (CFG.submissionEmail) {
+        openMailto(CFG.submissionEmail, subject, body, status, "Opening your email app with your update request ready to send…");
+        return;
+      }
+      copy(body, "Update request copied");
+      status.className = "form__status ok";
+      status.textContent = "Your update request is copied — paste it into an email to us.";
+    });
+  }
+
   /* ---------- boot ---------- */
   $("#year").textContent = new Date().getFullYear();
-  initReferral(); renderStats(); renderSpotlight(); renderPills(); renderShelves(); initFilters(); initForm(); initModal();
+  initReferral(); renderStats(); renderSpotlight(); renderPills(); renderShelves(); initFilters(); initForm(); initUpdateForm(); initModal();
 })();
