@@ -155,5 +155,95 @@ Because the Bride Service doesn't need her permission.
 It only needs a record that says she gave it.
 
 The Static Bride is a British occult horror novel of cursed recordings, impossible bargains, dark fae secrets and a wedding that refuses to stay in the past.`
+  },
+  {
+    slug: "mindscript",
+    title: "Mindscript",
+    author: "richard-pidwell",
+    series: "Mindscript",
+    genres: ["horror", "thriller"],
+    subgenre: "Psychological horror thriller",
+    ku: true,
+    asin: "B0GJPSQYKQ",
+    cover: "mindscript",
+    featured: true,
+    blurb: `You’re already reading. That’s how it starts.
+
+The book has no author. Nina’s name is already inside.
+
+Nina Kade finds a black paperback among donations at a flood shelter. Its cover bears a strange title, stamped in dull silver:
+
+ATTEMPT ONE: CLEAN NARRATIVE.
+
+The first page is dedicated to her. The next pages recount conversations she's just had. Then the book describes her younger sibling, Sol, reaching into the donation box.
+
+Sol reaches in.
+
+They pull out a cassette tape.
+
+A new sentence appears, letter by letter:
+
+If you keep reading, I can keep writing.
+
+Soon the book stops recording their lives. It starts deciding what happens next.
+
+A mother forgets her own son's name. A janitor's closet opens onto a corridor that shouldn't exist.
+
+Sol has been sober for eleven months. Nina has only just begun to believe her sibling might be safe.
+
+Now the book knows exactly what Nina stands to lose.
+
+Every attempt to protect Sol gives the story another way to use her. And the harder Nina fights, the less she can tell whether she's resisting the book — or doing exactly what it wants.
+
+Then the warning appears:
+
+READ, OR LOSE THEM.
+
+Nina snaps the book shut.
+
+Across the shelter, a child begins to cry.
+
+Their mouth is open, but no sound comes out.
+
+The crying continues.
+
+The child looks straight at Nina.
+
+When they speak, the voice isn't their own.
+
+“Read.”`
+  },
+  {
+    slug: "the-grammar-of-attention",
+    title: "The Grammar of Attention",
+    author: "richard-pidwell",
+    series: "Mindscript · Prequel",
+    genres: ["horror", "thriller"],
+    subgenre: "Psychological horror thriller",
+    ku: true,
+    asin: "B0GY64Q34N",
+    cover: "the-grammar-of-attention",
+    featured: true,
+    blurb: `Edmund Vane writes in his dead wife’s notebook because grief needs somewhere to go.
+
+Then the notebook answers in his own handwriting.
+
+For forty-three years, Edmund taught his students that language leads to truth. After his wife’s death, he begins a private manuscript in the notebook she left behind—part mourning ritual, part academic discipline, part desperate attempt to keep her voice from disappearing.
+
+At first, the changes are small.
+
+A sentence repairs itself. A word is struck through in ink Edmund does not own. A footnote appears, revealing something he never confessed. Soon, the manuscript is anticipating him: his memories, his omissions, the small cowardices grief refuses to bury.
+
+Edmund tells himself it is exhaustion. Madness. A scholar’s mind collapsing under the weight of its own vocabulary.
+
+But the manuscript is not mistaken.
+
+It knows what he loved.
+It knows what he refused to say.
+And it is learning that grief makes people easy to read.
+
+Before Mindscript, there was the book that should not have existed.
+
+A standalone prequel to Mindscript for readers of cursed-book horror, haunted manuscript fiction, literary psychological horror, academic dread, supernatural suspense, and grief-haunted stories about language, memory, and obsession.`
   }
 ];
