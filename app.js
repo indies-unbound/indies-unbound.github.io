@@ -243,7 +243,7 @@
     const rules = {
       author: v => v.trim().length >= 2 || "Please add your author name.",
       title: v => v.trim().length >= 1 || "Please add your book title.",
-      amazon: v => amazonOk(v) || "Paste any Amazon link (UK, US, a.co, amzn.to) or a 10-character ASIN.",
+      amazon: v => !v.trim() ? ($("#f-coming-soon").checked || "Paste any Amazon link (UK, US, a.co, amzn.to) or a 10-character ASIN.") : (amazonOk(v) || "Paste any Amazon link (UK, US, a.co, amzn.to) or a 10-character ASIN."),
       email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Please enter a valid email so we can reach you.",
       social: v => v.length <= 80 || "Keep your handle under 80 characters."
     };
@@ -253,6 +253,29 @@
       const ok = r === true; field.classList.toggle("invalid", !ok); if (err) err.textContent = ok ? "" : r;
       el.setAttribute("aria-invalid", !ok); return ok;
     };
+    const amazonLabel = form.querySelector('label[for="f-amazon"]');
+    const comingSoonBox = $("#comingSoonBox");
+    const AMAZON_LABEL_REQUIRED = "Amazon link or ASIN (UK, US, or any store) *";
+    const AMAZON_LABEL_OPTIONAL = "Amazon link or ASIN (optional — not on Amazon yet)";
+    const syncComingSoon = () => {
+      const soon = $("#f-coming-soon").checked;
+      const amazon = $("#f-amazon");
+      amazon.required = !soon;
+      if (amazonLabel) amazonLabel.textContent = soon ? AMAZON_LABEL_OPTIONAL : AMAZON_LABEL_REQUIRED;
+      if (comingSoonBox) comingSoonBox.hidden = !soon;
+      const field = amazon.closest(".field");
+      if (soon && !amazon.value.trim()) {
+        field.classList.remove("invalid");
+        const err = field.querySelector(".err");
+        if (err) err.textContent = "";
+        amazon.removeAttribute("aria-invalid");
+      } else if (!soon && field.classList.contains("invalid")) {
+        check(amazon);
+      }
+    };
+    $("#f-coming-soon").addEventListener("change", syncComingSoon);
+    syncComingSoon();
+
     form.addEventListener("blur", e => { if (rules[e.target.name] && e.target.value) check(e.target); }, true);
     form.addEventListener("input", e => { if (e.target.closest(".field.invalid")) check(e.target); });
     form.addEventListener("change", e => { if (e.target.type === "checkbox" || e.target.tagName === "SELECT") check(e.target); });
@@ -264,23 +287,36 @@
       const status = $("#formStatus");
       if (bad.length) { status.className = "form__status bad"; status.textContent = `Nearly there — ${bad.length} field${bad.length > 1 ? "s need" : " needs"} a look.`; bad[0].focus(); return; }
       const d = Object.fromEntries(new FormData(form));
-      const asin = asinFrom(d.amazon) || "";
+      const comingSoon = !!d.comingSoon;
+      const comingLink = (d.comingLink || "").trim();
+      const asin = asinFrom(d.amazon || "") || "";
       const entry = {
         slug: slugify(d.title), title: d.title.trim(), author: slugify(d.author), authorName: d.author.trim(),
-        genres: d.genre ? [d.genre] : [], ku: !!d.ku, asin, amazonLink: d.amazon.trim(),
-        blurb: (d.blurb || "").trim(), email: d.email.trim(), social: (d.social || "").trim(), referredBy: d.referredBy || ""
+        genres: d.genre ? [d.genre] : [], ku: !!d.ku, asin, amazonLink: (d.amazon || "").trim(),
+        blurb: (d.blurb || "").trim(), email: d.email.trim(), social: (d.social || "").trim(), referredBy: d.referredBy || "",
+        comingSoon, comingLink: comingSoon ? comingLink : ""
       };
-      const body = `NEW INDIES UNBOUND LISTING\n\n${JSON.stringify(entry, null, 2)}`;
+      const bodyParts = [];
+      if (comingSoon) {
+        bodyParts.push("[Attach your cover image to this email before pressing Send]", "", "Status: Coming soon (not on Amazon yet)");
+        if (comingLink) bodyParts.push(`Pre-order / author link: ${comingLink}`);
+        bodyParts.push("");
+      }
+      bodyParts.push("NEW INDIES UNBOUND LISTING", "", JSON.stringify(entry, null, 2));
+      const body = bodyParts.join("\n");
+      const subject = comingSoon
+        ? `Indies Unbound — Coming Soon listing: ${entry.title} (${entry.authorName})`
+        : "Indies Unbound listing: " + entry.title;
       $(".submission-preview")?.remove();
       if (CFG.submissionEndpoint) {
         try {
           const r = await fetch(CFG.submissionEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(entry) });
           if (!r.ok) throw new Error(r.status);
-          status.className = "form__status ok"; status.textContent = "Thank you! Your listing is in — we'll email you within 48 hours."; form.reset(); updateShare(); return;
+          status.className = "form__status ok"; status.textContent = "Thank you! Your listing is in — we'll email you within 48 hours."; form.reset(); updateShare(); syncComingSoon(); return;
         } catch (err) { /* fall through to manual */ }
       }
       if (CFG.submissionEmail) {
-        openMailto(CFG.submissionEmail, "Indies Unbound listing: " + entry.title, body, status, "Opening your email app with your listing ready to send…");
+        openMailto(CFG.submissionEmail, subject, body, status, "Opening your email app with your listing ready to send…");
         return;
       }
       await copy(body, "Listing details copied");

@@ -137,7 +137,12 @@
     <form class="form" id="joinForm" novalidate>
       <div class="field"><label for="f-author">Author name *</label><input id="f-author" name="author" required maxlength="80" autocomplete="name"><small class="err"></small></div>
       <div class="field"><label for="f-title">Book title *</label><input id="f-title" name="title" required maxlength="140"><small class="err"></small></div>
+      <div class="field field--check field--full"><label><input type="checkbox" id="f-coming-soon" name="comingSoon"> This book is Coming Soon (not on Amazon yet)</label></div>
       <div class="field field--full"><label for="f-amazon">Amazon link or ASIN (UK, US, or any store) *</label><input id="f-amazon" name="amazon" required placeholder="https://amazon.com/dp/… or https://amazon.co.uk/dp/… or B0XXXXXXXX"><small class="err"></small></div>
+      <div class="coming-soon-box" id="comingSoonBox" hidden>
+        <div class="field"><label for="f-coming-link">Author website, newsletter or pre-order link (optional)</label><input id="f-coming-link" name="comingLink" placeholder="https://… (where readers can follow you or pre-order)" maxlength="300"></div>
+        <p class="coming-soon-box__note">Cover image: please attach your cover image to the email that opens before pressing Send (static web forms can't attach files automatically).</p>
+      </div>
       <div class="field"><label for="f-email">Contact email *</label><input id="f-email" name="email" type="email" required autocomplete="email"><small class="err"></small></div>
       <div class="field"><label for="f-genre">Genre shelf (optional)</label><select id="f-genre" name="genre"><option value="">Choose a shelf (or leave blank)…</option></select><small class="err"></small></div>
       <div class="field field--full"><label for="f-blurb">Blurb (optional — leave blank and we'll pull your cover &amp; blurb from Amazon) <span class="count" id="blurbCount">0 / 900</span></label><textarea id="f-blurb" name="blurb" rows="3" maxlength="900" placeholder="Optional — we can grab your cover and blurb straight from your Amazon page."></textarea><small class="err"></small></div>

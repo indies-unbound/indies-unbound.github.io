@@ -188,6 +188,10 @@ section{position:relative;z-index:2}
 .err{color:#ff8f8f;font-size:.78rem;min-height:0}
 .field--check label{font-weight:500;color:var(--muted);justify-content:flex-start;gap:10px;align-items:flex-start;cursor:pointer}
 .field--check input{width:18px;height:18px;accent-color:var(--gold);margin-top:2px;flex:none;padding:0}
+.coming-soon-box{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:16px;border:1px dashed var(--line2);background:rgba(232,184,109,.06)}
+.coming-soon-box[hidden]{display:none}
+.coming-soon-box .field{margin:0}
+.coming-soon-box__note{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
 .form__actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .form__status{margin:0;font-size:.9rem;color:var(--muted);flex:1;min-width:180px}
 .form__status.ok{color:var(--emerald)}
