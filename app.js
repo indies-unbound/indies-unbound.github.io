@@ -1,0 +1,294 @@
+(() => {
+  "use strict";
+  const CFG = window.SITE_CONFIG, GENRES = window.GENRES, BOOKS = window.BOOKS, AUTHORS = window.AUTHORS;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const genreOf = k => GENRES.find(g => g.key === k);
+  const authorOf = b => AUTHORS[b.author] || { name: b.author };
+  const baseUrl = () => location.origin + location.pathname;
+  const state = { genre: "all", q: "", ku: false };
+
+  /* ---------- referral tracking ---------- */
+  const REF_KEY = "iu_ref";
+  function initReferral() {
+    const params = new URLSearchParams(location.search);
+    const raw = params.get("ref");
+    if (raw) {
+      const slug = raw.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
+      if (slug) {
+        try { localStorage.setItem(REF_KEY, JSON.stringify({ slug, firstSeen: new Date().toISOString(), landing: location.pathname + location.hash })); } catch (e) { /* storage blocked */ }
+      }
+    }
+    let ref = null;
+    try { ref = JSON.parse(localStorage.getItem(REF_KEY) || "null"); } catch (e) { ref = null; }
+    if (ref && ref.slug) {
+      const name = AUTHORS[ref.slug]?.name || ref.slug.split("-").map(w => w[0]?.toUpperCase() + w.slice(1)).join(" ");
+      const badge = $("#refBadge");
+      badge.innerHTML = `Referred by <b>${esc(name)}</b> · thanks for sharing`;
+      badge.hidden = false;
+      $("#f-ref").value = ref.slug;
+      console.info("[Indies Unbound] referral recorded:", ref);
+    }
+  }
+
+  /* ---------- covers ---------- */
+  const coverHTML = (b, sizes = "(max-width:640px) 45vw, 220px") =>
+    `<picture><source type="image/webp" srcset="assets/covers/${esc(b.cover)}.webp"><img src="assets/covers/${esc(b.cover)}.jpg" alt="Cover of ${esc(b.title)} by ${esc(authorOf(b).name)}" width="600" height="900" loading="lazy" decoding="async" sizes="${sizes}"></picture>`;
+  const badgesHTML = (b, full) => [
+    b.ku ? `<span class="badge badge--ku" title="Kindle Unlimited"><span class="lg">Kindle Unlimited</span><span class="sm">KU</span></span>` : "",
+    b.comingSoon ? `<span class="badge badge--soon">Coming soon</span>` : "",
+    full && authorOf(b).founder ? `<span class="badge badge--founder">Founding author</span>` : ""
+  ].join("");
+
+  /* ---------- hero ---------- */
+  function renderStats() {
+    const authors = new Set(BOOKS.map(b => b.author)).size;
+    const open = GENRES.filter(g => !BOOKS.some(b => b.genres.includes(g.key))).length;
+    $("#heroStats").innerHTML = [
+      [BOOKS.length, "Founding titles"], [GENRES.length, "Genre shelves"], [authors, authors === 1 ? "Founding author" : "Authors"],
+      ["£0", "For readers"]
+    ].map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("") + (open ? "" : "");
+  }
+
+  let spotIdx = 0, spotTimer = null;
+  const featured = BOOKS.filter(b => b.featured);
+  function renderSpotlight() {
+    const stage = $("#spotlightStage");
+    stage.innerHTML = featured.map((b, i) =>
+      `<a class="spot-cover" href="#book/${esc(b.slug)}" data-i="${i}" aria-label="Open ${esc(b.title)}">${coverHTML(b, "250px").replace('loading="lazy"', i < 3 ? 'loading="eager"' : 'loading="lazy"')}</a>`).join("");
+    $("#spotlightDots").innerHTML = featured.map((b, i) =>
+      `<button role="tab" aria-label="${esc(b.title)}" data-i="${i}"></button>`).join("");
+    $("#spotlightDots").addEventListener("click", e => { const i = e.target.closest("button")?.dataset.i; if (i != null) { setSpot(+i); restartSpot(); } });
+    stage.addEventListener("click", e => {
+      const a = e.target.closest(".spot-cover"); if (!a) return;
+      const i = +a.dataset.i;
+      if (i !== spotIdx) { e.preventDefault(); setSpot(i); restartSpot(); }
+    });
+    const spot = $(".spotlight");
+    spot.addEventListener("mouseenter", () => clearInterval(spotTimer));
+    spot.addEventListener("mouseleave", restartSpot);
+    setSpot(0); restartSpot();
+  }
+  function setSpot(i) {
+    const n = featured.length; spotIdx = (i + n) % n;
+    $$(".spot-cover").forEach(el => {
+      let d = +el.dataset.i - spotIdx;
+      if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+      el.dataset.pos = Math.abs(d) <= 1 ? String(d) : "hidden";
+      el.tabIndex = d === 0 ? 0 : -1;
+    });
+    $$("#spotlightDots button").forEach((b, j) => b.setAttribute("aria-selected", j === spotIdx));
+    const b = featured[spotIdx], g = genreOf(b.genres[0]);
+    $("#spotlightMeta").innerHTML = `<span class="tag" style="color:${g.accent}">${esc(g.name)}${b.comingSoon ? " · Coming soon" : ""}</span><h3>${esc(b.title)}</h3><p>${esc(b.series || b.subgenre)} · ${esc(authorOf(b).name)}</p>`;
+  }
+  function restartSpot() { clearInterval(spotTimer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) spotTimer = setInterval(() => setSpot(spotIdx + 1), 5000); }
+
+  /* ---------- genres & shelves ---------- */
+  function renderPills() {
+    const count = k => BOOKS.filter(b => b.genres.includes(k)).length;
+    $("#pills").innerHTML = `<button class="pill" role="tab" data-g="all" style="--a:var(--gold)">All Genres <span class="n">${BOOKS.length}</span></button>` +
+      GENRES.map(g => `<button class="pill" role="tab" data-g="${g.key}" style="--a:${g.accent}">${esc(g.name)} <span class="n">${count(g.key) || "open"}</span></button>`).join("");
+    $("#pills").addEventListener("click", e => {
+      const p = e.target.closest(".pill"); if (!p) return;
+      state.genre = p.dataset.g; renderShelves();
+      const target = state.genre === "all" ? $("#genres") : $(`#shelf-${state.genre}`) || $("#genres");
+      target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+    const sel = $("#f-genre");
+    GENRES.forEach(g => sel.insertAdjacentHTML("beforeend", `<option value="${g.key}">${esc(g.name)}</option>`));
+  }
+
+  const matches = b => {
+    if (state.ku && !b.ku) return false;
+    if (!state.q) return true;
+    const hay = [b.title, b.series, b.subgenre, b.blurb, authorOf(b).name, ...b.genres.map(k => genreOf(k).name)].join(" ").toLowerCase();
+    return state.q.split(/\s+/).every(t => hay.includes(t));
+  };
+
+  function cardHTML(b, g) {
+    return `<button class="card" type="button" data-slug="${esc(b.slug)}" style="--a:${g.accent}" aria-label="${esc(b.title)} by ${esc(authorOf(b).name)} — view details">
+      <div class="card__cover"><div class="badges">${badgesHTML(b)}</div>${coverHTML(b)}</div>
+      <div class="card__info"><div class="card__genre">${esc(b.subgenre || g.name)}</div><div class="card__title">${esc(b.title)}</div><div class="card__author">${esc(authorOf(b).name)}${b.series ? " · " + esc(b.series.split("·")[1]?.trim() || "") : ""}</div></div>
+    </button>`;
+  }
+  const openCardHTML = (g, wide) => wide
+    ? `<a class="open-card open-card--wide" href="#join" data-claim="${g.key}"><div class="open-card__plus">+</div><div><strong>Open Indie Shelf — Claim a Founding Spot (Free Year 1)</strong><span>No ${esc(g.name.toLowerCase())} books are listed yet. Be the first name readers see on this shelf — free for Year 1, no card needed.</span><em>List your book →</em></div></a>`
+    : `<a class="open-card" href="#join" data-claim="${g.key}"><div class="open-card__plus">+</div><strong>Your book here</strong><span>Open spot on this shelf</span><em>Free Year 1 · Join →</em></a>`;
+
+  function renderShelves() {
+    $$(".pill").forEach(p => p.setAttribute("aria-selected", p.dataset.g === state.genre));
+    const filtering = !!state.q || state.ku;
+    const list = state.genre === "all" ? GENRES : GENRES.filter(g => g.key === state.genre);
+    let shown = 0, html = "";
+    for (const g of list) {
+      const all = BOOKS.filter(b => b.genres.includes(g.key));
+      const books = all.filter(matches);
+      if (filtering && !books.length) continue;
+      shown += books.length;
+      const cards = books.map(b => cardHTML(b, g)).join("");
+      html += `<article class="shelf" id="shelf-${g.key}" style="--a:${g.accent}">
+        <header class="shelf__head"><div><div class="shelf__kicker">Shelf · ${esc(g.name.split(" & ")[0])}</div><h3>${esc(g.name)}</h3><p class="shelf__tag">${esc(g.tagline)}</p></div>
+        <div class="shelf__count">${all.length ? `${books.length} ${books.length === 1 ? "book" : "books"}` : "Open shelf"}</div></header>
+        <div class="shelf__row">${cards}${filtering ? "" : openCardHTML(g, !all.length)}</div></article>`;
+    }
+    if (!html) html = `<div class="empty"><h3>No books match that yet</h3><p>Try a different word${state.ku ? " or switch off “KU only”" : ""}. Or — if you've written it — <a href="#join" style="color:var(--gold)">list it here</a>.</p></div>`;
+    $("#shelves").innerHTML = html;
+    const note = [];
+    if (state.q) note.push(`“${state.q}”`);
+    if (state.ku) note.push("Kindle Unlimited only");
+    $("#resultsNote").textContent = filtering ? `Showing ${shown} result${shown === 1 ? "" : "s"} for ${note.join(" · ")}` : "";
+  }
+
+  function initFilters() {
+    let t;
+    $("#search").addEventListener("input", e => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        state.q = e.target.value.trim().toLowerCase(); renderShelves();
+        if (state.q && window.scrollY < $("#genres").offsetTop - 200) $("#genres").scrollIntoView({ behavior: "smooth" });
+      }, 120);
+    });
+    $("#kuToggle").addEventListener("change", e => { state.ku = e.target.checked; renderShelves(); });
+    $("#shelves").addEventListener("click", e => {
+      const c = e.target.closest(".card"); if (c) { location.hash = "book/" + c.dataset.slug; return; }
+      const o = e.target.closest("[data-claim]"); if (o) $("#f-genre").value = o.dataset.claim;
+    });
+  }
+
+  /* ---------- modal ---------- */
+  let lastFocus = null;
+  const amazon = (b, tld) => `https://www.amazon.${tld}/dp/${encodeURIComponent(b.asin)}`;
+  const shareLink = b => `${baseUrl()}?ref=${encodeURIComponent(b.author)}#book/${encodeURIComponent(b.slug)}`;
+  function openModal(slug) {
+    const b = BOOKS.find(x => x.slug === slug); if (!b) return closeModal(true);
+    const g = genreOf(b.genres[0]), a = authorOf(b);
+    lastFocus = lastFocus || document.activeElement;
+    const buy = b.asin
+      ? `<a class="btn btn--amazon" href="${amazon(b, "co.uk")}" target="_blank" rel="noopener">🇬🇧 Amazon UK</a><a class="btn btn--amazon" href="${amazon(b, "com")}" target="_blank" rel="noopener">🇺🇸 Amazon US</a>`
+      : `<a class="btn btn--gold" href="${esc(b.link || a.website)}" target="_blank" rel="noopener">${b.comingSoon ? "Follow for release news" : "Find it on the author's site"} →</a>`;
+    $(".modal__panel").style.setProperty("--a", g.accent);
+    $("#modalBody").innerHTML = `
+      <div><div class="modal__cover">${coverHTML(b, "360px").replace('loading="lazy"', 'loading="eager"')}</div>
+        <p class="modal__promo"><a href="assets/promos/${esc(b.cover)}.webp" target="_blank" rel="noopener">View the author's promo artwork ↗</a></p></div>
+      <div>
+        <div class="modal__genre">${b.genres.map(k => esc(genreOf(k).name)).join(" · ")}${b.subgenre ? " · " + esc(b.subgenre) : ""}</div>
+        <h2 id="modalTitle">${esc(b.title)}</h2>
+        ${b.series ? `<span class="modal__series">${esc(b.series)}${b.comingSoon ? " · Coming soon" : ""}</span>` : b.comingSoon ? `<span class="modal__series">Coming soon</span>` : ""}
+        <div class="badges">${badgesHTML(b, true)}</div>
+        <p class="modal__blurb">${esc(b.blurb)}</p>
+        <div class="modal__actions">${buy}<button class="btn btn--ghost" type="button" id="copyShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copy Share Link</button></div>
+        <div class="author-spot"><div class="author-spot__avatar">${esc(a.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</div>
+          <div><h4>${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h4><p>${esc(a.bio || "")}</p>${a.website ? `<a href="${esc(a.website)}" target="_blank" rel="noopener">Visit ${esc(a.name.split(" ")[0])}'s website →</a>` : ""}</div></div>
+      </div>`;
+    $("#copyShare").addEventListener("click", () => copy(shareLink(b), "Share link copied — paste it anywhere!"));
+    const m = $("#modal"); m.hidden = false; document.body.classList.add("modal-open");
+    $(".modal__close").focus({ preventScroll: true });
+    document.title = `${b.title} — Indies Unbound`;
+  }
+  function closeModal(fromRoute) {
+    const m = $("#modal"); if (m.hidden) return;
+    m.hidden = true; document.body.classList.remove("modal-open");
+    document.title = "Indies Unbound — Discover hidden-gem indie books";
+    if (!fromRoute && location.hash.startsWith("#book/")) history.replaceState(null, "", location.pathname + location.search);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); lastFocus = null;
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash);
+    if (h.startsWith("#book/")) openModal(h.slice(6)); else closeModal(true);
+  }
+  function initModal() {
+    $("#modal").addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+      if (e.key === "Tab" && !$("#modal").hidden) {
+        const f = $$("#modal a, #modal button").filter(x => x.offsetParent); if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+        else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    window.addEventListener("hashchange", route);
+    route();
+  }
+
+  /* ---------- utils ---------- */
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (_) {} ta.remove(); }
+    toast(msg); return text;
+  }
+
+  /* ---------- join form ---------- */
+  const ASIN_RE = /^[A-Z0-9]{10}$/i;
+  const asinFrom = v => { v = v.trim(); if (ASIN_RE.test(v)) return v.toUpperCase(); const m = v.match(/\/(?:dp|gp\/product|d)\/([A-Z0-9]{10})/i); return m ? m[1].toUpperCase() : null; };
+  const amazonOk = (v, tld) => { if (ASIN_RE.test(v.trim())) return true; try { const u = new URL(v.trim()); return /(^|\.)amazon\./i.test(u.hostname) && (!tld || u.hostname.endsWith(tld)) && !!asinFrom(v); } catch (e) { return false; } };
+  const slugify = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
+
+  function initForm() {
+    const form = $("#joinForm");
+    // Founding offer: Year 1 free, no card. Renewal link only shown if configured.
+    $("#payBox").innerHTML = `<p><strong style="color:var(--gold2)">Founding Authors: Free for Year 1.</strong> No card, no payment details. We're keeping it free while founding authors build reader traffic together.</p><p style="margin:0">After Year 1 it's £15/year — only if you choose to stay.${CFG.renewalLink ? ` <a href="${esc(CFG.renewalLink)}" target="_blank" rel="noopener" style="color:var(--gold)">Renewal details →</a>` : ""}</p>`;
+    const updateShare = () => { const n = slugify($("#f-author").value) || "your-name"; $("#shareExample").textContent = `${baseUrl()}?ref=${n}`; };
+    updateShare(); $("#f-author").addEventListener("input", updateShare);
+    $("#f-blurb").addEventListener("input", e => $("#blurbCount").textContent = `${e.target.value.length} / 900`);
+
+    const rules = {
+      author: v => v.trim().length >= 2 || "Please add your author name.",
+      title: v => v.trim().length >= 1 || "Please add your book title.",
+      genre: v => !!v || "Pick the shelf your book fits best.",
+      blurb: v => v.trim().length >= 40 || "Your blurb needs at least 40 characters — this is what sells the book!",
+      amazonUK: v => amazonOk(v, ".co.uk") || "Add a 10-character ASIN (e.g. B0XXXXXXXX) or an amazon.co.uk link.",
+      amazonUS: v => !v.trim() || amazonOk(v, ".com") || "Use a 10-character ASIN or an amazon.com link (or leave blank).",
+      cover: v => { try { const u = new URL(v.trim()); return /^https?:$/.test(u.protocol) || "Cover link must start with https://"; } catch (e) { return "Paste a full link to your cover image (https://…)."; } },
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Please enter a valid email so we can reach you.",
+      social: v => v.length <= 80 || "Keep your handle under 80 characters.",
+      agree: (v, el) => el.checked || "Please tick to confirm you'll share your link — that's what keeps it free for Year 1."
+    };
+    const check = el => {
+      const fn = rules[el.name]; if (!fn) return true;
+      const r = fn(el.value, el), field = el.closest(".field"), err = field.querySelector(".err");
+      const ok = r === true; field.classList.toggle("invalid", !ok); if (err) err.textContent = ok ? "" : r;
+      el.setAttribute("aria-invalid", !ok); return ok;
+    };
+    form.addEventListener("blur", e => { if (rules[e.target.name] && e.target.value) check(e.target); }, true);
+    form.addEventListener("input", e => { if (e.target.closest(".field.invalid")) check(e.target); });
+    form.addEventListener("change", e => { if (e.target.type === "checkbox" || e.target.tagName === "SELECT") check(e.target); });
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const els = $$("input,select,textarea", form).filter(x => rules[x.name]);
+      const bad = els.filter(x => !check(x));
+      const status = $("#formStatus");
+      if (bad.length) { status.className = "form__status bad"; status.textContent = `Nearly there — ${bad.length} field${bad.length > 1 ? "s need" : " needs"} a look.`; bad[0].focus(); return; }
+      const d = Object.fromEntries(new FormData(form));
+      const uk = asinFrom(d.amazonUK), us = d.amazonUS ? asinFrom(d.amazonUS) : uk;
+      const entry = {
+        slug: slugify(d.title), title: d.title.trim(), author: slugify(d.author), authorName: d.author.trim(),
+        genres: [d.genre], ku: !!d.ku, asin: uk, asinUS: us !== uk ? us : undefined, coverUrl: d.cover.trim(),
+        blurb: d.blurb.trim(), email: d.email.trim(), social: d.social.trim(), referredBy: d.referredBy || ""
+      };
+      const body = `NEW INDIES UNBOUND LISTING\n\n${JSON.stringify(entry, null, 2)}`;
+      $(".submission-preview")?.remove();
+      if (CFG.submissionEndpoint) {
+        try {
+          const r = await fetch(CFG.submissionEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(entry) });
+          if (!r.ok) throw new Error(r.status);
+          status.className = "form__status ok"; status.textContent = "Thank you! Your listing is in — we'll email you within 48 hours."; form.reset(); updateShare(); return;
+        } catch (err) { /* fall through to manual */ }
+      }
+      if (CFG.submissionEmail) {
+        location.href = `mailto:${CFG.submissionEmail}?subject=${encodeURIComponent("Indies Unbound listing: " + entry.title)}&body=${encodeURIComponent(body)}`;
+        status.className = "form__status ok"; status.textContent = "Opening your email app with your listing ready to send…"; return;
+      }
+      await copy(body, "Listing details copied");
+      status.className = "form__status ok";
+      status.textContent = "All valid! Online submissions open very soon — your listing details are copied below, ready to send.";
+      form.querySelector(".form__actions").insertAdjacentHTML("afterend", `<pre class="submission-preview" aria-label="Your listing details">${esc(body)}</pre>`);
+    });
+  }
+
+  /* ---------- boot ---------- */
+  $("#year").textContent = new Date().getFullYear();
+  initReferral(); renderStats(); renderSpotlight(); renderPills(); renderShelves(); initFilters(); initForm(); initModal();
+})();

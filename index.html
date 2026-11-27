@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indies Unbound — Discover hidden-gem indie books</title>
+<meta name="description" content="A community-powered showcase of indie books. Readers discover hidden gems by genre; founding indie authors list their books free for Year 1 and share the hub together.">
+<meta property="og:title" content="Indies Unbound — Discover hidden-gem indie books">
+<meta property="og:description" content="Hidden-gem indie books, shelved by genre. Founding authors list free for Year 1 and grow together.">
+<meta property="og:image" content="assets/covers/the-garden-of-broken-promises.jpg">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Cpath d='M18 46V18h6v28zm11 0V18h6v28zm11 0 4-28 6 1-4 28z' fill='%23e8b86d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Indies Unbound home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand__word">Indies <em>Unbound</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#genres">Genre Shelves</a>
+      <a href="#how">How It Works</a>
+      <a href="#join" class="nav__join">Join · Free Year 1</a>
+    </nav>
+    <div class="nav__tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search titles, authors, tropes…" aria-label="Search books" autocomplete="off">
+      </label>
+      <label class="ku-toggle" title="Show only Kindle Unlimited books">
+        <input type="checkbox" id="kuToggle">
+        <span class="ku-toggle__track"><span class="ku-toggle__thumb"></span></span>
+        <span class="ku-toggle__label">KU only</span>
+      </label>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot"></span> A reader-first indie bookshop · free to browse</p>
+        <h1>Find your next obsession <em>before</em> everyone else does.</h1>
+        <p class="lede">Indies Unbound is a hand-shelved showcase of independent books — betrayal, romantasy, chilling horror and twisty thrillers — written by authors who would rather be writing than building websites.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--gold" href="#genres">Explore by Genre <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#join">List Your Book — Free Year 1</a>
+        </div>
+        <ul class="hero__stats" id="heroStats"></ul>
+      </div>
+      <aside class="spotlight" aria-label="Featured spotlight">
+        <div class="spotlight__label">Founding Spotlight</div>
+        <div class="spotlight__stage" id="spotlightStage"></div>
+        <div class="spotlight__meta" id="spotlightMeta"></div>
+        <div class="spotlight__dots" id="spotlightDots" role="tablist" aria-label="Choose featured book"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- GENRES -->
+  <section class="genres" id="genres">
+    <div class="section-head">
+      <p class="eyebrow">The Shelves</p>
+      <h2>Browse by the feeling you're after</h2>
+      <p class="section-sub">Every book lives on a shelf with its own mood. Pick one — or wander them all.</p>
+    </div>
+    <div class="pills" id="pills" role="tablist" aria-label="Filter by genre"></div>
+    <p class="results-note" id="resultsNote" aria-live="polite"></p>
+    <div id="shelves"></div>
+  </section>
+
+  <!-- HOW -->
+  <section class="how" id="how">
+    <div class="section-head">
+      <p class="eyebrow">The Founding Author co-op</p>
+      <h2>Free for Year 1. Stronger together.</h2>
+      <p class="section-sub">Built for indie authors who don't have — or don't want to run — their own website.</p>
+    </div>
+    <div class="how__grid">
+      <article class="step"><span class="step__n">01</span><h3>Your own showcase</h3><p>Your book gets a proper home here: cover, blurb, genre shelf, author bio and Amazon UK &amp; US buttons. No website, hosting or tech needed.</p></article>
+      <article class="step"><span class="step__n">02</span><h3>Free for Year 1</h3><p>Founding authors pay nothing for the first year — no card needed. After that it's a flat £15/year, only if you choose to stay. No upsells, no commission. Readers always browse free.</p></article>
+      <article class="step"><span class="step__n">03</span><h3>Everyone shares the hub</h3><p>It's free in Year 1 because every founding member shares their personal link wherever they post. One author's readers discover everyone else's books.</p></article>
+      <article class="step"><span class="step__n">04</span><h3>See who's pulling weight</h3><p>Your link carries your own <code>?ref=</code> tag, so the co-op can see which members are sharing — and keep it fair for those who do.</p></article>
+    </div>
+    <div class="price-card">
+      <div>
+        <p class="price-card__kicker">Founding membership</p>
+        <p class="price-card__price">£0<span> · Year 1</span></p>
+        <p class="price-card__small">No card needed. After Year 1, £15/year — only if you choose to renew.</p>
+      </div>
+      <ul class="ticks">
+        <li>Showcase card + full book page</li>
+        <li>Placement on your genre shelf</li>
+        <li>Amazon UK &amp; US buy buttons</li>
+        <li>Kindle Unlimited badge if you're enrolled</li>
+        <li>Personal share link with referral tag</li>
+        <li>Updates when your next book launches</li>
+      </ul>
+      <a class="btn btn--gold" href="#join">Claim a founding spot</a>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="join" id="join">
+    <div class="join__intro">
+      <p class="eyebrow">Join as an author</p>
+      <h2>Put your book on the shelf.</h2>
+      <p>Fill in the details below. We'll check your listing, build your showcase and send you your personal share link. Founding authors are <strong style="color:var(--gold2)">free for Year 1</strong> — no card, no payment details.</p>
+      <div class="pay-box" id="payBox"></div>
+      <div class="share-example">
+        <p class="share-example__label">Your personal share link will look like</p>
+        <code id="shareExample"></code>
+      </div>
+    </div>
+    <form class="form" id="joinForm" novalidate>
+      <div class="field"><label for="f-author">Author name *</label><input id="f-author" name="author" required maxlength="80" autocomplete="name"><small class="err"></small></div>
+      <div class="field"><label for="f-title">Book title *</label><input id="f-title" name="title" required maxlength="140"><small class="err"></small></div>
+      <div class="field"><label for="f-genre">Genre shelf *</label><select id="f-genre" name="genre" required><option value="">Choose a shelf…</option></select><small class="err"></small></div>
+      <div class="field field--full"><label for="f-blurb">Blurb * <span class="count" id="blurbCount">0 / 900</span></label><textarea id="f-blurb" name="blurb" rows="5" required minlength="40" maxlength="900"></textarea><small class="err"></small></div>
+      <div class="field"><label for="f-uk">Amazon UK — ASIN or URL *</label><input id="f-uk" name="amazonUK" required placeholder="B0XXXXXXXX or amazon.co.uk/dp/…"><small class="err"></small></div>
+      <div class="field"><label for="f-us">Amazon US — ASIN or URL</label><input id="f-us" name="amazonUS" placeholder="B0XXXXXXXX or amazon.com/dp/…"><small class="err"></small></div>
+      <div class="field"><label for="f-cover">Cover image URL *</label><input id="f-cover" name="cover" type="url" required placeholder="https://…/cover.jpg"><small class="err"></small></div>
+      <div class="field"><label for="f-email">Contact email *</label><input id="f-email" name="email" type="email" required autocomplete="email"><small class="err"></small></div>
+      <div class="field"><label for="f-social">Social handle</label><input id="f-social" name="social" placeholder="@yourname on Facebook, Instagram, Bluesky…" maxlength="80"><small class="err"></small></div>
+      <div class="field field--check field--full"><label><input type="checkbox" id="f-ku" name="ku"> My book is in Kindle Unlimited</label></div>
+      <div class="field field--check field--full"><label><input type="checkbox" id="f-agree" name="agree" required> I'll share my personal hub link with my readers — that's the deal that keeps it free for Year 1. *</label><small class="err"></small></div>
+      <input type="hidden" name="referredBy" id="f-ref">
+      <div class="form__actions field--full">
+        <button class="btn btn--gold" type="submit">Send my listing</button>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand__word">Indies <em>Unbound</em></span></a>
+      <p class="footer__note">A community-powered indie bookshop. Free for readers, forever. Amazon links go straight to the author's listing.</p>
+    </div>
+    <div class="footer__links"><a href="#genres">Shelves</a><a href="#how">How it works</a><a href="#join">Join</a></div>
+    <div class="ref-badge" id="refBadge" hidden></div>
+  </div>
+  <p class="footer__copy">© <span id="year"></span> Indies Unbound · Books &amp; covers © their authors.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" data-close aria-label="Close">✕</button>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="books.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
