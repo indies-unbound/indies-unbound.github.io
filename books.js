@@ -44,6 +44,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "the-luminous-years-a-novel",
+    title: "THE LUMINOUS YEARS: A Novel",
+    author: "ahmed-refaat-abdelaziz",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Literary contemporary fiction",
+    ku: true,
+    asin: "B0HRSJKT6Y",
+    cover: "the-luminous-years-a-novel",
+    featured: true,
+    blurb: "Two women. One devastating secret. A brightness that could consume them both. At twenty-seven, Clara thought her life was settled: a steady engagement, a clear future, and a weekend trip to help her friend pull off the perfect island wedding. But when Iris—the magnetic, brilliant girl from her past—steps off the ferry, Clara’s carefully constructed world begins to crack. The Luminous Years is a sweeping, emotionally charged novel about the friendships that define us, the betrayals that break us, and the courage it takes to finally choose ourselves."
+  },
+  {
     slug: "currents-of-steel-and-fire-a-high-stakes-second-chance-and-corporate-suspense-romance",
     title: "Currents of Steel and Fire: A High-Stakes Second Chance & Corporate Suspense Romance",
     author: "ahmed-refaat-abdelaziz",
