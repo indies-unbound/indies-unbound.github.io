@@ -39,10 +39,27 @@ window.AUTHORS = {
   "ahmed-refaat-abdelaziz": {
     name: "Ahmed Refaat Abdelaziz",
     bio: "Ahmed Refaat Abdelaziz is an author and independent publisher passionate about crafting books that inform, inspire, and entertain readers across the globe. Ahmed writes in both Arabic and English, reaching a diverse readership and bridging cultures through the written word."
+  },
+  "corvus-ferdinand": {
+    name: "Corvus Ferdinand",
+    bio: "As the author of the In and Out of the Shadows trilogy, I blend science, secrecy, and suspense into a character-driven series. I’m a Southern California native, and this is my first foray into the literary world."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "shadow-works",
+    title: "Shadow Works",
+    author: "corvus-ferdinand",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Technothriller",
+    ku: true,
+    asin: "B0HLQ25GSS",
+    cover: "shadow-works",
+    featured: true,
+    blurb: "It’s getting harder to hide within the shadows... She built it to protect him. Now others will stop at nothing to claim it. Annabelle Finley never meant to change the world. She only wanted to help the boy who means everything. Shadow Works is the first book in the In and Out of the Shadows trilogy: a slow-burn fusion of science, loyalty, and the quiet terror of being seen."
+  },
   {
     slug: "the-luminous-years-a-novel",
     title: "THE LUMINOUS YEARS: A Novel",
