@@ -31,10 +31,27 @@ window.AUTHORS = {
     founder: true,
     website: "https://richard-pidwell-author.piddypids.chatgpt.site/",
     bio: "British indie author and founding member of Indies Unbound. Richard writes marriage-betrayal suspense and later-in-life romance set in the town of Bellweather, British psychological thrillers, occult horror and near-future conspiracy fiction."
+  },
+  "alexander-joem": {
+    name: "Alexander Joem",
+    bio: "Alexander Joem is a Nigerian author of dark fiction and traditional horror. His debut collection, Bizarre Tales from Eracsia: Nightmares, explores macabre tales inspired by dreams, the occult, and the creeping dread of the unknown."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "bizarre-tales-from-eracsia-nightmares",
+    title: "Bizarre Tales from Eracsia: Nightmares",
+    author: "alexander-joem",
+    series: "Bizarre Tales from Eracsia · Volume 1",
+    genres: ["horror"],
+    subgenre: "Horror anthology",
+    ku: false,
+    asin: "B0HDL3XHV6",
+    cover: "bizarre-tales-from-eracsia-nightmares",
+    featured: true,
+    blurb: "Some nightmares begin when you wake. Bizarre Tales from Eracsia: Nightmares is the first volume in an anthology of original horror stories inspired by dreams of the occult and paranormal terror. From slow-burning supernatural suspense to ritual horror and supernatural mystery, each tale explores ordinary people caught in extraordinary nightmares."
+  },
   {
     slug: "my-husband-promised",
     title: "My Husband Promised His Mistress My House",
