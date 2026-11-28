@@ -92,6 +92,7 @@ window.BOOKS = [
     ku: true,
     asin: "B0HJHRQ1SY",
     cover: "my-husband-promised",
+    promo: true,
     featured: true,
     blurb: "A smart-lock alert reveals a stranger inside the lake cottage her mother left her. The woman is her husband's mistress—and the house is only the beginning. As promises made in her name threaten her home and career, one wife sets out to reclaim the life everyone else has been planning for her."
   },
@@ -106,6 +107,7 @@ window.BOOKS = [
     asin: "",
     link: "https://richard-pidwell-author.piddypids.chatgpt.site/books",
     cover: "my-husband-gave-his-mistress-my-wedding-vows",
+    promo: true,
     featured: true,
     blurb: "Claire Maddox discovers that her husband has given another woman the wedding vows she wrote twenty years ago. With an anniversary celebration approaching, she is expected to promise forever again. Then Ethan Rowe returns to Bellweather—and Claire must decide whether she can trust herself enough to love someone new."
   },
@@ -121,6 +123,7 @@ window.BOOKS = [
     asin: "",
     link: "https://richard-pidwell-author.piddypids.chatgpt.site/",
     cover: "the-garden-of-broken-promises",
+    promo: true,
     featured: true,
     blurb: "In Bellweather, every broken promise grows a flower. But this rose has bloomed before the betrayal. Ivy Wren knows the poisonous flowers left behind by broken vows. Then a black rose predicts the unthinkable: before dawn, a mother will surrender her daughter to the Crown."
   },
@@ -134,6 +137,7 @@ window.BOOKS = [
     ku: true, // Richard's own advert artwork says "Read now on Kindle Unlimited"
     asin: "B0HJBFNPMM",
     cover: "the-neighbours-silence",
+    promo: true,
     featured: true,
     blurb: "A British psychological thriller where the quietest street hides the loudest secrets."
   },
@@ -147,6 +151,7 @@ window.BOOKS = [
     ku: false,
     asin: "B0H3936BLK",
     cover: "clear-to-proceed",
+    promo: true,
     featured: true,
     blurb: "Discover the conspiracy before entering the aftermath. The standalone prequel to The Narrow Water and The Solen Trilogy."
   },
@@ -195,6 +200,7 @@ The help is keeping them alive. But what is it keeping them alive for?`
     ku: false,
     asin: "B0HCM9GL3D",
     cover: "the-static-bride-v2",
+    promo: true,
     featured: true,
     blurb: `Some vows are recorded before you speak them.
 

@@ -170,7 +170,7 @@
     $(".modal__panel").style.setProperty("--a", g.accent);
     $("#modalBody").innerHTML = `
       <div><div class="modal__cover">${coverHTML(b, "360px").replace('loading="lazy"', 'loading="eager"')}</div>
-        <p class="modal__promo"><a href="assets/promos/${esc(b.cover)}.webp" target="_blank" rel="noopener">View the author's promo artwork ↗</a></p></div>
+        ${b.promo ? `<p class="modal__promo"><a href="assets/promos/${esc(b.cover)}.webp" target="_blank" rel="noopener">View the author's promo artwork ↗</a></p>` : ""}</div>
       <div>
         <div class="modal__genre">${b.genres.map(k => esc(genreOf(k).name)).join(" · ")}${b.subgenre ? " · " + esc(b.subgenre) : ""}</div>
         <h2 id="modalTitle">${esc(b.title)}</h2>
