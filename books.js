@@ -166,10 +166,25 @@ window.BOOKS = [
     subgenre: "British psychological thriller",
     ku: true, // Richard's own advert artwork says "Read now on Kindle Unlimited"
     asin: "B0HJBFNPMM",
-    cover: "the-neighbours-silence",
+    cover: "the-neighbours-silence-v2",
     promo: true,
     featured: true,
-    blurb: "A British psychological thriller where the quietest street hides the loudest secrets."
+    blurb: `Her new neighbours barely speak to her. But someone is already putting words in her mouth.
+Clare Harding moves into Flat 6 at Hatherley Court hoping for a fresh start.
+Instead, conversations stop when she approaches. Doors close. Even the friendliest neighbours seem reluctant to say more than a few words.
+Then a sheet of paper appears beneath her door.
+CONTACT RECORD.
+Someone has written down a conversation Clare had that evening. Almost word for word.
+Except one sentence is attributed to her that she never said.
+The neighbour who wrote it has already signed. Now Clare is being asked to sign too.
+She refuses. She corrects the mistake instead.
+By the following afternoon, another CONTACT RECORD arrives.
+This one documents the conversation in which she challenged the first.
+And there's a blank form attached for whatever she says next.
+As Clare searches for an explanation, her questions lead to Elliot Kent, the previous tenant of Flat 6, and a history of disagreements nobody remembers quite the same way.
+The more she discovers, the more she understands why her neighbours would rather stay silent.
+Because at Hatherley Court, even correcting the record becomes part of the record.
+A quietly unsettling British psychological suspense short read about memory, mistrust and the dangerous distance between what someone said and what someone believes they heard.`
   },
   {
     slug: "clear-to-proceed",
@@ -194,31 +209,22 @@ window.BOOKS = [
     subgenre: "British post-apocalyptic thriller",
     ku: true,
     asin: "B0HP76F9CD",
-    cover: "the-narrow-water",
+    cover: "the-narrow-water-v2",
     featured: true,
     blurb: `Previously published as The Narrow Water by Richard Pidwell.
-
-THE CURE WAS THE CAUSE.
-
-The ferries have stopped. The port of Dover has fallen silent. The last government broadcast cuts off mid-sentence. And some of the people vaccinated against a deadly outbreak are changing into something terrifying.
-
-Karen Ashworth spent twenty years at the border, trained to notice what others missed. Now she has only one priority: keep her sixteen-year-old son, Tyler, alive.
-
-On Archer’s Lane, clean water is running out. Medicine is scarce. Neighbours who once barely knew one another must learn to depend on each other as the world beyond their street collapses.
-
-Then the help begins to arrive.
-
-Water-filtration equipment when they desperately need it. Essential supplies. Medical supplies a desperately ill child needs.
-
-The supplies are real. They work. And with nowhere else to turn, the survivors cannot afford to refuse them.
-
-But something about the deliveries troubles Karen.
-
-The timing is too precise. The help seems to anticipate their needs. And as she pieces together what remains of the official records, she begins to suspect that someone knows far more about the survivors of Archer’s Lane than they should.
-
-The Narrow Water is Book One of The SOLEN Trilogy, a British post-apocalyptic thriller combining family survival, psychological horror and a chilling mystery about the true price of being saved.
-
-The help is keeping them alive. But what is it keeping them alive for?`
+The vaccine was supposed to protect her son. Now she's counting the days.
+The ferries stop. Dover falls silent. The last government broadcast cuts off mid-sentence. And some of those vaccinated against a deadly outbreak are changing into something barely recognisable as human.
+For twenty years, Karen Ashworth worked at the British border, trained to notice what others missed. Now a confidential government briefing raises a possibility she cannot bear to contemplate.
+Her sixteen-year-old son, Tyler, has already been vaccinated.
+As civilisation collapses, the residents of Archer’s Lane must depend on one another to survive. Food is running short. Medicine is scarce. Clean water is almost gone.
+Then someone starts helping them.
+Water-filtration equipment appears at a local health depot, allocated specifically to their street.
+Someone knows where they are.
+Someone is keeping count.
+As vital supplies continue to arrive, Karen pieces together fragments of official records and begins to suspect something more terrifying than the collapse itself.
+They cannot afford to refuse the help. But can they afford to trust it?
+What if keeping them alive is part of the plan?
+The Narrow Water is the first book in The SOLEN Trilogy, a British post-apocalyptic thriller combining psychological horror, family survival and a deeply unsettling conspiracy.`
   },
   {
     slug: "the-static-bride",
