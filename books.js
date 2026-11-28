@@ -44,6 +44,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "currents-of-steel-and-fire-a-high-stakes-second-chance-and-corporate-suspense-romance",
+    title: "Currents of Steel and Fire: A High-Stakes Second Chance & Corporate Suspense Romance",
+    author: "ahmed-refaat-abdelaziz",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Second-chance romantic suspense",
+    ku: true,
+    asin: "B0HSLTVBHF",
+    cover: "currents-of-steel-and-fire-a-high-stakes-second-chance-and-corporate-suspense-romance",
+    featured: true,
+    blurb: "Five years ago, he broke her heart to save her future. Tonight, in the deadliest waters on Earth, she holds his life—and his empire—in her hands. Currents of Steel and Fire is an electrifying, high-stakes romantic thriller about second chances, family betrayal, and the undeniable pull of a love built to weather any storm."
+  },
+  {
     slug: "the-beast-within-a-chronicle-of-transformation",
     title: "THE BEAST WITHIN: A Chronicle of Transformation",
     author: "ahmed-refaat-abdelaziz",
