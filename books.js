@@ -35,10 +35,27 @@ window.AUTHORS = {
   "alexander-joem": {
     name: "Alexander Joem",
     bio: "Alexander Joem is a Nigerian author of dark fiction and traditional horror. His debut collection, Bizarre Tales from Eracsia: Nightmares, explores macabre tales inspired by dreams, the occult, and the creeping dread of the unknown."
+  },
+  "ahmed-refaat-abdelaziz": {
+    name: "Ahmed Refaat Abdelaziz",
+    bio: "Ahmed Refaat Abdelaziz is an author and independent publisher passionate about crafting books that inform, inspire, and entertain readers across the globe. Ahmed writes in both Arabic and English, reaching a diverse readership and bridging cultures through the written word."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-beast-within-a-chronicle-of-transformation",
+    title: "THE BEAST WITHIN: A Chronicle of Transformation",
+    author: "ahmed-refaat-abdelaziz",
+    series: "",
+    genres: ["fantasy"],
+    subgenre: "Speculative fantasy",
+    ku: true,
+    asin: "B0HSLZBS5C",
+    cover: "the-beast-within-a-chronicle-of-transformation",
+    featured: true,
+    blurb: "When the animals of the world begin to transform—rising on two legs, speaking in human tongues, becoming something terrifyingly between beast and man—the world is plunged into chaos. But the true horror lies deeper: these hybrids can sense human emotion, exploit our compassion, turn our own hearts against us. The Beast Within is a sweeping epic of transformation, sacrifice, and the undying power of love."
+  },
   {
     slug: "bizarre-tales-from-eracsia-nightmares",
     title: "Bizarre Tales from Eracsia: Nightmares",
