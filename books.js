@@ -43,10 +43,27 @@ window.AUTHORS = {
   "corvus-ferdinand": {
     name: "Corvus Ferdinand",
     bio: "As the author of the In and Out of the Shadows trilogy, I blend science, secrecy, and suspense into a character-driven series. I’m a Southern California native, and this is my first foray into the literary world."
+  },
+  "mira-vale": {
+    name: "Mira Vale",
+    bio: "Mira Vale writes short fantasy."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-weight-of-tirren-a-short-fantasy",
+    title: "The Weight of Tirren: A Short Fantasy",
+    author: "mira-vale",
+    series: "",
+    genres: ["fantasy"],
+    subgenre: "Short Fantasy",
+    ku: false,
+    asin: "B0HNNR41K6",
+    cover: "the-weight-of-tirren-a-short-fantasy",
+    featured: true,
+    blurb: "Ista has promised her daughter three days together. Eleven minutes after she steps into the kitchen, the floor begins to lift. Tirren rides on the shell of a vast living creature. Ista has spent decades cutting towns free when their carriers shed. This time, the creature is wounded and the shell will not come free. The Weight of Tirren is a complete short fantasy about skilled hands, difficult loyalties, and a mother and adult daughter deciding what can be saved—and what they are willing to lose."
+  },
   {
     slug: "shadow-works",
     title: "Shadow Works",
