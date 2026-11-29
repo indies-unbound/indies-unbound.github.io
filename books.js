@@ -62,7 +62,7 @@ window.BOOKS = [
     asin: "B0HNNR41K6",
     cover: "the-weight-of-tirren-a-short-fantasy",
     featured: true,
-    blurb: "Ista has promised her daughter three days together. Eleven minutes after she steps into the kitchen, the floor begins to lift. Tirren rides on the shell of a vast living creature. Ista has spent decades cutting towns free when their carriers shed. This time, the creature is wounded and the shell will not come free. The Weight of Tirren is a complete short fantasy about skilled hands, difficult loyalties, and a mother and adult daughter deciding what can be saved—and what they are willing to lose."
+    blurb: "A town rides through the salt marsh on a six-legged creature’s back. When the town lurches, the kitchen slides sideways and the stairs are too damaged to use. Ista has to cross between roofs on a rope rigged by the daughter she came to visit.\n\nPart of Chapter 1 is available in the free illustrated Kindle sample.\n\nThe text, cover, and illustrations were generated with AI."
   },
   {
     slug: "shadow-works",
