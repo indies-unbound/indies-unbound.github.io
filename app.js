@@ -156,6 +156,35 @@
     });
   }
 
+  /* ---------- GoatCounter: per-book views + Amazon clicks ---------- */
+  /* Default GoatCounter still records the ordinary page path (/). Book
+     opens are recorded separately as /book/<slug>. Re-opening the same
+     book without closing is not counted twice; a close then reopen is. */
+  function gcCount(vars) {
+    const fire = () => {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count(vars);
+          return true;
+        }
+      } catch (e) { /* script not ready or blocked */ }
+      return false;
+    };
+    if (fire()) return;
+    let n = 0;
+    const t = setInterval(() => { if (fire() || ++n >= 40) clearInterval(t); }, 250);
+  }
+  let gcOpenSlug = null;
+  function trackBookView(b) {
+    if (!b?.slug || gcOpenSlug === b.slug) return;
+    gcOpenSlug = b.slug;
+    gcCount({ path: "/book/" + b.slug, title: (b.title || b.slug) + " — Indies Unbound" });
+  }
+  function trackAmazonClick(b) {
+    if (!b?.slug) return;
+    gcCount({ path: "amazon-click/" + b.slug, title: "Amazon click: " + (b.title || b.slug), event: true });
+  }
+
   /* ---------- modal ---------- */
   let lastFocus = null;
   const amazon = (b, tld) => `https://www.amazon.${tld}/dp/${encodeURIComponent(b.asin)}`;
@@ -182,12 +211,17 @@
           <div><h4>${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h4><p>${esc(a.bio || "")}</p>${a.website ? `<a href="${esc(a.website)}" target="_blank" rel="noopener">Visit ${esc(a.name.split(" ")[0])}'s website →</a>` : ""}</div></div>
       </div>`;
     $("#copyShare").addEventListener("click", () => copy(shareLink(b), "Share link copied — paste it anywhere!"));
+    trackBookView(b);
+    $$(".btn--amazon", $("#modalBody")).forEach(a => {
+      a.addEventListener("click", () => trackAmazonClick(b));
+    });
     const m = $("#modal"); m.hidden = false; document.body.classList.add("modal-open");
     $(".modal__close").focus({ preventScroll: true });
     document.title = `${b.title} — Indies Unbound`;
   }
   function closeModal(fromRoute) {
     const m = $("#modal"); if (m.hidden) return;
+    gcOpenSlug = null;
     m.hidden = true; document.body.classList.remove("modal-open");
     document.title = "Indies Unbound — Discover hidden-gem indie books";
     if (!fromRoute && location.hash.startsWith("#book/")) history.replaceState(null, "", location.pathname + location.search);
@@ -222,7 +256,7 @@
      multipart POST (enctype="multipart/form-data") to /you@email. The /ajax/
      endpoint is documented for JSON/text fields only, not file uploads. */
   const INBOX = CFG.submissionEmail || "richard-pidwell-books-899pry@mail.grokbot.com";
-  const FORMSUBMIT_AJAX = "https://formsubmit.co/ajax/" + INBOX;
+  /* Native POST only: FormSubmit autoresponse does not fire on the AJAX endpoint. */
   const FORMSUBMIT_POST = "https://formsubmit.co/" + INBOX;
   const MAX_COVER_BYTES = 5 * 1024 * 1024;
   const COVER_TYPE_OK = { "image/png": 1, "image/jpeg": 1, "image/webp": 1 };
@@ -263,24 +297,6 @@
     if (err) err.textContent = msg;
     input.setAttribute("aria-invalid", !ok);
     return ok;
-  }
-  async function submitViaAjax(form, statusEl, btn, successMsg, onSuccess) {
-    setSending(statusEl, btn, true);
-    try {
-      const fd = new FormData(form);
-      fd.delete("attachment");
-      const r = await fetch(FORMSUBMIT_AJAX, { method: "POST", headers: { Accept: "application/json" }, body: fd });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok || data.success === "false" || data.success === false) throw new Error(data.message || String(r.status));
-      statusEl.className = "form__status ok";
-      statusEl.textContent = successMsg;
-      form.reset();
-      onSuccess?.();
-    } catch (err) {
-      showCopyableEmail(statusEl, "Sorry — the form didn't send just now.");
-    } finally {
-      setSending(statusEl, btn, false);
-    }
   }
   function submitViaNativePost(form, nextUrl) {
     const next = form.querySelector('input[name="_next"]');
@@ -378,7 +394,7 @@
     const coverInput = $("#f-cover");
     coverInput?.addEventListener("change", () => checkCover(coverInput));
 
-    form.addEventListener("submit", async e => {
+    form.addEventListener("submit", e => {
       e.preventDefault();
       const els = $$("input,select,textarea", form).filter(x => rules[x.name]);
       const bad = els.filter(x => !check(x));
@@ -422,13 +438,8 @@
       if (subjectEl) subjectEl.value = subject;
       if (detailsEl) detailsEl.value = details;
       $(".submission-preview")?.remove();
-      const hasFile = !!(comingSoon && coverInput?.files?.[0]);
-      if (hasFile) {
-        setSending(status, btn, true);
-        submitViaNativePost(form, `${baseUrl()}?submitted=join#join`);
-        return;
-      }
-      await submitViaAjax(form, status, btn, "Thank you! Your listing is in — we'll email you within 48 hours.", () => { updateShare(); syncComingSoon(); });
+      setSending(status, btn, true);
+      submitViaNativePost(form, `${baseUrl()}?submitted=join#join`);
     });
   }
 
@@ -475,7 +486,7 @@
     const coverInput = $("#u-cover");
     coverInput?.addEventListener("change", () => checkCover(coverInput));
 
-    form.addEventListener("submit", async e => {
+    form.addEventListener("submit", e => {
       e.preventDefault();
       const els = $$("#u-author, #u-title, #u-email", form);
       const bad = els.filter(x => !check(x));
@@ -518,13 +529,8 @@
       if (subjectEl) subjectEl.value = subject;
       if (needsSummary) needsSummary.value = needs.join(", ");
       if (detailsEl) detailsEl.value = body;
-      const hasFile = !!coverInput?.files?.[0];
-      if (hasFile) {
-        setSending(status, btn, true);
-        submitViaNativePost(form, `${baseUrl()}?submitted=update#updateListing`);
-        return;
-      }
-      await submitViaAjax(form, status, btn, "Thank you — your update request is in. We'll email you once the listing is updated.", () => {});
+      setSending(status, btn, true);
+      submitViaNativePost(form, `${baseUrl()}?submitted=update#updateListing`);
     });
   }
 
