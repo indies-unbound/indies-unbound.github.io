@@ -51,10 +51,27 @@ window.AUTHORS = {
   "walker-stratton": {
     name: "Walker Stratton",
     bio: ""
+  },
+  "azur-merritt": {
+    name: "Azur Merritt",
+    bio: "Azur Merritt writes the Moonwake Books & Press Mysteries, a clean cozy mystery series set in the fictional harbor town of Moonwake, Maine. Azur also writes The Briarport Protocol, a zombie survival thriller series set in a flooded, quarantined port city. Azur is happiest among secondhand bookshops, letterpress studios, and foggy New England harbors."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-dead-follow-her-father-the-briarport-protocol-book-1",
+    title: "The Dead Follow Her Father (The Briarport Protocol Book 1)",
+    author: "azur-merritt",
+    series: "",
+    genres: ["horror"],
+    subgenre: "Science fiction adventure",
+    ku: true,
+    asin: "B0HQVZNJRY",
+    cover: "the-dead-follow-her-father-the-briarport-protocol-book-1",
+    featured: true,
+    blurb: "A city under quarantine. A rescue machine that cannot tell who is alive. A father who remembers his daughter—and leads the dead.\n\nWhen the dead start walking in Briarport, ER doctor Mo Chen has one job: get twelve-year-old Ella out alive. Her father Daniel is gone into the flooded streets—and the dead are following him. Mo's only ally is ECHO-7, a damaged rescue robot running on low power, unable to tell the living from the dead, and forbidden from making promises it cannot keep. Together they must cross a drowning city, outrun the quarantine, and reach the last boat before the water takes the high ground too.\n\nBut Daniel remembers his daughter. And the dead follow him—all the way to the waterline.\n\nThe Dead Follow Her Father is a zombie survival thriller about the distance between saving someone and keeping them safe, and what a father will do—even after death—to draw the danger away from his child.\n\n“If it starts dreaming, don't let it connect.”"
+  },
   {
     slug: "my-wife-fired-me-at-her-fathers-gala-then-her-family-lost-its-biggest-client-the-ex-husband-they-couldnt-break-book-1",
     title: "My Wife Fired Me at Her Father’s Gala—Then Her Family Lost Its Biggest Client (The Ex-Husband They Couldn’t Break Book 1)",
