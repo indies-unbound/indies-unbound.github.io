@@ -47,10 +47,27 @@ window.AUTHORS = {
   "mira-vale": {
     name: "Mira Vale",
     bio: "Mira Vale writes short fantasy."
+  },
+  "walker-stratton": {
+    name: "Walker Stratton",
+    bio: ""
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "my-wife-fired-me-at-her-fathers-gala-then-her-family-lost-its-biggest-client-the-ex-husband-they-couldnt-break-book-1",
+    title: "My Wife Fired Me at Her Father’s Gala—Then Her Family Lost Its Biggest Client (The Ex-Husband They Couldn’t Break Book 1)",
+    author: "walker-stratton",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Legal thriller",
+    ku: true,
+    asin: "B0HSLKF38B",
+    cover: "my-wife-fired-me-at-her-fathers-gala-then-her-family-lost-its-biggest-client-the-ex-husband-they-couldnt-break-book-1",
+    featured: true,
+    blurb: "At a black-tie gala in front of three hundred industry insiders, Caleb Mercer's father-in-law called him dead weight—and his wife handed him a pre-signed termination letter.\n\nFor three years at Whitcomb Freight & Storage, Caleb stayed out of the spotlight, working midnight loading docks and fixing broken dispatch boards so his wife's hundred-and-thirty-million-dollar family empire never missed a promise. The Whitcombs mistook his quiet loyalty for weakness. Within twenty-four hours, they cut his badge, served divorce papers at his highway motel, and circulated an internal memo hinting he walked out with company data.\n\nThey forgot one thing: Caleb Mercer always keeps the signed receipt.\n\nArmed with nothing but ten years of North Texas floor instincts and a clean chain of custody, Caleb steps onto the concrete at Dock Nine Logistics—a battered two-yard Fort Worth cross-dock bleeding cash twelve days short of payroll. When Whitcomb's crown-jewel twelve-million-dollar retail contract opens for public bid for the first time in six years, everyone expects a coronation.\n\nInstead, Caleb puts seventy-four working-class jobs, real receiver timestamps, and an eighty-load trial by fire up against the family that threw him away. Grant Whitcomb has country-club influence, Dallas litigators, and predatory pricing. Caleb has a handwritten dispatch board, steel-toed grit, and the one weapon his former family can't afford to face in daylight: audited truth.\n\nNo secret billionaire inheritance. No overnight miracles. Just cold ledger math, relentless operational competence, and a slow-burn corporate takedown earned one signed bill of lading at a time."
+  },
   {
     slug: "the-weight-of-tirren-a-short-fantasy",
     title: "The Weight of Tirren: A Short Fantasy",
