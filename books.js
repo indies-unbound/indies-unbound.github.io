@@ -60,6 +60,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "the-invitation-printed-twice-a-bookshop-cozy-mystery-moonwake-books-and-press-mysteries-book-1",
+    title: "The Invitation Printed Twice: A Bookshop Cozy Mystery (Moonwake Books & Press Mysteries Book 1)",
+    author: "azur-merritt",
+    series: "",
+    genres: ["mystery"],
+    subgenre: "Cozy mystery",
+    ku: true,
+    asin: "B0HQ7JJQMJ",
+    cover: "the-invitation-printed-twice-a-bookshop-cozy-mystery-moonwake-books-and-press-mysteries-book-1",
+    featured: true,
+    blurb: "When festival benefactor Grant Hollis is found dead on the floor of her letterpress workshop, book conservator Mara Quinn becomes the keeper of two dangerous things: a bookshop the police have sealed as a crime scene, and an invitation card that should not exist — one bearing the same words as a card printed in 1986, the year of Moonwake Harbor's unsolved waterfront fraud.\n\nWith her shop closed and suspicion drifting her way, Mara teams up with retired letter carrier Hazel Pike, following the paper trail through harbor ledgers and festival accounts that don't balance. The Invitation Printed Twice is Book 1 of the Moonwake Books & Press Mysteries, a clean cozy mystery series set on the Maine coast."
+  },
+  {
     slug: "the-dead-follow-her-father-the-briarport-protocol-book-1",
     title: "The Dead Follow Her Father (The Briarport Protocol Book 1)",
     author: "azur-merritt",
