@@ -60,6 +60,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "five-small-rings-an-illustrated-cozy-fantasy-short-story",
+    title: "Five Small Rings: An Illustrated Cozy Fantasy Short Story",
+    author: "mira-vale",
+    series: "",
+    genres: ["fantasy"],
+    subgenre: "Cozy fantasy",
+    ku: false,
+    asin: "B0HMZLTVY8",
+    cover: "five-small-rings-an-illustrated-cozy-fantasy-short-story",
+    featured: true,
+    blurb: "The night bell wakes Brin and opens the flowers that light the harbor steps. Bell mender Nella holds an empty bracket higher against the wall while Brin tests the turn with her laundry basket. Would the basket clear a pot with one glowing flower?\n\nAn illustrated cozy fantasy short story. Read the opening text in the official Kindle sample.\n\nThe story text, cover art, and interior illustrations were generated with AI."
+  },
+  {
     slug: "the-invitation-printed-twice-a-bookshop-cozy-mystery-moonwake-books-and-press-mysteries-book-1",
     title: "The Invitation Printed Twice: A Bookshop Cozy Mystery (Moonwake Books & Press Mysteries Book 1)",
     author: "azur-merritt",
