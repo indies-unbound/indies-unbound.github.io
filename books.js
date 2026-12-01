@@ -55,10 +55,27 @@ window.AUTHORS = {
   "azur-merritt": {
     name: "Azur Merritt",
     bio: "Azur Merritt writes the Moonwake Books & Press Mysteries, a clean cozy mystery series set in the fictional harbor town of Moonwake, Maine. Azur also writes The Briarport Protocol, a zombie survival thriller series set in a flooded, quarantined port city. Azur is happiest among secondhand bookshops, letterpress studios, and foggy New England harbors."
+  },
+  "angel-sors": {
+    name: "Angel Sors",
+    bio: "Angel Sors writes emotionally resonant YA/NA science-fantasy stories. Many are set in the Strimverse: a universe where identity, trauma, and connection shape every choice."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "birds-of-a-feather-birds-of-a-feather-series-book-1",
+    title: "Birds of a Feather (Birds of a Feather (Series) Book 1)",
+    author: "angel-sors",
+    series: "",
+    genres: ["scifi"],
+    subgenre: "Science fiction",
+    ku: true,
+    asin: "B0GJPZDMJF",
+    cover: "birds-of-a-feather-birds-of-a-feather-series-book-1",
+    featured: true,
+    blurb: "Book 1 of the Birds of a Feather Series. Set in the Strimverse."
+  },
   {
     slug: "the-missing-page-at-wrenwick-library",
     title: "The Missing Page at Wrenwick Library",
