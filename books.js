@@ -74,7 +74,7 @@ window.BOOKS = [
     asin: "B0GZQRYHG6",
     cover: "labelled-by-blood-definitive-edition-birds-of-a-feather-series",
     featured: true,
-    blurb: "A standalone companion novel set in the Strimverse."
+    blurb: "One identity. One truth.\nNeither buried.\n\nIn a world where identity defines legacy, Alex thinks they have it figured it out.\nUntil a faceless, water‑quiet entity comes from the static to watch, follow, hunt.\n\nReality glitches. Confessions cut deeper than wounds. Every action threatens the social tightrope Alex balances on every day.\n\nArmed with a pressure‑sharp instinct, Will Alex be crushed by mountainous weight? Or walk free from societal norms?\n\nSometimes, truths haunt you.\nOther times, they set you free.\n\nLabelled by Blood is a YA urban fantasy novel about identity, what it means to be seen, and how family can be redefined by actions and not just blood relations. Perfect for readers who love emotional intensity, character-driven storytelling, and worlds where the greatest battles are fought in the heart.\nA standalone companion novel set in the Strimverse."
   },
   {
     slug: "birds-of-a-feather-birds-of-a-feather-series-book-1",
