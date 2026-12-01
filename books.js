@@ -64,6 +64,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "labelled-by-blood-definitive-edition-birds-of-a-feather-series",
+    title: "Labelled by Blood: Definitive Edition (Birds of a Feather (Series))",
+    author: "angel-sors",
+    series: "",
+    genres: ["horror"],
+    subgenre: "Horror",
+    ku: true,
+    asin: "B0GZQRYHG6",
+    cover: "labelled-by-blood-definitive-edition-birds-of-a-feather-series",
+    featured: true,
+    blurb: "A standalone companion novel set in the Strimverse."
+  },
+  {
     slug: "birds-of-a-feather-birds-of-a-feather-series-book-1",
     title: "Birds of a Feather (Birds of a Feather (Series) Book 1)",
     author: "angel-sors",
