@@ -59,10 +59,53 @@ window.AUTHORS = {
   "angel-sors": {
     name: "Angel Sors",
     bio: "Angel Sors writes emotionally resonant YA/NA science-fantasy stories. Many are set in the Strimverse: a universe where identity, trauma, and connection shape every choice."
+  },
+  "isa-j": {
+    name: "Isa J",
+    bio: "Isa J writes love stories with teeth — slow-burn MM romance, gothic romance, and high-heat shorts. WILD TURF, her campus lacrosse romance, follows a team captain and the scholarship kid who was never supposed to get close."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "wild-turf-an-mm-second-chance-sports-romance",
+    title: "Wild Turf: An MM Second-Chance Sports Romance",
+    author: "isa-j",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Contemporary romance",
+    ku: true,
+    asin: "B0HNS4HTB7",
+    cover: "wild-turf-an-mm-second-chance-sports-romance",
+    featured: true,
+    blurb: "College linebacker Ethan (#44) never misses a tackle — until Noah, the quiet boy with the books, takes him down. Free to read on Kindle Unlimited."
+  },
+  {
+    slug: "where-the-lights-return-a-novel-of-loss-and-chosen-family",
+    title: "Where the Lights Return: A Novel of Loss and Chosen Family",
+    author: "isa-j",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Contemporary romance",
+    ku: true,
+    asin: "B0GZ2VG8SY",
+    cover: "where-the-lights-return-a-novel-of-loss-and-chosen-family",
+    featured: true,
+    blurb: "Ten years apart, one light left on: Graham comes back to Owen, the man who never stopped waiting. Free to read on Kindle Unlimited."
+  },
+  {
+    slug: "one-night-with-the-race-car-driver-a-short-possessive-mm-sports-romance",
+    title: "ONE NIGHT WITH THE RACE CAR DRIVER: A Short Possessive MM Sports Romance",
+    author: "isa-j",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Contemporary romance",
+    ku: true,
+    asin: "B0HCP52WM3",
+    cover: "one-night-with-the-race-car-driver-a-short-possessive-mm-sports-romance",
+    featured: true,
+    blurb: "Luca Ferrer, a painter who posts anonymously online, breaks his own rules for Dario Marchetti, a race car driver — one night in Barcelona that refuses to stay one night. FREE Nov 30–Dec 4, 2026 ($2.99 otherwise); free to read on Kindle Unlimited."
+  },
   {
     slug: "labelled-by-blood-definitive-edition-birds-of-a-feather-series",
     title: "Labelled by Blood: Definitive Edition (Birds of a Feather (Series))",
