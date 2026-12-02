@@ -184,10 +184,24 @@
     if (!b?.slug) return;
     gcCount({ path: "amazon-click/" + b.slug, title: "Amazon click: " + (b.title || b.slug), event: true });
   }
+  function trackSampleClick(b) {
+    if (!b?.slug) return;
+    gcCount({ path: "sample_click/" + b.slug, title: "Sample click: " + (b.title || b.slug), event: true });
+  }
 
   /* ---------- modal ---------- */
   let lastFocus = null;
   const amazon = (b, tld) => `https://www.amazon.${tld}/dp/${encodeURIComponent(b.asin)}`;
+  const defaultSampleUrl = b => `https://read.amazon.com/sample/${encodeURIComponent(b.asin)}?clientId=share`;
+  function sampleHref(b) {
+    if (b.sampleUrl) {
+      try {
+        const u = new URL(b.sampleUrl);
+        if (u.protocol === "http:" || u.protocol === "https:") return u.href;
+      } catch (e) { /* fall through to the ASIN default */ }
+    }
+    return b.asin ? defaultSampleUrl(b) : "";
+  }
   const shareLink = b => `${baseUrl()}?ref=${encodeURIComponent(b.author)}#book/${encodeURIComponent(b.slug)}`;
   function openModal(slug) {
     const b = BOOKS.find(x => x.slug === slug); if (!b) return closeModal(true);
@@ -196,6 +210,9 @@
     const buy = b.asin
       ? `<a class="btn btn--amazon" href="${amazon(b, "co.uk")}" target="_blank" rel="noopener">🇬🇧 Amazon UK</a><a class="btn btn--amazon" href="${amazon(b, "com")}" target="_blank" rel="noopener">🇺🇸 Amazon US</a>`
       : `<a class="btn btn--gold" href="${esc(b.link || a.website)}" target="_blank" rel="noopener">${b.comingSoon ? "Follow for release news" : "Find it on the author's site"} →</a>`;
+    const sample = (b.asin && sampleHref(b))
+      ? `<a class="btn btn--sample" href="${esc(sampleHref(b))}" target="_blank" rel="noopener">Read a sample</a>`
+      : "";
     $(".modal__panel").style.setProperty("--a", g.accent);
     $("#modalBody").innerHTML = `
       <div><div class="modal__cover">${coverHTML(b, "360px").replace('loading="lazy"', 'loading="eager"')}</div>
@@ -206,7 +223,7 @@
         ${b.series ? `<span class="modal__series">${esc(b.series)}${b.comingSoon ? " · Coming soon" : ""}</span>` : b.comingSoon ? `<span class="modal__series">Coming soon</span>` : ""}
         <div class="badges">${badgesHTML(b, true)}</div>
         <p class="modal__blurb">${esc(b.blurb)}</p>
-        <div class="modal__actions">${buy}<button class="btn btn--ghost" type="button" id="copyShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copy Share Link</button></div>
+        <div class="modal__actions">${buy}${sample}<button class="btn btn--ghost" type="button" id="copyShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copy Share Link</button></div>
         <div class="author-spot"><div class="author-spot__avatar">${esc(a.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</div>
           <div><h4>${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h4><p>${esc(a.bio || "")}</p>${a.website ? `<a href="${esc(a.website)}" target="_blank" rel="noopener">Visit ${esc(a.name.split(" ")[0])}'s website →</a>` : ""}</div></div>
       </div>`;
@@ -214,6 +231,9 @@
     trackBookView(b);
     $$(".btn--amazon", $("#modalBody")).forEach(a => {
       a.addEventListener("click", () => trackAmazonClick(b));
+    });
+    $$(".btn--sample", $("#modalBody")).forEach(a => {
+      a.addEventListener("click", () => trackSampleClick(b));
     });
     const m = $("#modal"); m.hidden = false; document.body.classList.add("modal-open");
     $(".modal__close").focus({ preventScroll: true });
