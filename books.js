@@ -143,7 +143,7 @@ window.BOOKS = [
     asin: "B0HNF2XH7Z",
     cover: "the-missing-page-at-wrenwick-library",
     featured: true,
-    blurb: "Beth Fenwick has approved a library exhibit label claiming a local woman never returned twenty-four books. The day before opening, she checks the old ledger and finds page 49 where page 47 should be. A leaf is missing, and a family’s reputation hangs on a claim Beth still has to verify.\n\nFollow the paper trail to the answer in one short, standalone cozy mystery. Choose “Read sample” on the U.S. Kindle page.\n\nThe story text, cover, and interior illustrations were generated with AI."
+    blurb: "Beth Fenwick has approved a library exhibit label claiming a local woman never returned twenty-four books. The day before opening, she checks the old ledger and finds page 49 where page 47 should be. A leaf is missing, and a family’s reputation hangs on a claim Beth still has to verify.\n\nFollow the paper trail to the answer in one short, standalone cozy mystery.\n\nThe story text, cover, and interior illustrations were generated with AI."
   },
   {
     slug: "five-small-rings-an-illustrated-cozy-fantasy-short-story",
