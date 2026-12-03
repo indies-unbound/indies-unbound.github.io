@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202s">
+<link rel="stylesheet" href="styles.css?v=20261203a">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -221,13 +221,24 @@
   </section>
 </main>
 
+<!-- FACEBOOK -->
+<section class="fb-band" id="facebook" aria-labelledby="fbTitle">
+  <div class="fb-band__inner">
+    <div class="fb-band__text">
+      <h2 id="fbTitle">Follow Indies Unbound on Facebook</h2>
+      <p>New indie books and authors, as they arrive. Know a reader who loves hidden gems, or an author who should be listed? Bring them along.</p>
+    </div>
+    <a class="btn btn--gold fb-band__btn" id="fbFollow" href="https://www.facebook.com/profile.php?id=61597290265216" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg> Follow on Facebook</a>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="footer__inner">
     <div>
       <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand__word">Indies <em>Unbound</em></span></a>
       <p class="footer__note">A community-powered indie bookshop. Free for readers, forever — no ads, no cookies, no personal details collected. Amazon links go straight to the author's listing.</p>
     </div>
-    <div class="footer__links"><a href="#genres">Shelves</a><a href="#how">How it works</a><a href="#join">Join</a><a href="#updateListing">Already listed? Request a cover, blurb or link update</a></div>
+    <div class="footer__links"><a href="#genres">Shelves</a><a href="#how">How it works</a><a href="#join">Join</a><a href="#updateListing">Already listed? Request a cover, blurb or link update</a><a href="https://www.facebook.com/profile.php?id=61597290265216" target="_blank" rel="noopener" class="js-fb">Follow on Facebook</a></div>
     <div class="ref-badge" id="refBadge" hidden></div>
   </div>
   <p class="footer__copy">© <span id="year"></span> Indies Unbound · Books &amp; covers © their authors.</p>
@@ -244,7 +255,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="books.js?v=20261202e"></script>
-<script src="app.js?v=20261202s"></script>
+<script src="app.js?v=20261203a"></script>
 <script>
 (function () {
   var INVITE_URL = "https://indies-unbound.github.io/#join";

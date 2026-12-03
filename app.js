@@ -180,6 +180,15 @@
     gcOpenSlug = b.slug;
     gcCount({ path: "/book/" + b.slug, title: (b.title || b.slug) + " — Indies Unbound" });
   }
+  let gcOpenAuthor = null;
+  function trackAuthorView(slug, a) {
+    if (!slug || gcOpenAuthor === slug) return;
+    gcOpenAuthor = slug;
+    gcCount({ path: "/author/" + slug, title: (a?.name || slug) + " (author) — Indies Unbound" });
+  }
+  function trackFacebookClick(where) {
+    gcCount({ path: "facebook-click/" + where, title: "Facebook follow click: " + where, event: true });
+  }
   function trackAmazonClick(b) {
     if (!b?.slug) return;
     gcCount({ path: "amazon-click/" + b.slug, title: "Amazon click: " + (b.title || b.slug), event: true });
@@ -203,6 +212,35 @@
     return b.asin ? defaultSampleUrl(b) : "";
   }
   const shareLink = b => `${baseUrl()}?ref=${encodeURIComponent(b.author)}#book/${encodeURIComponent(b.slug)}`;
+  const authorLink = slug => `${baseUrl()}?ref=${encodeURIComponent(slug)}#author/${encodeURIComponent(slug)}`;
+  const miniHTML = (b, showAuthor) =>
+    `<button class="mini" type="button" data-slug="${esc(b.slug)}" aria-label="${esc(b.title)} by ${esc(authorOf(b).name)} — view details"><span class="mini__cover">${coverHTML(b, "112px")}</span><span class="mini__title">${esc(b.title)}</span>${showAuthor ? `<span class="mini__by">${esc(authorOf(b).name)}</span>` : ""}</button>`;
+  /* Up to 3 books by other authors on the same primary shelf. One book per
+     author first (so a single author can't fill the row), starting point
+     varies per book so every title doesn't recommend the same neighbours. */
+  function shelfPicks(b, exclude) {
+    const pool = BOOKS.filter(x => x.slug !== b.slug && x.author !== b.author && x.genres[0] === b.genres[0] && !exclude.has(x.slug));
+    let h = 0; for (const ch of b.slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const start = pool.length ? h % pool.length : 0;
+    const rot = pool.slice(start).concat(pool.slice(0, start));
+    const seen = new Set(), picks = [];
+    for (const x of rot) {
+      if (picks.length >= 3) break;
+      if (!seen.has(x.author)) { seen.add(x.author); picks.push(x); }
+    }
+    return picks;
+  }
+  function moreHTML(b, g, a) {
+    const others = BOOKS.filter(x => x.author === b.author && x.slug !== b.slug);
+    const picks = shelfPicks(b, new Set(others.map(x => x.slug)));
+    const sections = [];
+    if (others.length) sections.push(`<section class="more"><h4>More by ${esc(a.name)} <a href="#author/${esc(b.author)}">View all ${others.length + 1} books →</a></h4><div class="more__row">${others.map(x => miniHTML(x, false)).join("")}</div></section>`);
+    if (picks.length) sections.push(`<section class="more"><h4>Other books on the ${esc(g.name)} shelf</h4><div class="more__row">${picks.map(x => miniHTML(x, true)).join("")}</div></section>`);
+    return sections.length ? `<div class="modal__more">${sections.join("")}</div>` : "";
+  }
+  function bindMini(root) {
+    $$(".mini", root).forEach(m => m.addEventListener("click", () => { location.hash = "book/" + m.dataset.slug; }));
+  }
   function openModal(slug) {
     const b = BOOKS.find(x => x.slug === slug); if (!b) return closeModal(true);
     const g = genreOf(b.genres[0]), a = authorOf(b);
@@ -225,9 +263,12 @@
         <p class="modal__blurb">${esc(b.blurb)}</p>
         <div class="modal__actions">${buy}${sample}<button class="btn btn--ghost" type="button" id="copyShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copy Share Link</button></div>
         <div class="author-spot"><div class="author-spot__avatar">${esc(a.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</div>
-          <div><h4>${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h4><p>${esc(a.bio || "")}</p>${a.website ? `<a href="${esc(a.website)}" target="_blank" rel="noopener">Visit ${esc(a.name.split(" ")[0])}'s website →</a>` : ""}</div></div>
-      </div>`;
+          <div><h4>${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h4><p>${esc(a.bio || "")}</p><div class="author-spot__links">${a.website ? `<a href="${esc(a.website)}" target="_blank" rel="noopener">Visit ${esc(a.name.split(" ")[0])}'s website →</a>` : ""}<button type="button" id="copyAuthor">Copy author link</button></div></div></div>
+      </div>${moreHTML(b, g, a)}`;
     $("#copyShare").addEventListener("click", () => copy(shareLink(b), "Share link copied — paste it anywhere!"));
+    $("#copyAuthor").addEventListener("click", () => copy(authorLink(b.author), "Author link copied — paste it anywhere!"));
+    bindMini($("#modalBody"));
+    gcOpenAuthor = null;
     trackBookView(b);
     $$(".btn--amazon", $("#modalBody")).forEach(a => {
       a.addEventListener("click", () => trackAmazonClick(b));
@@ -236,20 +277,51 @@
       a.addEventListener("click", () => trackSampleClick(b));
     });
     const m = $("#modal"); m.hidden = false; document.body.classList.add("modal-open");
+    $(".modal__panel").scrollTop = 0;
     $(".modal__close").focus({ preventScroll: true });
     document.title = `${b.title} — Indies Unbound`;
   }
+  function openAuthor(slug) {
+    const a = AUTHORS[slug], list = BOOKS.filter(x => x.author === slug);
+    if (!a || !list.length) return closeModal(true);
+    lastFocus = lastFocus || document.activeElement;
+    $(".modal__panel").style.setProperty("--a", "var(--gold)");
+    const n = list.length;
+    $("#modalBody").innerHTML = `
+      <div class="author-view">
+        <div class="author-view__head">
+          <div class="author-spot__avatar">${esc(a.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</div>
+          <div>
+            <p class="author-view__count">${n} ${n === 1 ? "book" : "books"} on Indies Unbound</p>
+            <h2 id="modalTitle">${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h2>
+            ${a.bio ? `<p class="author-view__bio">${esc(a.bio)}</p>` : ""}
+            <div class="modal__actions"><button class="btn btn--gold btn--sm" type="button" id="copyAuthor">Copy author link</button>${a.website ? `<a class="btn btn--ghost btn--sm" href="${esc(a.website)}" target="_blank" rel="noopener">Author's website →</a>` : ""}</div>
+          </div>
+        </div>
+        <div class="author-view__grid">${list.map(x => miniHTML(x, false)).join("")}</div>
+      </div>`;
+    $("#copyAuthor").addEventListener("click", () => copy(authorLink(slug), "Author link copied — paste it anywhere!"));
+    bindMini($("#modalBody"));
+    gcOpenSlug = null;
+    trackAuthorView(slug, a);
+    const m = $("#modal"); m.hidden = false; document.body.classList.add("modal-open");
+    $(".modal__panel").scrollTop = 0;
+    $(".modal__close").focus({ preventScroll: true });
+    document.title = `${a.name} — Indies Unbound`;
+  }
   function closeModal(fromRoute) {
     const m = $("#modal"); if (m.hidden) return;
-    gcOpenSlug = null;
+    gcOpenSlug = null; gcOpenAuthor = null;
     m.hidden = true; document.body.classList.remove("modal-open");
     document.title = "Indies Unbound — Discover hidden-gem indie books";
-    if (!fromRoute && location.hash.startsWith("#book/")) history.replaceState(null, "", location.pathname + location.search);
+    if (!fromRoute && (location.hash.startsWith("#book/") || location.hash.startsWith("#author/"))) history.replaceState(null, "", location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); lastFocus = null;
   }
   function route() {
     const h = decodeURIComponent(location.hash);
-    if (h.startsWith("#book/")) openModal(h.slice(6)); else closeModal(true);
+    if (h.startsWith("#book/")) openModal(h.slice(6));
+    else if (h.startsWith("#author/")) openAuthor(h.slice(8));
+    else closeModal(true);
   }
   function initModal() {
     $("#modal").addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
@@ -261,6 +333,7 @@
         else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
       }
     });
+    $$("#fbFollow, .js-fb").forEach(a => a.addEventListener("click", () => trackFacebookClick(a.id ? "band" : "footer")));
     window.addEventListener("hashchange", route);
     route();
   }
