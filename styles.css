@@ -392,3 +392,30 @@ section{position:relative;z-index:2}
   .nav__links{gap:18px}
   .search{width:280px}
 }
+
+/* Preview only: on a stacked (phone/tablet) hero, put a spotlight
+   cover on the first screen, under the headline. Desktop is unchanged. */
+@media (max-width: 960px) {
+  .hero__copy{display:contents}
+  .hero__inner{gap:0}
+  .hero__copy > .eyebrow,
+  .hero h1,
+  .lede,
+  .hero__ctas,
+  .hero__stats{min-width:0;max-width:100%}
+  .hero .eyebrow{order:1}
+  .hero h1{order:2;margin:0 0 28px}
+  .spotlight{order:3;margin:0 0 36px}
+  .lede{order:4;margin-top:8px}
+  .hero__ctas{order:5}
+  .hero__stats{order:6}
+}
+
+@media (max-width: 640px) {
+  .hero{padding:32px 18px 60px}
+  .spotlight{display:flex;flex-direction:column;padding:20px 14px 16px}
+  .spotlight__label{order:0}
+  .spotlight__stage{order:1}
+  .spotlight__nav{order:2;margin-top:10px}
+  .spotlight__meta{order:3;margin-top:16px;min-height:0}
+}
