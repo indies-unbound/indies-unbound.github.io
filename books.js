@@ -69,6 +69,7 @@ window.AUTHORS = {
 window.BOOKS = [
   {
     slug: "wild-turf-an-mm-second-chance-sports-romance",
+    added: "2026-12-02", // real date: first commit that listed this book in books.js (git history)
     title: "Wild Turf: An MM Second-Chance Sports Romance",
     author: "isa-j",
     series: "",
@@ -82,6 +83,7 @@ window.BOOKS = [
   },
   {
     slug: "where-the-lights-return-a-novel-of-loss-and-chosen-family",
+    added: "2026-12-02", // real date: first commit that listed this book in books.js (git history)
     title: "Where the Lights Return: A Novel of Loss and Chosen Family",
     author: "isa-j",
     series: "",
@@ -95,6 +97,7 @@ window.BOOKS = [
   },
   {
     slug: "one-night-with-the-race-car-driver-a-short-possessive-mm-sports-romance",
+    added: "2026-12-02", // real date: first commit that listed this book in books.js (git history)
     title: "ONE NIGHT WITH THE RACE CAR DRIVER: A Short Possessive MM Sports Romance",
     author: "isa-j",
     series: "",
@@ -108,6 +111,7 @@ window.BOOKS = [
   },
   {
     slug: "labelled-by-blood-definitive-edition-birds-of-a-feather-series",
+    added: "2026-12-01", // real date: first commit that listed this book in books.js (git history)
     title: "Labelled by Blood: Definitive Edition (Birds of a Feather (Series))",
     author: "angel-sors",
     series: "",
@@ -121,6 +125,7 @@ window.BOOKS = [
   },
   {
     slug: "birds-of-a-feather-birds-of-a-feather-series-book-1",
+    added: "2026-12-01", // real date: first commit that listed this book in books.js (git history)
     title: "Birds of a Feather (Birds of a Feather (Series) Book 1)",
     author: "angel-sors",
     series: "",
@@ -134,6 +139,7 @@ window.BOOKS = [
   },
   {
     slug: "the-missing-page-at-wrenwick-library",
+    added: "2026-11-30", // real date: first commit that listed this book in books.js (git history)
     title: "The Missing Page at Wrenwick Library",
     author: "mira-vale",
     series: "",
@@ -147,6 +153,7 @@ window.BOOKS = [
   },
   {
     slug: "five-small-rings-an-illustrated-cozy-fantasy-short-story",
+    added: "2026-11-30", // real date: first commit that listed this book in books.js (git history)
     title: "Five Small Rings: An Illustrated Cozy Fantasy Short Story",
     author: "mira-vale",
     series: "",
@@ -160,6 +167,7 @@ window.BOOKS = [
   },
   {
     slug: "the-invitation-printed-twice-a-bookshop-cozy-mystery-moonwake-books-and-press-mysteries-book-1",
+    added: "2026-11-30", // real date: first commit that listed this book in books.js (git history)
     title: "The Invitation Printed Twice: A Bookshop Cozy Mystery (Moonwake Books & Press Mysteries Book 1)",
     author: "azur-merritt",
     series: "",
@@ -173,6 +181,7 @@ window.BOOKS = [
   },
   {
     slug: "the-dead-follow-her-father-the-briarport-protocol-book-1",
+    added: "2026-11-30", // real date: first commit that listed this book in books.js (git history)
     title: "The Dead Follow Her Father (The Briarport Protocol Book 1)",
     author: "azur-merritt",
     series: "",
@@ -186,6 +195,7 @@ window.BOOKS = [
   },
   {
     slug: "my-wife-fired-me-at-her-fathers-gala-then-her-family-lost-its-biggest-client-the-ex-husband-they-couldnt-break-book-1",
+    added: "2026-11-30", // real date: first commit that listed this book in books.js (git history)
     title: "My Wife Fired Me at Her Father’s Gala—Then Her Family Lost Its Biggest Client (The Ex-Husband They Couldn’t Break Book 1)",
     author: "walker-stratton",
     series: "",
@@ -199,6 +209,7 @@ window.BOOKS = [
   },
   {
     slug: "the-weight-of-tirren-a-short-fantasy",
+    added: "2026-11-29", // real date: first commit that listed this book in books.js (git history)
     title: "The Weight of Tirren: A Short Fantasy",
     author: "mira-vale",
     series: "",
@@ -212,6 +223,7 @@ window.BOOKS = [
   },
   {
     slug: "shadow-works",
+    added: "2026-11-28", // real date: first commit that listed this book in books.js (git history)
     title: "Shadow Works",
     author: "corvus-ferdinand",
     series: "",
@@ -225,6 +237,7 @@ window.BOOKS = [
   },
   {
     slug: "the-luminous-years-a-novel",
+    added: "2026-11-28", // real date: first commit that listed this book in books.js (git history)
     title: "THE LUMINOUS YEARS: A Novel",
     author: "ahmed-refaat-abdelaziz",
     series: "",
@@ -238,6 +251,7 @@ window.BOOKS = [
   },
   {
     slug: "currents-of-steel-and-fire-a-high-stakes-second-chance-and-corporate-suspense-romance",
+    added: "2026-11-28", // real date: first commit that listed this book in books.js (git history)
     title: "Currents of Steel and Fire: A High-Stakes Second Chance & Corporate Suspense Romance",
     author: "ahmed-refaat-abdelaziz",
     series: "",
@@ -251,6 +265,7 @@ window.BOOKS = [
   },
   {
     slug: "the-beast-within-a-chronicle-of-transformation",
+    added: "2026-11-28", // real date: first commit that listed this book in books.js (git history)
     title: "THE BEAST WITHIN: A Chronicle of Transformation",
     author: "ahmed-refaat-abdelaziz",
     series: "",
@@ -264,6 +279,7 @@ window.BOOKS = [
   },
   {
     slug: "bizarre-tales-from-eracsia-nightmares",
+    added: "2026-11-28", // real date: first commit that listed this book in books.js (git history)
     title: "Bizarre Tales from Eracsia: Nightmares",
     author: "alexander-joem",
     series: "Bizarre Tales from Eracsia · Volume 1",
@@ -277,6 +293,7 @@ window.BOOKS = [
   },
   {
     slug: "my-husband-promised",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "My Husband Promised His Mistress My House",
     author: "richard-pidwell",
     series: "The Bellweather Betrayals · Book 1",
@@ -291,6 +308,7 @@ window.BOOKS = [
   },
   {
     slug: "my-husband-gave-his-mistress-my-wedding-vows",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "My Husband Gave His Mistress My Wedding Vows",
     author: "richard-pidwell",
     series: "The Bellweather Betrayals · Book 2",
@@ -305,6 +323,7 @@ window.BOOKS = [
   },
   {
     slug: "the-garden-of-broken-promises",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "The Garden of Broken Promises",
     author: "richard-pidwell",
     series: "The Garden of Unkept Vows · Book 1",
@@ -321,6 +340,7 @@ window.BOOKS = [
   },
   {
     slug: "the-neighbours-silence",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "The Neighbour's Silence",
     author: "richard-pidwell",
     series: "",
@@ -350,6 +370,7 @@ A quietly unsettling British psychological suspense short read about memory, mis
   },
   {
     slug: "clear-to-proceed",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "Clear to Proceed",
     author: "richard-pidwell",
     series: "The Solen Trilogy · Prequel",
@@ -364,6 +385,7 @@ A quietly unsettling British psychological suspense short read about memory, mis
   },
   {
     slug: "the-narrow-water",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "The Narrow Water",
     author: "richard-pidwell",
     series: "The Solen Trilogy · Book 1",
@@ -390,6 +412,7 @@ The Narrow Water is the first book in The SOLEN Trilogy, a British post-apocalyp
   },
   {
     slug: "the-static-bride",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "The Static Bride",
     author: "richard-pidwell",
     series: "",
@@ -444,6 +467,7 @@ The Static Bride is a British occult horror novel of cursed recordings, impossib
   },
   {
     slug: "mindscript",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "Mindscript",
     author: "richard-pidwell",
     series: "Mindscript",
@@ -501,6 +525,7 @@ When they speak, the voice isn't their own.
   },
   {
     slug: "the-grammar-of-attention",
+    added: "2026-11-27", // real date: first commit that listed this book in books.js (git history)
     title: "The Grammar of Attention",
     author: "richard-pidwell",
     series: "Mindscript · Prequel",

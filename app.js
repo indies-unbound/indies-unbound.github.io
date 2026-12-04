@@ -57,9 +57,12 @@
     const stage = $("#spotlightStage");
     stage.innerHTML = featured.map((b, i) =>
       `<a class="spot-cover" href="#book/${esc(b.slug)}" data-i="${i}" aria-label="Open ${esc(b.title)}">${coverHTML(b, "250px").replace('loading="lazy"', i < 3 ? 'loading="eager"' : 'loading="lazy"')}</a>`).join("");
-    $("#spotlightDots").innerHTML = featured.map((b, i) =>
-      `<button role="tab" aria-label="${esc(b.title)}" data-i="${i}"></button>`).join("");
-    $("#spotlightDots").addEventListener("click", e => { const i = e.target.closest("button")?.dataset.i; if (i != null) { setSpot(+i); restartSpot(); } });
+    $("#spotPrev").addEventListener("click", () => { setSpot(spotIdx - 1); restartSpot(); });
+    $("#spotNext").addEventListener("click", () => { setSpot(spotIdx + 1); restartSpot(); });
+    $(".spotlight").addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") { setSpot(spotIdx - 1); restartSpot(); }
+      else if (e.key === "ArrowRight") { setSpot(spotIdx + 1); restartSpot(); }
+    });
     stage.addEventListener("click", e => {
       const a = e.target.closest(".spot-cover"); if (!a) return;
       const i = +a.dataset.i;
@@ -78,11 +81,26 @@
       el.dataset.pos = Math.abs(d) <= 1 ? String(d) : "hidden";
       el.tabIndex = d === 0 ? 0 : -1;
     });
-    $$("#spotlightDots button").forEach((b, j) => b.setAttribute("aria-selected", j === spotIdx));
+    $("#spotCount").textContent = `${spotIdx + 1} of ${n}`;
     const b = featured[spotIdx], g = genreOf(b.genres[0]);
     $("#spotlightMeta").innerHTML = `<span class="tag" style="color:${g.accent}">${esc(g.name)}${b.comingSoon ? " · Coming soon" : ""}</span><h3>${esc(b.title)}</h3><p>${esc(b.series || b.subgenre)} · ${esc(authorOf(b).name)}</p>`;
   }
   function restartSpot() { clearInterval(spotTimer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) spotTimer = setInterval(() => setSpot(spotIdx + 1), 5000); }
+
+  /* ---------- new on the shelves ---------- */
+  // Newest first by real `added` date (day). Same-day books keep catalogue order
+  // (the catalogue lists the most recently added first). Books without a date are skipped.
+  function renderNewShelf() {
+    const dated = BOOKS.map((b, i) => ({ b, i })).filter(x => x.b.added);
+    dated.sort((x, y) => y.b.added.localeCompare(x.b.added) || x.i - y.i);
+    const picks = dated.slice(0, 6).map(x => x.b);
+    if (!picks.length) return;
+    const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+    $("#newShelfRow").innerHTML = picks.map(b =>
+      `<button class="mini mini--new" type="button" data-slug="${esc(b.slug)}" aria-label="${esc(b.title)} by ${esc(authorOf(b).name)}, added ${fmt(b.added)} — view details"><span class="mini__cover">${coverHTML(b, "160px")}<span class="mini__new">New</span></span><span class="mini__title">${esc(b.title)}</span><span class="mini__by">${esc(authorOf(b).name)}</span><span class="mini__date">Added ${fmt(b.added)}</span></button>`).join("");
+    $$(".mini", $("#newShelfRow")).forEach(m => m.addEventListener("click", () => { location.hash = "book/" + m.dataset.slug; }));
+    $("#newShelf").hidden = false;
+  }
 
   /* ---------- genres & shelves ---------- */
   function renderPills() {
@@ -629,5 +647,5 @@
 
   /* ---------- boot ---------- */
   $("#year").textContent = new Date().getFullYear();
-  initReferral(); renderStats(); renderSpotlight(); renderPills(); renderShelves(); initFilters(); initForm(); initUpdateForm(); initSubmittedBanner(); initModal();
+  initReferral(); renderStats(); renderSpotlight(); renderNewShelf(); renderPills(); renderShelves(); initFilters(); initForm(); initUpdateForm(); initSubmittedBanner(); initModal();
 })();

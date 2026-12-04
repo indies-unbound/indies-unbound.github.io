@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261203b">
+<link rel="stylesheet" href="styles.css?v=20261204a">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -74,9 +74,22 @@
         <div class="spotlight__label">Founding Spotlight</div>
         <div class="spotlight__stage" id="spotlightStage"></div>
         <div class="spotlight__meta" id="spotlightMeta"></div>
-        <div class="spotlight__dots" id="spotlightDots" role="tablist" aria-label="Choose featured book"></div>
+        <div class="spotlight__nav" id="spotlightNav">
+          <button type="button" class="spot-arrow spot-arrow--prev" id="spotPrev" aria-label="Previous book"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="spotlight__count" id="spotCount" aria-hidden="true"></span>
+          <button type="button" class="spot-arrow spot-arrow--next" id="spotNext" aria-label="Next book"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </aside>
     </div>
+  </section>
+
+  <!-- NEW ON THE SHELVES -->
+  <section class="newshelf" id="newShelf" aria-labelledby="newShelfTitle" hidden>
+    <div class="section-head">
+      <p class="eyebrow">Just listed</p>
+      <h2 id="newShelfTitle">New on the shelves</h2>
+    </div>
+    <div class="newshelf__row" id="newShelfRow"></div>
   </section>
 
   <!-- GENRES -->
@@ -255,8 +268,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=20261202e"></script>
-<script src="app.js?v=20261203a"></script>
+<script src="books.js?v=20261204a"></script>
+<script src="app.js?v=20261204a"></script>
 <script>
 (function () {
   var INVITE_URL = "https://indies-unbound.github.io/#join";
