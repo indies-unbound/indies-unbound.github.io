@@ -74,6 +74,35 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "the-door-keeper-a-novel-of-shadows-and-light",
+    added: "2026-12-05", // real date: first commit that listed this book in books.js (git history)
+    title: "The Door Keeper: A Novel of Shadows and Light",
+    author: "ahmed-refaat-abdelaziz",
+    series: "",
+    genres: ["fantasy"],
+    subgenre: "Contemporary fantasy",
+    ku: true,
+    asin: "B0HTKGJ935",
+    cover: "the-door-keeper-a-novel-of-shadows-and-light",
+    featured: true,
+    blurb: "He was nine when he heard the door close. He spent the rest of his life learning to open it. Adrian Vale has always heard what silence hides. When a mysterious teacher arrives with ash-colored eyes and a cane, Adrian discovers that his strange gift is not a curse—it is a door. But every door has a shadow, and a man named Silas Vane has learned to cut shadows away. From a well beneath a tannery to a room built of smoke, from a school hidden in memory to a stable by the river where the door is always open, Adrian must choose: become the weapon the world wants, or become the man who knocks. The Door Keeper is a sweeping novel of grief and light, of mentors and betrayals, and of the terrifying, necessary act of feeling everything."
+  },
+  {
+    slug: "the-memory-thieves-a-novel-of-the-mind-wars",
+    added: "2026-12-05", // real date: first commit that listed this book in books.js (git history)
+    title: "The Memory Thieves: A Novel of the Mind Wars",
+    author: "ahmed-refaat-abdelaziz",
+    series: "",
+    genres: ["scifi"],
+    subgenre: "Science fiction",
+    ku: false,
+    asin: "B0HTVJ2D5P",
+    format: "paperback",
+    cover: "the-memory-thieves-a-novel-of-the-mind-wars",
+    featured: true,
+    blurb: "They called it the Mnemosyne Device. Not a bomb. Not a plague. A frequency. An invisible wave that erased memory, dissolved identity, and left behind millions of perfectly obedient, perfectly empty shells. Governments fell. Cities went silent. Humanity forgot itself. But one man remembered. Dr. Alistair Thorne — a genius neuroscientist haunted by a truth no one else could see — built a sanctuary of memory in a world of oblivion. Spanning five centuries, from the ruins of the Great Cognitive War to the birth of a new human consciousness among the stars, The Memory Thieves is a sweeping, mind-bending epic of love, loss, and the terrifying power of the human mind."
+  },
+  {
     slug: "the-architects-of-the-infinite-a-novel-of-genius-sacrifice-and-the-unconquerable-human-spirit",
     added: "2026-12-05", // real date: first commit that listed this book in books.js (git history)
     title: "THE ARCHITECTS OF THE INFINITE: A Novel of Genius, Sacrifice, and the Unconquerable Human Spirit",
