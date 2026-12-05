@@ -63,10 +63,45 @@ window.AUTHORS = {
   "isa-j": {
     name: "Isa J",
     bio: "Isa J writes love stories with teeth — slow-burn MM romance, gothic romance, and high-heat shorts. WILD TURF, her campus lacrosse romance, follows a team captain and the scholarship kid who was never supposed to get close."
+  },
+  "tim-lloyd": {
+    name: "Tim Lloyd"
+  },
+  "kaelen-ashford": {
+    name: "Kaelen Ashford"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-architects-of-the-infinite-a-novel-of-genius-sacrifice-and-the-unconquerable-human-spirit",
+    added: "2026-12-05", // real date: first commit that listed this book in books.js (git history)
+    title: "THE ARCHITECTS OF THE INFINITE: A Novel of Genius, Sacrifice, and the Unconquerable Human Spirit",
+    author: "kaelen-ashford",
+    series: "",
+    genres: ["fantasy"],
+    subgenre: "Epic fantasy",
+    ku: true,
+    asin: "B0H8TRLHPR",
+    cover: "the-architects-of-the-infinite-a-novel-of-genius-sacrifice-and-the-unconquerable-human-spirit",
+    featured: true,
+    blurb: "Kaelen Ashford is seventeen years old, brilliant beyond measure, and haunted by whispers only he can hear. When he enters the legendary Blackwood Academy for Spiritual Sciences, he discovers a world where consciousness shapes reality—and where an ancient darkness is stirring. Armed with impossible genius and an unshakeable belief in the power of compassion, Kaelen gathers an unlikely alliance: Amaris, the headmaster's daughter whose healing gifts rival his own; Lira, a shadow-artist who sees what others cannot; and a cast of dreamers, inventors, and outcasts who refuse to accept the limits of the possible. Spanning twenty chapters of breathtaking invention, heart-stopping romance, and philosophical wonder, The Architects of the Infinite is a love letter to every dreamer who ever looked at the stars and believed they could touch them."
+  },
+  {
+    slug: "today-a-boy-became-a-man",
+    added: "2026-12-05", // real date: first commit that listed this book in books.js (git history)
+    title: "Today a boy became a man",
+    author: "tim-lloyd",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Thriller",
+    ku: false,
+    asin: "1973344165",
+    format: "paperback",
+    cover: "today-a-boy-became-a-man",
+    featured: true,
+    blurb: "A boy who lost his father goes on a journey to find him and find himself."
+  },
   {
     slug: "wild-turf-an-mm-second-chance-sports-romance",
     added: "2026-12-02", // real date: first commit that listed this book in books.js (git history)

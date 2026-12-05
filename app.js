@@ -266,7 +266,7 @@
     const buy = b.asin
       ? `<a class="btn btn--amazon" href="${amazon(b, "co.uk")}" target="_blank" rel="noopener">🇬🇧 Amazon UK</a><a class="btn btn--amazon" href="${amazon(b, "com")}" target="_blank" rel="noopener">🇺🇸 Amazon US</a>`
       : `<a class="btn btn--gold" href="${esc(b.link || a.website)}" target="_blank" rel="noopener">${b.comingSoon ? "Follow for release news" : "Find it on the author's site"} →</a>`;
-    const sample = (b.asin && sampleHref(b))
+    const sample = (b.asin && b.format !== "paperback" && sampleHref(b))
       ? `<a class="btn btn--sample" href="${esc(sampleHref(b))}" target="_blank" rel="noopener">Read a sample</a>`
       : "";
     $(".modal__panel").style.setProperty("--a", g.accent);
