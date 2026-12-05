@@ -119,14 +119,13 @@ window.BOOKS = [
   {
     slug: "today-a-boy-became-a-man",
     added: "2026-12-05", // real date: first commit that listed this book in books.js (git history)
-    title: "Today a boy became a man",
+    title: "Today a boy becomes a man",
     author: "tim-lloyd",
     series: "",
     genres: ["thriller"],
     subgenre: "Thriller",
-    ku: false,
-    asin: "1973344165",
-    format: "paperback",
+    ku: true,
+    asin: "B00IIEG2QQ",
     cover: "today-a-boy-became-a-man",
     featured: true,
     blurb: "A boy who lost his father goes on a journey to find him and find himself."
