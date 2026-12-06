@@ -198,7 +198,7 @@ window.BOOKS = [
     asin: "B0GJPZDMJF",
     cover: "birds-of-a-feather-birds-of-a-feather-series-book-1",
     featured: true,
-    blurb: "Book 1 of the Birds of a Feather Series. Set in the Strimverse."
+    blurb: "Two siblings. One impossible bond. A world built to break them.\n\nEvan and Ava Adams have already shared everything together: art projects, school reports, friendships. Their world is small, safe, and theirs.\n\nUntil Harvesters drag them away.\n\nThrust into the Games, a brutal, televised competition governed by the cold whims of the Grand Juror, the twins are forced into a cosmic trial that demands far more than raw strength.\n\nArmed with lethal vestiges and forced to navigate an arena where every strength is twisted into a weapon, Evan fights with ice-honed instinct, while Ava relies on gale-force compassion.\n\nBut inside the trial, no bond is safe. As hidden truths emerge and allies turn, Evan and Ava must master their terrifying new abilities before the games shatter their family. And their humanity.\n\nBirds of a Feather is a YA science‑fantasy novel about trauma, survival, and the unbreakable threads of family. Perfect for readers who love emotional intensity, character‑driven storytelling, and worlds where the greatest battles are fought in the heart.\n\nSome truths save you. Others remake you.\nBook 1 of the Birds of a Feather Series. Set in the Strimverse."
   },
   {
     slug: "the-missing-page-at-wrenwick-library",
