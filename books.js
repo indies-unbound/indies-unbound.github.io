@@ -360,7 +360,7 @@ window.BOOKS = [
     title: "My Husband Promised His Mistress My House",
     author: "richard-pidwell",
     series: "The Bellweather Betrayals · Book 1",
-    genres: ["romance"],
+    genres: ["thriller"],
     subgenre: "Marriage betrayal & domestic suspense",
     ku: true,
     asin: "B0HJHRQ1SY",

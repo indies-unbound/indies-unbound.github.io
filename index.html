@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205-arc">
+<link rel="stylesheet" href="styles.css?v=20261206-reader-shelf">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -41,7 +41,7 @@
       <a href="#arc">ARC Club</a>
       <a href="#join" class="nav__join">Join · Free Year 1</a>
     </nav>
-    <a class="nav__fb" href="https://www.facebook.com/profile.php?id=61597290265259" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg>Follow on Facebook</a>
+    <a class="nav__fb" href="https://www.facebook.com/profile.php?id=61597290265259" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg>Facebook Page</a>
     <div class="nav__tools">
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -68,6 +68,7 @@
         <div class="hero__ctas">
           <a class="btn btn--gold" href="#genres">Explore by Genre <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="#join">List Your Book — Free Year 1</a>
+          <a class="hero__shelf-link" href="#editors-shelf">Start with three indie picks <span aria-hidden="true">↓</span></a>
         </div>
         <ul class="hero__stats" id="heroStats"></ul>
       </div>
@@ -81,6 +82,49 @@
           <button type="button" class="spot-arrow spot-arrow--next" id="spotNext" aria-label="Next book"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- EDITOR'S SHELF -->
+  <section class="editor-shelf" id="editors-shelf" aria-labelledby="editorShelfTitle">
+    <div class="editor-shelf__panel">
+      <div class="section-head">
+        <p class="eyebrow">The Editor’s Shelf</p>
+        <h2 id="editorShelfTitle">Something Doesn’t Add Up</h2>
+        <p class="section-sub">Three indie reads, from a cosy mystery to a slow-burn techno-thriller to psychological horror.</p>
+      </div>
+      <ul class="editor-shelf__grid">
+        <li><a class="editor-shelf__book" href="#book/the-invitation-printed-twice-a-bookshop-cozy-mystery-moonwake-books-and-press-mysteries-book-1">
+          <img src="assets/covers/the-invitation-printed-twice-a-bookshop-cozy-mystery-moonwake-books-and-press-mysteries-book-1.webp" alt="" width="600" height="900" loading="lazy" decoding="async">
+          <div class="editor-shelf__copy">
+            <p class="editor-shelf__mood">Cosy mystery</p>
+            <h3>The Invitation Printed Twice</h3>
+            <p class="editor-shelf__author">Azur Merritt</p>
+            <p class="editor-shelf__hook">A duplicate invitation links a bookshop death to an old waterfront fraud.</p>
+            <span class="editor-shelf__link" aria-hidden="true">Explore the book →</span>
+          </div>
+        </a></li>
+        <li><a class="editor-shelf__book" href="#book/shadow-works">
+          <img src="assets/covers/shadow-works.webp" alt="" width="600" height="900" loading="lazy" decoding="async">
+          <div class="editor-shelf__copy">
+            <p class="editor-shelf__mood">Slow-burn suspense</p>
+            <h3>Shadow Works</h3>
+            <p class="editor-shelf__author">Corvus Ferdinand</p>
+            <p class="editor-shelf__hook">A device built to protect one boy is suddenly something other people will do anything to get.</p>
+            <span class="editor-shelf__link" aria-hidden="true">Explore the book →</span>
+          </div>
+        </a></li>
+        <li><a class="editor-shelf__book" href="#book/mindscript">
+          <img src="assets/covers/mindscript.webp" alt="" width="600" height="900" loading="lazy" decoding="async">
+          <div class="editor-shelf__copy">
+            <p class="editor-shelf__mood">Psychological horror</p>
+            <h3>Mindscript</h3>
+            <p class="editor-shelf__author">Richard Pidwell</p>
+            <p class="editor-shelf__hook">A black paperback knows what Nina just said. Then it starts writing what happens next.</p>
+            <span class="editor-shelf__link" aria-hidden="true">Explore the book →</span>
+          </div>
+        </a></li>
+      </ul>
     </div>
   </section>
 
@@ -101,8 +145,7 @@
       <h2 id="arcTitle">ARC Reader Club: Your next favourite book, <em>before</em> everyone else</h2>
       <p class="arc-soon__lede">Free advance reading copies from independent authors, coming soon.</p>
       <div class="arc-soon__actions">
-        <!-- SWAP: replace the href on .js-fb-community with the Facebook Group URL when we have it. Page link used for now. -->
-        <a class="btn btn--gold js-fb-community" href="https://www.facebook.com/profile.php?id=61597290265259" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg> Join our Facebook community for first news</a>
+        <a class="btn btn--gold js-fb-community" href="https://www.facebook.com/groups/indiesunbound/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg> Join our Facebook Group for ARC news</a>
       </div>
       <p class="arc-soon__authors">Authors: ARC submissions open soon, with no fee to take part.</p>
     </div>
@@ -255,10 +298,13 @@
 <section class="fb-band" id="facebook" aria-labelledby="fbTitle">
   <div class="fb-band__inner">
     <div class="fb-band__text">
-      <h2 id="fbTitle">Follow Indies Unbound on Facebook</h2>
-      <p>New indie books and authors, as they arrive. Know a reader who loves hidden gems, or an author who should be listed? Bring them along.</p>
+      <h2 id="fbTitle">Found a book you want to talk about?</h2>
+      <p>Join the Facebook Group to swap recommendations and talk books. Follow the Facebook Page for new shelf picks and author spotlights.</p>
     </div>
-    <a class="btn btn--gold fb-band__btn" id="fbFollow" href="https://www.facebook.com/profile.php?id=61597290265259" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg> Follow on Facebook</a>
+    <div class="fb-band__actions">
+      <a class="btn btn--gold fb-band__btn" href="https://www.facebook.com/groups/indiesunbound/" target="_blank" rel="noopener">Join the Facebook Group</a>
+      <a class="btn btn--ghost fb-band__btn" id="fbFollow" href="https://www.facebook.com/profile.php?id=61597290265259" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg> Follow the Facebook Page</a>
+    </div>
   </div>
 </section>
 
@@ -268,7 +314,7 @@
       <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand__word">Indies <em>Unbound</em></span></a>
       <p class="footer__note">A community-powered indie bookshop. Free for readers to browse — no ads, no cookies. We keep authors' contact emails private and never show or share them. Readers don't need to sign up. Amazon links go straight to the author's listing.</p>
     </div>
-    <div class="footer__links"><a href="#genres">Shelves</a><a href="#how">How it works</a><a href="#arc">ARC Club</a><a href="#join">Join</a><a href="#updateListing">Already listed? Request a cover, blurb or link update</a><a href="https://www.facebook.com/profile.php?id=61597290265259" target="_blank" rel="noopener" class="js-fb">Follow on Facebook</a></div>
+    <div class="footer__links"><a href="#genres">Shelves</a><a href="#how">How it works</a><a href="#arc">ARC Club</a><a href="#join">Join</a><a href="#updateListing">Already listed? Request a cover, blurb or link update</a><a href="https://www.facebook.com/profile.php?id=61597290265259" target="_blank" rel="noopener" class="js-fb">Follow the Facebook Page</a><a href="https://www.facebook.com/groups/indiesunbound/" target="_blank" rel="noopener">Join the Facebook Group</a></div>
     <div class="ref-badge" id="refBadge" hidden></div>
   </div>
   <p class="footer__copy">© <span id="year"></span> Indies Unbound · Books &amp; covers © their authors.</p>
@@ -284,7 +330,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=20261205c"></script>
+<script src="books.js?v=20261206-genre-fix"></script>
 <script src="app.js?v=20261205"></script>
 <script>
 (function () {

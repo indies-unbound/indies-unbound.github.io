@@ -437,3 +437,28 @@ section{position:relative;z-index:2}
   .spotlight__nav{order:2;margin-top:10px}
   .spotlight__meta{order:3;margin-top:16px;min-height:0}
 }
+
+/* Reader discovery: editorial shelf and clearly separate Facebook destinations */
+.hero__shelf-link{display:inline-flex;align-items:center;gap:.4em;color:var(--gold2);font-size:.9rem;font-weight:600;text-underline-offset:.24em;padding:8px 0}
+.hero__shelf-link:focus-visible,.editor-shelf__book:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.editor-shelf{max-width:1320px;margin:auto;padding:0 28px 44px}
+.editor-shelf__panel{border:1px solid var(--line2);border-radius:26px;padding:clamp(22px,3vw,44px);background:radial-gradient(120% 125% at 0% 0%,rgba(232,184,109,.11),transparent 66%),var(--bg2)}
+.editor-shelf .section-head{margin-bottom:28px}
+.editor-shelf__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.editor-shelf__book{display:grid;grid-template-columns:clamp(66px,7.4vw,106px) minmax(0,1fr);gap:14px;align-items:start;height:100%;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:16px;text-decoration:none}
+.editor-shelf__book:hover{border-color:var(--gold)}
+.editor-shelf__book img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;border-radius:6px;background:var(--bg3)}
+.editor-shelf__copy{min-width:0}
+.editor-shelf__copy h3{font-size:clamp(1.14rem,1.6vw,1.45rem);line-height:1.16}
+.editor-shelf__mood{font-size:.68rem;font-weight:700;color:var(--gold);margin:0 0 7px;letter-spacing:.08em;text-transform:uppercase}
+.editor-shelf__author{color:var(--muted);font-size:.88rem;margin:4px 0 8px}
+.editor-shelf__hook{display:block;font-size:.9rem;line-height:1.48;margin:0 0 11px}
+.editor-shelf__link{font-size:.81rem;color:var(--gold2);font-weight:600}
+.fb-band__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.editor-shelf__grid{grid-template-columns:1fr}.editor-shelf__book{grid-template-columns:88px minmax(0,1fr)}}
+@media (max-width:640px){
+  .editor-shelf{padding:0 16px 28px;scroll-margin-top:35px}
+  .editor-shelf__panel{padding:22px 13px}
+  .editor-shelf__book{grid-template-columns:68px minmax(0,1fr);padding:12px;gap:12px}
+  .fb-band__actions{width:100%}
+}
