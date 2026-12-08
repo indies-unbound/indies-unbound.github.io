@@ -74,6 +74,20 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "the-nvidia-book-the-founders-the-infestations",
+    added: "2026-12-08",
+    title: "The NVidia book: the founders the infestations",
+    author: "tim-lloyd",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "True story (roman à clef)",
+    ku: false,
+    asin: "B0HV7SS8KT",
+    cover: "the-nvidia-book-the-founders-the-infestations",
+    featured: true,
+    blurb: "Jensen Hwang co-founded Nvidia in a Denny's booth in 1993 with the two other founders, Chris Malachowski and Curtis Preim, and ran it without interruption for more than three decades - until November 12, 2026, when he resigned as CEO, and eleven days later, when he returned to the job. In between, more than two trillion dollars of market value rose and fell with one man's fate. There is no modern precedent for a founder's life being this tightly fused with a company's."
+  },
+  {
     slug: "the-door-keeper-a-novel-of-shadows-and-light",
     added: "2026-12-05", // real date: first commit that listed this book in books.js (git history)
     title: "The Door Keeper: A Novel of Shadows and Light",
