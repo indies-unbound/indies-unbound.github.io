@@ -69,10 +69,27 @@ window.AUTHORS = {
   },
   "kaelen-ashford": {
     name: "Kaelen Ashford"
+  },
+  "travis-vought": {
+    name: "Travis Vought",
+    bio: "Travis Vought writes the Alpha to Omega Series, mythic science fiction that begins with Atlantis to Eden."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "atlantis-to-eden-book-ii-the-covenant-of-exit-alpha-to-omega-series-2",
+    title: "Atlantis to Eden — Book II: The Covenant of Exit (Alpha to Omega Series 2)",
+    author: "travis-vought",
+    series: "",
+    genres: ["scifi"],
+    subgenre: "Mythic metaphysical science fiction",
+    ku: true,
+    asin: "B0GM68M1Q2",
+    cover: "atlantis-to-eden-book-ii-the-covenant-of-exit-alpha-to-omega-series-2",
+    featured: true,
+    blurb: "In the shadow of a drowned Atlantis, survivors call themselves Keepers—not of power, but of limits. Abigal, born after the fall, is hungry for answers but allergic to worship. When a key of dark metal calls forth Ezekiel—a Watcher bound by an ancient covenant never to rule—she steps into a Middle World still being born. Stormy, a radiant Fallen Immortal, arrives with a different promise: certainty as mercy, Eden made secure and permanent, control disguised as compassion. Freedom is expensive. Control is worse. The choice is not between safety and chaos, but between exit and cage."
+  },
   {
     slug: "the-nvidia-book-the-founders-the-infestations",
     added: "2026-12-08",
