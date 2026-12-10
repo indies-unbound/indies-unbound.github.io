@@ -87,6 +87,20 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "vows-laced-with-poison",
+    added: "2026-12-10",
+    title: "Vows Laced with Poison: A Dark Mafia Arranged Marriage Romance",
+    author: "serafina-varenna",
+    series: "The Castevari Brothers · Book 1",
+    genres: ["romance"],
+    subgenre: "Dark mafia romance",
+    ku: true,
+    asin: "B0HQSL3F9N",
+    cover: "vows-laced-with-poison",
+    featured: true,
+    blurb: "He married his enemy's daughter to end a war. Then someone put a bomb under the wedding car.\n\nVERA\nI'm twenty-four. I work ICU nights. And my father just traded me to the man who has wanted him dead for twenty-six years.\n\nEttore Castevari. Forty-one. Acting boss of the Castevari family. A man who breaks a hand as calmly as other men sign a check.\n\nI have one condition: my little brother never enters this life.\nMy father has a secret one: Watch Vincent.\n\nAt the altar, Ettore kisses me like a warning to every man in the church.\n\"Now they know.\"\n\nETTORE\nI own every key in this house. I still knock on her door.\n\"You'll hear me knock. You'll never hear the key.\"\n\nThe drunk who grabs her in my restaurant learns her name the hard way. The doctor who walks her to her car gets a thank-you he won't forget.\n\"Thank you for walking my wife to her car, Doctor. She won't need it again.\"\n\nVERA\nI know what a stroke looks like. This isn't one.\nSomeone in this house is poisoning Ettore's father, one cup of tea at a time.\nAnd the Yermolov girl who says it out loud will be the first one they blame.\n\n17-year age gap • Arranged marriage • Enemy's daughter • Possessive, protective mafia boss • Smart nurse heroine • Open door • HEA\n\nBook 1 of The Castevari Brothers. Ettore and Vera's love story is complete, and the poisoning is solved in this book. The hunt for the man behind his mother's murder continues across the series. No cheating. 18+. Content note inside."
+  },
+  {
     slug: "audit-of-sins",
     added: "2026-12-10",
     title: "Audit of Sins: An Enemies to Lovers Dark Mafia Romance",
