@@ -101,6 +101,20 @@ window.BOOKS = [
     blurb: "He married his enemy's daughter to end a war. Then someone put a bomb under the wedding car.\n\nVERA\nI'm twenty-four. I work ICU nights. And my father just traded me to the man who has wanted him dead for twenty-six years.\n\nEttore Castevari. Forty-one. Acting boss of the Castevari family. A man who breaks a hand as calmly as other men sign a check.\n\nI have one condition: my little brother never enters this life.\nMy father has a secret one: Watch Vincent.\n\nAt the altar, Ettore kisses me like a warning to every man in the church.\n\"Now they know.\"\n\nETTORE\nI own every key in this house. I still knock on her door.\n\"You'll hear me knock. You'll never hear the key.\"\n\nThe drunk who grabs her in my restaurant learns her name the hard way. The doctor who walks her to her car gets a thank-you he won't forget.\n\"Thank you for walking my wife to her car, Doctor. She won't need it again.\"\n\nVERA\nI know what a stroke looks like. This isn't one.\nSomeone in this house is poisoning Ettore's father, one cup of tea at a time.\nAnd the Yermolov girl who says it out loud will be the first one they blame.\n\n17-year age gap • Arranged marriage • Enemy's daughter • Possessive, protective mafia boss • Smart nurse heroine • Open door • HEA\n\nBook 1 of The Castevari Brothers. Ettore and Vera's love story is complete, and the poisoning is solved in this book. The hunt for the man behind his mother's murder continues across the series. No cheating. 18+. Content note inside."
   },
   {
+    slug: "sketch-of-a-sinner",
+    added: "2026-12-10",
+    title: "Sketch of a Sinner: A Forced Proximity, Age Gap Protective Mafia Romantic Suspense",
+    author: "serafina-varenna",
+    series: "The Castevari Brothers · Book 2",
+    genres: ["romance"],
+    subgenre: "Dark mafia romance",
+    ku: true,
+    asin: "B0HR5ZN5Y4",
+    cover: "sketch-of-a-sinner",
+    featured: true,
+    blurb: "The man I accused of murder is sixteen years older than me. Now he's the only one keeping me alive.\n\nI watched a man die under a streetlight.\nThe next day, I picked his killer out of six photographs.\n\nI picked the wrong man.\n\nRemo Castevari.\nThe brother his family sends when something has to stop.\nDangerous. Silent. Innocent, this time.\n\nThen a man claiming to be a cop breaks through my chained door.\nAnd the one who comes up the stairs to save me…\nis the man I accused of murder.\n\nHe takes me to a lake cabin in the Wisconsin woods. Nobody knows it exists but one brother.\nI ask for the car key. He puts it in my hand.\n\nHis rules: stay inside the chain across the lane. If he says down, I go down.\nMy rule: when I ask a question, he tells me the truth.\n\nIt costs him more than the others. He agrees anyway.\nI can't stop drawing his hands.\n\nBut the real killer is still hunting me.\nSomeone with a badge is helping him.\nAnd every night closer to Remo is one more thing I can't say under oath.\n\n\"When someone owes my family and won't pay, or hurts somebody who's ours, they send me.\"\n\nAge gap (16 years) • Protective mafia hero • Forced proximity • Wrong man accused • Open door • HEA\nBook 2 of The Castevari Brothers. A complete love story, best read in order: no cheating, no cliffhanger. 18+.\nContent note: explicit sex, murder and an on-page torture scene, kidnapping at gunpoint and assault of the heroine, a hero who watches her home before they meet, police corruption, grief and references to a parent's violent death. Full list at the front of the book."
+  },
+  {
     slug: "audit-of-sins",
     added: "2026-12-10",
     title: "Audit of Sins: An Enemies to Lovers Dark Mafia Romance",
