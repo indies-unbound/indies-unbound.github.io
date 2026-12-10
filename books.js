@@ -78,10 +78,28 @@ window.AUTHORS = {
   "cj-g": {
     name: "CJ G",
     bio: "CJ G grew up in a small town on the Washington-Oregon border, born into a broken home. After his father passed away, he was bounced from relative to relative and found himself in and out of trouble in his early years, often through no fault of his own. He faced nearly every hardship life can offer — only to discover he had far more to give the world than his circumstances suggested. At 32, he met the woman who would become his wife. Together they had a daughter, and the family has now been together for nearly a decade. It was his wife's encouragement that inspired him to go back to school, where he earned his high school diploma, an Associate of Applied Science degree, and multiple professional certifications. He credits his family for all of his success. Looking back on the hardship and the lessons learned along the way, he channels that experience into every book he writes, hoping others can learn from his example."
+  },
+  "serafina-varenna": {
+    name: "Serafina Varenna",
+    bio: "Serafina Varenna writes dark mafia romance about dangerous men who fall first and fall hard, and the women who bring them to their knees. Born in Manchester to an Italian mother and raised on her nonna's stories of old family feuds, she now lives in North London with her husband, too many unread paperbacks, and a cat who runs the house like a Don. When she isn't writing, she's hunting for the best espresso in Soho or plotting a villain's downfall on the Tube. Her books are full of possessive, morally grey heroes, big age gaps, forced proximity, and heroines who give as good as they get. Every book is a complete love story with a guaranteed happily ever after."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "audit-of-sins",
+    added: "2026-12-10",
+    title: "Audit of Sins: An Enemies to Lovers Dark Mafia Romance",
+    author: "serafina-varenna",
+    series: "The Castevari Brothers · Book 3",
+    genres: ["romance"],
+    subgenre: "Dark mafia romance",
+    ku: true,
+    asin: "B0HRNRW6RZ",
+    cover: "audit-of-sins",
+    featured: true,
+    blurb: "He's thirteen years older. He breaks a man's finger for taking his picture. And he puts the bolt on my side of the door.\n\nI've chased one name since the night my father's bar burned.\nNow it's on a federal subpoena.\nAnd the man who signs for it just hired me.\n\nTommaso Castevari.\nThe quiet brother. The one nobody photographs.\nHe builds the companies. He makes problems disappear.\n\nI'm a forensic accountant. I don't do mob families.\nI came to bury his.\n\nHe's lying about why he hired me.\nI'm lying about why I said yes.\n\nWe're falling anyway.\n\nThen the money leads somewhere neither of us expected:\nthe bomb that killed his mother twenty-six years ago.\n\nTo find who paid for it, the man nobody photographs has to step into the light.\nWith me right beside him.\n\n\"Tell whoever paid you,\" he says to the man on my stairs, \"that the next one loses the hand.\"\n\nThen he installs a bolt on my door with his own drill, so I'm the one who decides who comes in, and he works through the night on the floor of the hall outside it.\n\nAge gap (13 years) • Protective mafia hero • Enemies to lovers • Both of them lying • Open door • HEA\nBook 3 of The Castevari Brothers. A complete love story, best read in order: no cheating, no cliffhanger. 18+.\nContent note: explicit sex including consensual restraint, graphic violence (a broken finger, a gunshot wound), arson, a break-in and stalking, an elderly man held at gunpoint, betrayal by a family elder, references to a parent's death in a car bombing. Full list at the front of the book."
+  },
   {
     slug: "broken-breaking-a-generational-curse",
     added: "2026-12-10",
