@@ -22,7 +22,8 @@ window.GENRES = [
   { key: "thriller", name: "Thrillers & Suspense",  tagline: "Quiet streets. Loud secrets. One more chapter.",           accent: "#e8b86d" },
   { key: "horror",   name: "Horror & Supernatural", tagline: "Things that should stay switched off. They won't.",       accent: "#c23b3b" },
   { key: "scifi",    name: "Sci-Fi & Speculative",  tagline: "Near futures, conspiracies and worlds just off-centre.",   accent: "#3ecf8e" },
-  { key: "mystery",  name: "Mystery & Crime",       tagline: "Clues, detectives and the truth nobody wanted found.",    accent: "#5aa9e6" }
+  { key: "mystery",  name: "Mystery & Crime",       tagline: "Clues, detectives and the truth nobody wanted found.",    accent: "#5aa9e6" },
+  { key: "memoir",   name: "Memoir & True Stories", tagline: "Real lives, hard roads and the stories that shaped them.", accent: "#d99a6c" }
 ];
 
 window.AUTHORS = {
@@ -73,10 +74,56 @@ window.AUTHORS = {
   "travis-vought": {
     name: "Travis Vought",
     bio: "Travis Vought writes the Alpha to Omega Series, mythic science fiction that begins with Atlantis to Eden."
+  },
+  "cj-g": {
+    name: "CJ G",
+    bio: "CJ G grew up in a small town on the Washington-Oregon border, born into a broken home. After his father passed away, he was bounced from relative to relative and found himself in and out of trouble in his early years, often through no fault of his own. He faced nearly every hardship life can offer — only to discover he had far more to give the world than his circumstances suggested. At 32, he met the woman who would become his wife. Together they had a daughter, and the family has now been together for nearly a decade. It was his wife's encouragement that inspired him to go back to school, where he earned his high school diploma, an Associate of Applied Science degree, and multiple professional certifications. He credits his family for all of his success. Looking back on the hardship and the lessons learned along the way, he channels that experience into every book he writes, hoping others can learn from his example."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "broken-breaking-a-generational-curse",
+    added: "2026-12-10",
+    title: "Broken: Breaking a generational curse",
+    author: "cj-g",
+    series: "Broken, dealing with the pain and trauma · Book 1",
+    genres: ["memoir"],
+    subgenre: "Self-help",
+    ku: true,
+    asin: "B0GPSJ8V2F",
+    cover: "broken-breaking-a-generational-curse",
+    featured: true,
+    blurb: "I wrote this book to inspire people to be better than their parents. To show that you can be more than what your upbringing and your station in life mold you into. I talk about life experiences, to show people there is a better path. I hope that this book can be inspirational and help people with past trauma."
+  },
+  {
+    slug: "laughing-at-my-pain-a-memoir-of-rage-survival-and-the-absurdity-of-it-all",
+    added: "2026-12-10",
+    title: "Laughing at My pain: A memoir of rage, survival, and the absurdity of it all",
+    author: "cj-g",
+    series: "Broken, dealing with the pain and trauma",
+    genres: ["memoir"],
+    subgenre: "Memoir",
+    ku: true,
+    asin: "B0H75WPGNZ",
+    cover: "laughing-at-my-pain-a-memoir-of-rage-survival-and-the-absurdity-of-it-all",
+    featured: true,
+    blurb: "I wrote the book Laughing at My pain is a brutally honest memoir about abuse survival and the rage that became your only companion when everything else is taken from you. It is the true story of a man who has every reason to quit and kept going anyways, through loss incarceration, betrayal, and grief. Held together by dark humor, support and the love he found in a true family that gave him a reason to go on."
+  },
+  {
+    slug: "unwanted",
+    added: "2026-12-10",
+    title: "Unwanted",
+    author: "cj-g",
+    series: "Broken, dealing with the pain and trauma · Book 3",
+    genres: ["memoir"],
+    subgenre: "Memoir",
+    ku: true,
+    asin: "B0HMNX71C3",
+    cover: "unwanted",
+    featured: true,
+    blurb: "I wrote the book unwanted as the third in the series to round out and finish my story .this book talks about my feelings of always trying to find belonging but never quite getting there until I met my wife and had our daughter and documents feelings that people like myself go through and finally wraps up all three books."
+  },
   {
     slug: "atlantis-to-eden-book-ii-the-covenant-of-exit-alpha-to-omega-series-2",
     title: "Atlantis to Eden — Book II: The Covenant of Exit (Alpha to Omega Series 2)",
