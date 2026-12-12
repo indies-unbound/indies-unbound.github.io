@@ -82,10 +82,40 @@ window.AUTHORS = {
   "serafina-varenna": {
     name: "Serafina Varenna",
     bio: "Serafina Varenna writes dark mafia romance about dangerous men who fall first and fall hard, and the women who bring them to their knees. Born in Manchester to an Italian mother and raised on her nonna's stories of old family feuds, she now lives in North London with her husband, too many unread paperbacks, and a cat who runs the house like a Don. When she isn't writing, she's hunting for the best espresso in Soho or plotting a villain's downfall on the Tube. Her books are full of possessive, morally grey heroes, big age gaps, forced proximity, and heroines who give as good as they get. Every book is a complete love story with a guaranteed happily ever after."
+  },
+  "kt-monroe": {
+    name: "KT Monroe",
+    bio: "KT Monroe writes contemporary romance about complicated relationships, imperfect people, and the unexpected ways love changes everything. Inspired by the emotional storytelling, humor, and unforgettable characters of Korean dramas, KT creates stories filled with romantic tension, heartfelt moments, and characters who don’t always get love right the first time."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "perfect-exception-an-emotional-k-drama-inspired-contemporary-romance-about-love-commitment-and-family-perfect-hearts-book-2",
+    title: "Perfect Exception : An Emotional K-Drama Inspired Contemporary Romance About Love, Commitment, and Family (Perfect Hearts Book 2)",
+    author: "kt-monroe",
+    series: "Perfect Hearts Series",
+    genres: ["romance"],
+    subgenre: "Contemporary romance",
+    ku: true,
+    asin: "B0HPH599D6",
+    cover: "perfect-exception-an-emotional-k-drama-inspired-contemporary-romance-about-love-commitment-and-family-perfect-hearts-book-2",
+    featured: true,
+    blurb: "Yoon Mi-ra doesn’t do relationships. She’s confident, outspoken, and perfectly happy keeping romance uncomplicated. Great chemistry? Absolutely. Commitment? Set in South Korea, PERFECT EXCEPTION is a passionate, funny, emotionally layered contemporary romance about unexpected love, irresistible chemistry, and choosing someone even when life gets messy."
+  },
+  {
+    slug: "perfect-filter-a-k-drama-second-chance-slow-burn-romance-novel-about-social-media-influencers-perfect-hearts-book-1",
+    title: "Perfect Filter: A K-drama Second-Chance Slow-Burn Romance Novel About Social Media Influencers (Perfect Hearts Book 1)",
+    author: "kt-monroe",
+    series: "Perfect Hearts Series",
+    genres: ["romance"],
+    subgenre: "Contemporary romance",
+    ku: true,
+    asin: "B0HMYGX86Z",
+    cover: "perfect-filter-a-k-drama-second-chance-slow-burn-romance-novel-about-social-media-influencers-perfect-hearts-book-1",
+    featured: true,
+    blurb: "Two million followers believed they were the perfect couple. Nobody knew they were falling apart. For nearly a decade, Han Soo-ah and Lim Woo-jin have shared their love story with the world. Romantic dinners, extravagant vacations, and intimate moments have made them one of Seoul's most adored influencer couples. Perfect Filter is an emotionally layered contemporary romance filled with second chances, forced proximity, slow-burn tension, found family, and a hard-earned happily-ever-after."
+  },
   {
     slug: "vows-laced-with-poison",
     added: "2026-12-10",
