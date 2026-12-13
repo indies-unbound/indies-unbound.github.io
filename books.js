@@ -90,10 +90,27 @@ window.AUTHORS = {
   "annie-hathaway": {
     name: "Annie Hathaway",
     bio: "Annie Hathaway writes shifter romance and werewolf romance full of fated mates, fierce heroines, and alpha heroes who have to earn their happily-ever-after. Her Moonbound Mates series follows five wolf packs in the Rocky Mountains, an ancient Moon Council, and a blood moon prophecy that draws closer with every book."
+  },
+  "vera-sin": {
+    name: "Vera Sin",
+    bio: "Vera Sin writes dark mafia romance: possessive, morally grey men, heroines who are dangerous in their own right, and love stories with a guaranteed happily ever after. If you like your tension slow, your villains close to home, and your endings earned, you're in the right place."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-hemlock-bride-a-dark-mafia-arranged-marriage-romance-marzo-brothers-book-1",
+    title: "The Hemlock Bride: A Dark Mafia Arranged Marriage Romance (Marzo Brothers Book 1)",
+    author: "vera-sin",
+    series: "Marzo Brothers · Book 1",
+    genres: ["romance"],
+    subgenre: "Dark mafia romance",
+    ku: true,
+    asin: "B0HTZ17B4W",
+    cover: "the-hemlock-bride-a-dark-mafia-arranged-marriage-romance-marzo-brothers-book-1",
+    featured: true,
+    blurb: "She was sent to poison him. She never expected to fall for him.\n\nMy brother gave me two wedding gifts: a white dress, and a vial of hemlock for my husband.\n\nNINA\nI count pills for a living. I know exactly what hemlock does. It climbs from your feet to your lungs, and you stay awake for all of it.\n\nTo seal a truce, my brother is handing me to Leo Marzo, the Don whose family he swears murdered our mother. Marry him. Poison him. Or my nineteen-year-old cousin is the next girl he sells.\n\nSo I sew the vial into my wedding dress.\n\nLEO\n\nI felt it during our first dance.\n\nI didn't say a word.\n\nThat night I poured two glasses of whiskey, told my wife to choose, and stepped out into the rain. I don't sleep next to hostages. If she wants me dead, she can decide it with her eyes open.\n\nMy father's heart stopped eight years ago. I have never believed it stopped on its own. My youngest brother wants her gone, and if poison ever reaches my glass, every gun in New Orleans will turn on her.\n\nEveryone thinks she's the weapon.\n\nI want to know whose hand is on it.\n\nThe Hemlock Bride is a standalone dark mafia romance in dual POV: enemy families, a Don who is ruthless to everyone but her, and a guaranteed HEA. No cheating. No cliffhanger.\n\nFor adult readers (18+): on-page violence, torture and murder by the hero, poisoning, explicit consensual sex with light power play, and controlling behavior. Full content warnings are inside the book."
+  },
   {
     slug: "rejected-by-the-alpha-a-rejected-mate-shifter-romance-moonbound-mates-book-1",
     title: "Rejected by the Alpha: A Rejected Mate Shifter Romance (Moonbound Mates Book 1)",
