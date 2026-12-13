@@ -86,10 +86,53 @@ window.AUTHORS = {
   "kt-monroe": {
     name: "KT Monroe",
     bio: "KT Monroe writes contemporary romance about complicated relationships, imperfect people, and the unexpected ways love changes everything. Inspired by the emotional storytelling, humor, and unforgettable characters of Korean dramas, KT creates stories filled with romantic tension, heartfelt moments, and characters who don’t always get love right the first time."
+  },
+  "annie-hathaway": {
+    name: "Annie Hathaway",
+    bio: "Annie Hathaway writes shifter romance and werewolf romance full of fated mates, fierce heroines, and alpha heroes who have to earn their happily-ever-after. Her Moonbound Mates series follows five wolf packs in the Rocky Mountains, an ancient Moon Council, and a blood moon prophecy that draws closer with every book."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "rejected-by-the-alpha-a-rejected-mate-shifter-romance-moonbound-mates-book-1",
+    title: "Rejected by the Alpha: A Rejected Mate Shifter Romance (Moonbound Mates Book 1)",
+    author: "annie-hathaway",
+    series: "Moonbound Mates · Book 1",
+    genres: ["romance"],
+    subgenre: "Shifter romance",
+    ku: true,
+    asin: "B0HNF6TQ4G",
+    cover: "rejected-by-the-alpha-a-rejected-mate-shifter-romance-moonbound-mates-book-1",
+    featured: true,
+    blurb: "On Ascension night, in front of fifty watching wolves, Alpha Kane Silverpine rejected his fated mate, and Ivy Hale, the girl who never shifted, looked him in the eye and said no. At twenty-two, Ivy is four years past due for a first shift that never came. She waits tables at Marla's Diner, smiles through the jokes she can't hear on the mind-link, and saves every tip for nursing school in Denver."
+  },
+  {
+    slug: "claimed-by-the-wolf-king-a-marriage-of-convenience-fated-mates-shifter-romance-moonbound-mates-book-3",
+    title: "Claimed by the Wolf King: A Marriage of Convenience Fated Mates Shifter Romance (Moonbound Mates Book 3)",
+    author: "annie-hathaway",
+    series: "Moonbound Mates · Book 3",
+    genres: ["romance"],
+    subgenre: "Shifter romance",
+    ku: true,
+    asin: "B0HQ5MLJ54",
+    cover: "claimed-by-the-wolf-king-a-marriage-of-convenience-fated-mates-shifter-romance-moonbound-mates-book-3",
+    featured: true,
+    blurb: "Sera of Ironwood knocked on her enemy’s door in the snow, and in the black glass of his storm door she watched her own eyes burn gold. Thirteen years ago a girl drowned under the ice at the Narrows, and the war that followed took both packs’ parents. Rhys of Blackwater made the truce that ended it. He hasn’t smiled since, and no wolf has crossed the middle of the lake on his watch."
+  },
+  {
+    slug: "the-alphas-bargain-a-fake-mate-shifter-romance-moonbound-mates-book-4",
+    title: "The Alpha's Bargain: A Fake Mate Shifter Romance (Moonbound Mates Book 4)",
+    author: "annie-hathaway",
+    series: "Moonbound Mates · Book 4",
+    genres: ["romance"],
+    subgenre: "Shifter romance",
+    ku: true,
+    asin: "B0HP7CP2V7",
+    cover: "the-alphas-bargain-a-fake-mate-shifter-romance-moonbound-mates-book-4",
+    featured: true,
+    blurb: "She stormed into the Council’s ring of standing stones to beg for her dying brother’s cure, and the Winter Alpha put a hand on her back and told five packs she was his chosen mate. Lark Whitlow mixes the remedies at the Silverpine Clinic, and she’s out of time. Her little brother is wasting away from silverlung, and the only cure grows in one place: the frozen glasshouse of Soren Ravenmoor, the Winter Alpha of a mountain pack that has answered two years of her letters with the same curt refusal."
+  },
   {
     slug: "perfect-exception-an-emotional-k-drama-inspired-contemporary-romance-about-love-commitment-and-family-perfect-hearts-book-2",
     title: "Perfect Exception : An Emotional K-Drama Inspired Contemporary Romance About Love, Commitment, and Family (Perfect Hearts Book 2)",
