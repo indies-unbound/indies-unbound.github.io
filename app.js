@@ -219,6 +219,8 @@
   /* ---------- modal ---------- */
   let lastFocus = null;
   const amazon = (b, tld) => `https://www.amazon.${tld}/dp/${encodeURIComponent(b.asin)}`;
+  // Optional per-book Amazon Attribution overrides (amazonUK / amazonUS); otherwise built from the ASIN as before.
+  const amazonHref = (b, tld) => (tld === "co.uk" ? b.amazonUK : b.amazonUS) || amazon(b, tld);
   const defaultSampleUrl = b => `https://read.amazon.com/sample/${encodeURIComponent(b.asin)}?clientId=share`;
   function sampleHref(b) {
     if (b.sampleUrl) {
@@ -263,8 +265,8 @@
     const b = BOOKS.find(x => x.slug === slug); if (!b) return closeModal(true);
     const g = genreOf(b.genres[0]), a = authorOf(b);
     lastFocus = lastFocus || document.activeElement;
-    const buy = b.asin
-      ? `<a class="btn btn--amazon" href="${amazon(b, "co.uk")}" target="_blank" rel="noopener">🇬🇧 Amazon UK</a><a class="btn btn--amazon" href="${amazon(b, "com")}" target="_blank" rel="noopener">🇺🇸 Amazon US</a>`
+    const buy = (b.asin || (b.amazonUK && b.amazonUS))
+      ? `<a class="btn btn--amazon" href="${esc(amazonHref(b, "co.uk"))}" target="_blank" rel="noopener">🇬🇧 Amazon UK</a><a class="btn btn--amazon" href="${esc(amazonHref(b, "com"))}" target="_blank" rel="noopener">🇺🇸 Amazon US</a>`
       : `<a class="btn btn--gold" href="${esc(b.link || a.website)}" target="_blank" rel="noopener">${b.comingSoon ? "Follow for release news" : "Find it on the author's site"} →</a>`;
     const sample = (b.asin && b.format !== "paperback" && sampleHref(b))
       ? `<a class="btn btn--sample" href="${esc(sampleHref(b))}" target="_blank" rel="noopener">Read a sample</a>`

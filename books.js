@@ -610,6 +610,9 @@ window.BOOKS = [
     comingSoon: true,
     asin: "",
     link: "https://richard-pidwell-author.piddypids.chatgpt.site/",
+    // Amazon Attribution links (Indies Unbound Website) — used for this book's Amazon UK/US pre-order buttons
+    amazonUK: "https://www.amazon.co.uk/dp/B0HVR4D1CX?maas=maas_adg_C782EC42A609F202CA5E2D450A01095E_afap_abs&ref_=aa_maas&tag=maas",
+    amazonUS: "https://www.amazon.com/dp/B0HVR4D1CX?maas=maas_adg_5424A15E452ECD27728158B53CC726B0_afap_abs&ref_=aa_maas&tag=maas",
     cover: "the-garden-of-broken-promises",
     promo: true,
     featured: true,
