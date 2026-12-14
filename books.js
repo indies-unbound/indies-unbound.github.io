@@ -120,7 +120,7 @@ window.BOOKS = [
     amazonLabelUS: "Pre-order on Amazon US",
     cover: "below-the-bones-of-gods",
     featured: true,
-    blurb: "In Dim, a city cursed with eternal night, the Gilded gods harvest mortals every decade. Los is a street thief with no memory before age ten who discovers she can summon sunlight, and finds a family among young adults training to be assassins who also have powers. A dark assassin romantasy with fem rage, a mute MMC, deadly trials, he falls first, childhood friends to lovers, found family, morally grey characters and Godling powers."
+    blurb: "The city of Dim, cursed with eternal night, haunted by the Gilded who descend each decade to steal mortals away. None ever return.\n\nStreet thief Los has no memories from before she was ten. When she slips her hand into the wrong pocket, death should follow. Instead, she is taken to the Scarlet Orphanage where children are sharpened into assassins.\n\nLos discovers her power and finds a fractured family among outcasts; amid blood and betrayal, she learns to fight, to belong... and to let something dangerously close to love take root in the ruin of her heart.\n\nBut when their mysterious benefactor summons them for a final mission, he expects few, if any, to crawl back.\n\nPerfect for fans of:\nSlow burn romance\nFound family\nMorally grey characters\nOrphans with memory loss\nChild assassins\nGodling powers\nCity oppressed by gods\nHe falls first\nChildhood friends to lovers\nBanter\nMute rep\nLGBT rep\nTouch her and die\nWho did this to you\nHealing past trauma\nShadow daddies"
   },
   {
     slug: "the-hemlock-bride-a-dark-mafia-arranged-marriage-romance-marzo-brothers-book-1",
