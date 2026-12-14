@@ -37,7 +37,7 @@
     `<picture><source type="image/webp" srcset="assets/covers/${esc(b.cover)}.webp"><img src="assets/covers/${esc(b.cover)}.jpg" alt="Cover of ${esc(b.title)} by ${esc(authorOf(b).name)}" width="600" height="900" loading="lazy" decoding="async" sizes="${sizes}"></picture>`;
   const badgesHTML = (b, full) => [
     b.ku ? `<span class="badge badge--ku" title="Kindle Unlimited"><span class="lg">Kindle Unlimited</span><span class="sm">KU</span></span>` : "",
-    b.comingSoon ? `<span class="badge badge--soon">Coming soon</span>` : "",
+    b.comingSoon ? `<span class="badge badge--soon${b.statusLabel ? " badge--status" : ""}">${b.statusLabel ? esc(b.statusLabel) : "Coming soon"}</span>` : "",
     full && authorOf(b).founder ? `<span class="badge badge--founder">Founding author</span>` : ""
   ].join("");
 
@@ -83,7 +83,7 @@
     });
     $("#spotCount").textContent = `${spotIdx + 1} of ${n}`;
     const b = featured[spotIdx], g = genreOf(b.genres[0]);
-    $("#spotlightMeta").innerHTML = `<span class="tag" style="color:${g.accent}">${esc(g.name)}${b.comingSoon ? " · Coming soon" : ""}</span><h3>${esc(b.title)}</h3><p>${esc(b.series || b.subgenre)} · ${esc(authorOf(b).name)}</p>`;
+    $("#spotlightMeta").innerHTML = `<span class="tag" style="color:${g.accent}">${esc(g.name)}${b.comingSoon ? " · " + (b.statusLabel ? `<span class="status--sentence">${esc(b.statusLabel)}</span>` : "Coming soon") : ""}</span><h3>${esc(b.title)}</h3><p>${esc(b.series || b.subgenre)} · ${esc(authorOf(b).name)}</p>`;
   }
   function restartSpot() { clearInterval(spotTimer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) spotTimer = setInterval(() => setSpot(spotIdx + 1), 5000); }
 
@@ -266,7 +266,7 @@
     const g = genreOf(b.genres[0]), a = authorOf(b);
     lastFocus = lastFocus || document.activeElement;
     const buy = (b.asin || (b.amazonUK && b.amazonUS))
-      ? `<a class="btn btn--amazon" href="${esc(amazonHref(b, "co.uk"))}" target="_blank" rel="noopener">🇬🇧 Amazon UK</a><a class="btn btn--amazon" href="${esc(amazonHref(b, "com"))}" target="_blank" rel="noopener">🇺🇸 Amazon US</a>`
+      ? `<a class="btn btn--amazon" href="${esc(amazonHref(b, "co.uk"))}" target="_blank" rel="noopener">${b.amazonLabelUK ? esc(b.amazonLabelUK) : "🇬🇧 Amazon UK"}</a><a class="btn btn--amazon" href="${esc(amazonHref(b, "com"))}" target="_blank" rel="noopener">${b.amazonLabelUS ? esc(b.amazonLabelUS) : "🇺🇸 Amazon US"}</a>`
       : `<a class="btn btn--gold" href="${esc(b.link || a.website)}" target="_blank" rel="noopener">${b.comingSoon ? "Follow for release news" : "Find it on the author's site"} →</a>`;
     const sample = (b.asin && b.format !== "paperback" && sampleHref(b))
       ? `<a class="btn btn--sample" href="${esc(sampleHref(b))}" target="_blank" rel="noopener">Read a sample</a>`
@@ -278,7 +278,7 @@
       <div>
         <div class="modal__genre">${b.genres.map(k => esc(genreOf(k).name)).join(" · ")}${b.subgenre ? " · " + esc(b.subgenre) : ""}</div>
         <h2 id="modalTitle">${esc(b.title)}</h2>
-        ${b.series ? `<span class="modal__series">${esc(b.series)}${b.comingSoon ? " · Coming soon" : ""}</span>` : b.comingSoon ? `<span class="modal__series">Coming soon</span>` : ""}
+        ${b.series ? `<span class="modal__series">${esc(b.series)}${b.comingSoon ? " · " + esc(b.statusLabel || "Coming soon") : ""}</span>` : b.comingSoon ? `<span class="modal__series">${esc(b.statusLabel || "Coming soon")}</span>` : ""}
         <div class="badges">${badgesHTML(b, true)}</div>
         <p class="modal__blurb">${esc(b.blurb)}</p>
         <div class="modal__actions">${buy}${sample}<button class="btn btn--ghost" type="button" id="copyShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copy Share Link</button></div>

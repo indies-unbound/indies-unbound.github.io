@@ -613,6 +613,10 @@ window.BOOKS = [
     // Amazon Attribution links (Indies Unbound Website) — used for this book's Amazon UK/US pre-order buttons
     amazonUK: "https://www.amazon.co.uk/dp/B0HVR4D1CX?maas=maas_adg_C782EC42A609F202CA5E2D450A01095E_afap_abs&ref_=aa_maas&tag=maas",
     amazonUS: "https://www.amazon.com/dp/B0HVR4D1CX?maas=maas_adg_5424A15E452ECD27728158B53CC726B0_afap_abs&ref_=aa_maas&tag=maas",
+    // Garden-only wording: replaces "Coming soon" text and the Amazon button labels for this book only
+    statusLabel: "Available to pre-order now — Released 18 December 2026",
+    amazonLabelUK: "Pre-order on Amazon UK",
+    amazonLabelUS: "Pre-order on Amazon US",
     cover: "the-garden-of-broken-promises",
     promo: true,
     featured: true,
