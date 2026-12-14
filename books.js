@@ -94,10 +94,34 @@ window.AUTHORS = {
   "vera-sin": {
     name: "Vera Sin",
     bio: "Vera Sin writes dark mafia romance: possessive, morally grey men, heroines who are dangerous in their own right, and love stories with a guaranteed happily ever after. If you like your tension slow, your villains close to home, and your endings earned, you're in the right place."
+  },
+  "h-l-dawson": {
+    name: "H.L. Dawson"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "below-the-bones-of-gods",
+    title: "Below the Bones of Gods",
+    author: "h-l-dawson",
+    series: "",
+    genres: ["fantasy"],
+    subgenre: "Dark Assassin Romantasy",
+    ku: true,
+    comingSoon: true,
+    asin: "",
+    link: "https://www.amazon.co.uk/dp/B0H1S8JYCT",
+    // Clean Amazon links (ASIN B0H1S8JYCT) for this book's pre-order buttons
+    amazonUK: "https://www.amazon.co.uk/dp/B0H1S8JYCT",
+    amazonUS: "https://www.amazon.com/dp/B0H1S8JYCT",
+    statusLabel: "Available to pre-order now — Released 30 January 2027",
+    amazonLabelUK: "Pre-order on Amazon UK",
+    amazonLabelUS: "Pre-order on Amazon US",
+    cover: "below-the-bones-of-gods",
+    featured: true,
+    blurb: "In Dim, a city cursed with eternal night, the Gilded gods harvest mortals every decade. Los is a street thief with no memory before age ten who discovers she can summon sunlight, and finds a family among young adults training to be assassins who also have powers. A dark assassin romantasy with fem rage, a mute MMC, deadly trials, he falls first, childhood friends to lovers, found family, morally grey characters and Godling powers."
+  },
   {
     slug: "the-hemlock-bride-a-dark-mafia-arranged-marriage-romance-marzo-brothers-book-1",
     title: "The Hemlock Bride: A Dark Mafia Arranged Marriage Romance (Marzo Brothers Book 1)",
