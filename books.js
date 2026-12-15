@@ -102,6 +102,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "the-missing-printer-s-mark-a-bookshop-cozy-mystery",
+    title: "The Missing Printer's Mark: A Bookshop Cozy Mystery (Moonwake Books & Press Mysteries Book 2)",
+    author: "azur-merritt",
+    series: "",
+    genres: ["mystery"],
+    subgenre: "Cozy mystery",
+    ku: true,
+    asin: "B0HQ923Y2P",
+    cover: "the-missing-printer-s-mark-a-bookshop-cozy-mystery",
+    featured: true,
+    blurb: "An appraiser is dead on the morning of a charity auction, and an 1857 mariner's almanac is missing the printer's mark it should carry. Book conservator Mara Quinn and retired letter carrier Hazel Pike follow the paper trail — a museum exemplar, a forty-year-old shipping log, a master printer's register — to find the honest repair someone dressed up as a rarity. Clean, cozy, and every secret is on paper. It reads on its own, or start with Book 1."
+  },
+  {
     slug: "below-the-bones-of-gods",
     title: "Below the Bones of Gods",
     author: "h-l-dawson",
