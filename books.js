@@ -97,10 +97,26 @@ window.AUTHORS = {
   },
   "h-l-dawson": {
     name: "H.L. Dawson"
+  },
+  "j-j-templar": {
+    name: "J.J. Templar"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-unfaithful-the-christmas-collection-books-1-3",
+    title: "The Unfaithful: The Christmas Collection: Books 1–3",
+    author: "j-j-templar",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Thriller",
+    ku: false,
+    asin: "B0HVTT65LV",
+    cover: "the-unfaithful-the-christmas-collection-books-1-3",
+    featured: true,
+    blurb: "Sam goes to Ravenna on assignment and comes home with a secret that could cost him his marriage. As the consequences reach his family, the choices that once kept them safe give them reason to doubt him. This Christmas Collection brings together the first three novels of The Unfaithful in reading order. Kindle on Amazon US for $6.99. The initial manuscripts were AI-generated and substantially revised, and the cover includes AI-generated art."
+  },
   {
     slug: "the-missing-printer-s-mark-a-bookshop-cozy-mystery",
     title: "The Missing Printer's Mark: A Bookshop Cozy Mystery (Moonwake Books & Press Mysteries Book 2)",
