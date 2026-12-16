@@ -105,6 +105,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "my-ex-wife-said-i-d-never-run-a-company-then-her-f",
+    title: "My Ex-Wife Said I'd Never Run a Company—Then Her Father's Bank Called Me Instead",
+    author: "walker-stratton",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Thriller",
+    ku: true,
+    asin: "B0HSLKJL2W",
+    cover: "my-ex-wife-said-i-d-never-run-a-company-then-her-f",
+    featured: true,
+    blurb: "Winning the contract was supposed to be the finish line. On Monday morning, available cash still read $0.00. Caleb Mercer and Dock Nine Logistics pulled off the upset nobody in Fort Worth freight thought possible—taking a twelve-million-dollar regional framework right off Grant Whitcomb's table. Yet a signed contract isn't cash in the bank. With forty-five-day retail payment terms, razor-thin lockbox covenants, and biweekly driver payroll ticking down, Dock Nine has to move tier-one freight across Texas and Oklahoma without a single margin for error. Across town, the Whitcomb dynasty isn't waiting quietly for its legacy contract to expire. Below-cost corridor rate cuts, poached partner fleets, and sudden regulatory traps are engineered toward one cold objective: starve Caleb's working capital until Dock Nine defaults before Day 121. Even Caleb's ex-wife warned him that running a loading dock isn't the same as running a company. She's about to learn who actually understands a balance sheet. High-stakes financial suspense meets gritty Texas concrete in Book 2 of The Ex-Husband They Couldn't Break—a propulsive corporate thriller where cash flow is oxygen and integrity hits harder than old money.\n\nSeries: The Ex-Husband They Couldn't Break, Book 2. Price: $0.99. Universal book link: https://books2read.com/u/MG12GX"
+  },
+  {
     slug: "the-unfaithful-the-christmas-collection-books-1-3",
     title: "The Unfaithful: The Christmas Collection: Books 1–3",
     author: "j-j-templar",
