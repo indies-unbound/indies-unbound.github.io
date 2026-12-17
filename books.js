@@ -100,10 +100,26 @@ window.AUTHORS = {
   },
   "j-j-templar": {
     name: "J.J. Templar"
+  },
+  "k-r-maddox": {
+    name: "K.R. Maddox"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "forced-disclosure-a-sci-fi-romantic-comedy",
+    title: "Forced Disclosure: A Sci-Fi Romantic Comedy",
+    author: "k-r-maddox",
+    series: "",
+    genres: ["scifi"],
+    subgenre: "Science fiction",
+    ku: true,
+    asin: "B0HKF69TCC",
+    cover: "forced-disclosure-a-sci-fi-romantic-comedy",
+    featured: true,
+    blurb: "Ben Rourke makes his living telling the internet that every UFO is a drone with good lighting. Four years in, he has yet to be wrong.\n\nThen, a few Kahlúas deep, he catches something over Lake Michigan that doesn't blur and doesn't care what he thinks of it. He goes live. Over four million people watch with him. Karen, the sharp-tongued editor he has been very carefully not staring at, stops cracking jokes and says, \"Ben, we aren't ready.\"\n\nShe's right. By 2:30 AM there are black SUVs in the driveway, and she's the only one in the house who doesn't ask who they are.\n\nThe men coming up his stairs have orders to seize every drive and bury the stream as a hoax.\n\n\"If they take you, you will disappear. Do you understand me? Not arrested. Gone.\"\n\nA funny, fast, romantic sci-fi for adult readers. Strong language and explicit sexual content."
+  },
   {
     slug: "my-ex-wife-said-i-d-never-run-a-company-then-her-f",
     title: "My Ex-Wife Said I'd Never Run a Company—Then Her Father's Bank Called Me Instead",
