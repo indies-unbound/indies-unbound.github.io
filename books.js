@@ -103,10 +103,26 @@ window.AUTHORS = {
   },
   "k-r-maddox": {
     name: "K.R. Maddox"
+  },
+  "j-h-carlstrom": {
+    name: "J.H. Carlstrom"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "a-log-on-the-beach",
+    title: "A Log on the Beach",
+    author: "j-h-carlstrom",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Thriller",
+    ku: false,
+    asin: "B0H6KDP9WY",
+    cover: "a-log-on-the-beach",
+    featured: true,
+    blurb: "Journalist Elias Thorne has talked his way out of captivity before. On an empty beach, a young interpreter gives him ten minutes. As the waves roll in, Elias starts counting. A short psychological thriller by J.H. Carlstrom, for a flight or a quiet evening."
+  },
   {
     slug: "forced-disclosure-a-sci-fi-romantic-comedy",
     title: "Forced Disclosure: A Sci-Fi Romantic Comedy",
