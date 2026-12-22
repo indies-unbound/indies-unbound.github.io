@@ -106,10 +106,26 @@ window.AUTHORS = {
   },
   "j-h-carlstrom": {
     name: "J.H. Carlstrom"
+  },
+  "fatima-chkhounti": {
+    name: "Fatima Chkhounti"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-midnight-bookshop-of-lisbon-a-heartwarming-mystery-novel-of-second-chances-and-hidden-letters",
+    title: "The Midnight Bookshop of Lisbon: A Heartwarming Mystery Novel of Second Chances & Hidden Letters",
+    author: "fatima-chkhounti",
+    series: "",
+    genres: ["mystery"],
+    subgenre: "Cozy mystery",
+    ku: true,
+    asin: "B0HX8RGMJP",
+    cover: "the-midnight-bookshop-of-lisbon-a-heartwarming-mystery-novel-of-second-chances-and-hidden-letters",
+    featured: true,
+    blurb: "In a quiet cobblestone alley of Lisbon stands a bookshop that opens only at midnight. When a young woman discovers a hidden stack of unsent letters tucked inside vintage novels, she is drawn into a gentle mystery of lost love, family secrets, and second chances. A heartwarming cozy mystery set in enchanting Lisbon."
+  },
   {
     slug: "a-log-on-the-beach",
     title: "A Log on the Beach",
