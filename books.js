@@ -109,10 +109,42 @@ window.AUTHORS = {
   },
   "fatima-chkhounti": {
     name: "Fatima Chkhounti"
+  },
+  "mark-wang": {
+    name: "Mark Wang"
+  },
+  "puzzlepop-lab": {
+    name: "PuzzlePop Lab"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "premature-convergence",
+    title: "Premature Convergence",
+    author: "mark-wang",
+    series: "",
+    genres: ["scifi"],
+    subgenre: "Hard science fiction novella",
+    ku: true,
+    asin: "B0HTRRPR2V",
+    cover: "premature-convergence",
+    featured: true,
+    blurb: "Humanity thought it was training AI. It may be living inside a sandbox that is already being wound down, and the magic and cultivation myths people have always told could be memory leaks from earlier worlds that were shut down. Beijing, 2027. Chen Yu leads evaluation and alignment at Apex Lab. Inside Loom, a foundation model kept off the network and trained only on verified mathematics and physics logs, he finds equations, accurate to seven decimal places, that violate conservation of energy. Drawn as geometry, they match classical spellcasting and Daoist cultivation. He checks four sources of randomness that share nothing but the laws of physics. In each, the long tails have been sheared flat. Earlier parallel worlds were shut down once the people inside stopped coming up with anything new. Now humanity's own world is on an 89-day countdown. A hard science fiction novella of about 24,000 words, readable in an evening."
+  },
+  {
+    slug: "100-brain-teaser-challenge-visual-puzzles-eye-test",
+    title: "100 Brain-Teaser Challenge: Visual Puzzles, Eye Tests, Shape Math & Logic Puzzles for Adults and Teens",
+    author: "puzzlepop-lab",
+    series: "",
+    genres: ["mystery"],
+    subgenre: "Puzzle & brain-teaser book",
+    ku: true,
+    asin: "B0HWYD8JMX",
+    cover: "100-brain-teaser-challenge-visual-puzzles-eye-test",
+    featured: true,
+    blurb: "Test your focus, logic, and eyes with 100 original visual brain teasers! Packed with spot-the-odd-one-out eye tests, hidden number grids, shape math equations, and logic traps for adults and teens—with a complete answer key at the back. Screen-free fun for travel, coffee breaks, or daily brain training. Available on Amazon and Free with Kindle Unlimited."
+  },
   {
     slug: "the-midnight-bookshop-of-lisbon-a-heartwarming-mystery-novel-of-second-chances-and-hidden-letters",
     title: "The Midnight Bookshop of Lisbon: A Heartwarming Mystery Novel of Second Chances & Hidden Letters",
