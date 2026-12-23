@@ -47,10 +47,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="search" type="search" placeholder="Search titles, authors, tropes…" aria-label="Search books" autocomplete="off">
       </label>
-      <label class="ku-toggle" title="Show only Kindle Unlimited books">
+      <label class="ku-toggle" title="Show only Kindle+ books">
         <input type="checkbox" id="kuToggle">
         <span class="ku-toggle__track"><span class="ku-toggle__thumb"></span></span>
-        <span class="ku-toggle__label">KU only</span>
+        <span class="ku-toggle__label">Kindle+ only</span>
       </label>
     </div>
   </div>
@@ -194,7 +194,7 @@
         <li>Showcase card + full book page</li>
         <li>Placement on your genre shelf</li>
         <li>Amazon UK &amp; US buy buttons</li>
-        <li>Kindle Unlimited badge if you're enrolled</li>
+        <li>Kindle+ badge if you're enrolled</li>
         <li>Personal share link with referral tag</li>
         <li>Up to 3 books per author to start</li>
         <li>Updates when your next book launches</li>
@@ -240,7 +240,7 @@
       <div class="field"><label for="f-genre">Genre shelf (optional)</label><select id="f-genre" name="genre"><option value="">Choose a shelf (or leave blank)…</option></select><small class="err"></small></div>
       <div class="field field--full"><label for="f-blurb">Blurb (optional — leave blank and we'll pull your cover &amp; blurb from Amazon) <span class="count" id="blurbCount">0 / 3000</span></label><textarea id="f-blurb" name="blurb" rows="3" maxlength="3000" placeholder="Optional — we can grab your cover and blurb straight from your Amazon page."></textarea><small class="err"></small></div>
       <div class="field field--full"><label for="f-social">Social handle (optional)</label><input id="f-social" name="social" placeholder="@yourname on X, Facebook, Instagram, Substack…" maxlength="80"><small class="err"></small></div>
-      <div class="field field--check field--full"><label><input type="checkbox" id="f-ku" name="ku"> My book is in Kindle Unlimited</label></div>
+      <div class="field field--check field--full"><label><input type="checkbox" id="f-ku" name="ku"> My book is in Kindle+</label></div>
       <input type="hidden" name="referredBy" id="f-ref">
       <div class="field field--full">
         <label for="f-referral">Know a fellow indie author who should be listed? (optional)</label>
@@ -281,7 +281,7 @@
             <label><input type="checkbox" name="needs" value="New cover"> New cover</label>
             <label><input type="checkbox" name="needs" value="Updated blurb"> Updated blurb</label>
             <label><input type="checkbox" name="needs" value="Amazon / website / social link"> Amazon / website / social link</label>
-            <label><input type="checkbox" name="needs" value="Genre / KU status"> Genre / KU status</label>
+            <label><input type="checkbox" name="needs" value="Genre / Kindle+ status"> Genre / Kindle+ status</label>
             <label><input type="checkbox" name="needs" value="Other"> Other</label>
           </div>
           <small class="err"></small>
@@ -338,8 +338,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=20261223d-sopa-de-letras"></script>
-<script src="app.js?v=20261214a-garden-preorder"></script>
+<script src="books.js?v=20261223e-kindle-plus"></script>
+<script src="app.js?v=20261223e-kindle-plus"></script>
 <script>
 (function () {
   var INVITE_URL = "https://indies-unbound.github.io/#join";

@@ -36,7 +36,7 @@
   const coverHTML = (b, sizes = "(max-width:640px) 45vw, 220px") =>
     `<picture><source type="image/webp" srcset="assets/covers/${esc(b.cover)}.webp"><img src="assets/covers/${esc(b.cover)}.jpg" alt="Cover of ${esc(b.title)} by ${esc(authorOf(b).name)}" width="600" height="900" loading="lazy" decoding="async" sizes="${sizes}"></picture>`;
   const badgesHTML = (b, full) => [
-    b.ku ? `<span class="badge badge--ku" title="Kindle Unlimited"><span class="lg">Kindle Unlimited</span><span class="sm">KU</span></span>` : "",
+    b.ku ? `<span class="badge badge--ku" title="Kindle+"><span class="lg">Kindle+</span><span class="sm">Kindle+</span></span>` : "",
     b.comingSoon ? `<span class="badge badge--soon${b.statusLabel ? " badge--status" : ""}">${b.statusLabel ? esc(b.statusLabel) : "Coming soon"}</span>` : "",
     full && authorOf(b).founder ? `<span class="badge badge--founder">Founding author</span>` : ""
   ].join("");
@@ -150,11 +150,11 @@
         <div class="shelf__count">${all.length ? `${books.length} ${books.length === 1 ? "book" : "books"}` : "Open shelf"}</div></header>
         <div class="shelf__row">${cards}${filtering ? "" : openCardHTML(g, !all.length)}</div></article>`;
     }
-    if (!html) html = `<div class="empty"><h3>No books match that yet</h3><p>Try a different word${state.ku ? " or switch off “KU only”" : ""}. Or — if you've written it — <a href="#join" style="color:var(--gold)">list it here</a>.</p></div>`;
+    if (!html) html = `<div class="empty"><h3>No books match that yet</h3><p>Try a different word${state.ku ? " or switch off “Kindle+ only”" : ""}. Or — if you've written it — <a href="#join" style="color:var(--gold)">list it here</a>.</p></div>`;
     $("#shelves").innerHTML = html;
     const note = [];
     if (state.q) note.push(`“${state.q}”`);
-    if (state.ku) note.push("Kindle Unlimited only");
+    if (state.ku) note.push("Kindle+ only");
     $("#resultsNote").textContent = filtering ? `Showing ${shown} result${shown === 1 ? "" : "s"} for ${note.join(" · ")}` : "";
   }
 
