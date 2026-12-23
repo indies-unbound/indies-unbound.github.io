@@ -129,6 +129,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "corona-de-escarcha",
+    title: "Corona de Escarcha",
+    author: "jose-bibiano-lacarcel",
+    series: "Trilogía del Invierno · Libro I",
+    genres: ["fantasy"],
+    subgenre: "Dark epic fantasy (Spanish)",
+    ku: false,
+    asin: "B0HWZJJHLX",
+    cover: "corona-de-escarcha",
+    featured: true,
+    blurb: "En Vardhal, el último pueblo antes del Paso de las Agujas, nadie enciende el fuego la víspera del Tributo. Hace trescientos inviernos, los reyes humanos firmaron un pacto con el Rey del Invierno: cada siete años, los jóvenes más fuertes de la frontera suben a la montaña y no regresan jamás.\nNahia, hija de herrero, lleva diecinueve inviernos ocultando un secreto que en Veltharien se paga en la hoguera: el fuego le corre por la sangre. Sabe apagarse, y es lo único que se le da de verdad bien. Pero cuando la urna del Tributo elige el nombre de su hermana pequeña, Liora, descubrirá que hay cosas que ninguna promesa, ni ninguna montaña, podrán obligarla a callar.\nCorona de Escarcha es el primer libro de la Trilogía del Invierno: una novela de fantasía épica con romance, magia prohibida, pactos antiguos y un reino de hielo que recuerda todo lo que se lleva. Porque lo que el hielo recuerda, se lo lleva… a menos que alguien se atreva a prenderle fuego."
+  },
+  {
     slug: "sopa-de-letras-60-sopas-de-letras-tematicas",
     title: "Pasatiempos imprescindibles: Sopa de letras",
     author: "pasatiempos-imprescindibles",
