@@ -118,10 +118,26 @@ window.AUTHORS = {
   },
   "kevin-saji": {
     name: "Kevin Saji"
+  },
+  "jose-bibiano-lacarcel": {
+    name: "Jose Bibiano Lacarcel"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-girl-in-the-well",
+    title: "The Girl in the Well",
+    author: "jose-bibiano-lacarcel",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Gothic mystery thriller",
+    ku: false,
+    asin: "B0HW7H776F",
+    cover: "the-girl-in-the-well",
+    featured: true,
+    blurb: "\"There's a girl in the well.\"\nThose are the last words of Ramón Arrieta, the retired schoolteacher of Valdemora. His daughter Julia, an art restorer, reaches his bedside just in time to hear them, and she keeps them to herself. In her line of work, when something unexpected appears beneath the paint, you show no one until you know what it is.\nIn the summer of 2026, drought has drained the reservoir and brought to light the ruins of San Román de la Vega, the village the water swallowed in June 1959. Among her father's things, Julia finds a tin full of letters he wrote every June 14, for decades, to someone named Inés. And in Valdemora, everyone around her seems to know more than they are saying.\nMoving between the present and that June of 1959, the novel uncovers, layer by layer, like an old painting being cleaned, the story of two families, of a village that chose silence, and of a secret that has waited sixty-seven years beneath the water.\nA haunting novel of mystery and memory, family secrets and quiet courage, about what we keep silent to protect the people we love, and what it costs to keep it."
+  },
   {
     slug: "red-pen",
     title: "Red Pen",
