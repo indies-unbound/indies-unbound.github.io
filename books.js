@@ -121,10 +121,26 @@ window.AUTHORS = {
   },
   "jose-bibiano-lacarcel": {
     name: "Jose Bibiano Lacarcel"
+  },
+  "pasatiempos-imprescindibles": {
+    name: "Pasatiempos Imprescindibles"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "sopa-de-letras-60-sopas-de-letras-tematicas",
+    title: "Pasatiempos imprescindibles: Sopa de letras",
+    author: "pasatiempos-imprescindibles",
+    series: "",
+    genres: ["mystery"],
+    subgenre: "Word-search puzzle book (Spanish)",
+    ku: false,
+    asin: "B0HW86Q4TV",
+    cover: "sopa-de-letras-60-sopas-de-letras-tematicas",
+    featured: true,
+    blurb: "¿Te gustan las sopas de letras? «Pasatiempos imprescindibles · Sopa de letras» reúne 60 sopas en formato grande (8,5 × 11 pulgadas), con letras y listas de palabras de buen tamaño para jugar con comodidad.\nDentro encontrarás:\n60 sopas de letras, cada una con un tema distinto (frutas, animales, ciudades de España, la cocina, el castillo, tecnología y muchos más)\n12 palabras que buscar en cada sopa: 720 palabras en total\n3 niveles de dificultad: del 1 al 20, fáciles, con las palabras en tres direcciones; del 21 al 40, de dificultad media, con palabras también al revés; y del 41 al 60, difíciles, con las palabras en las ocho direcciones\nCuadrículas de 13 × 13 letras, listas de palabras con casilla para ir tachando y todas las soluciones al final del libro\nTapa blanda con interior en blanco y negro sobre papel blanco: ideal para llevar de viaje, para el rato de descanso o para regalar a quien disfruta del lápiz y el papel."
+  },
   {
     slug: "the-girl-in-the-well",
     title: "The Girl in the Well",
