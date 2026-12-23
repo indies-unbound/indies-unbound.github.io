@@ -115,10 +115,39 @@ window.AUTHORS = {
   },
   "puzzlepop-lab": {
     name: "PuzzlePop Lab"
+  },
+  "kevin-saji": {
+    name: "Kevin Saji"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "red-pen",
+    title: "Red Pen",
+    author: "vera-sin",
+    series: "Rourke Harbor Billionaires · Book 1",
+    genres: ["romance"],
+    subgenre: "Age-gap billionaire romance",
+    ku: true,
+    asin: "B0HVX4Z1F2",
+    cover: "red-pen",
+    featured: true,
+    blurb: "Nothing personal happens between the parties unless the Contractor starts it.\nI write that on page ten of a billionaire’s contract, in red ink.\nOn my brother’s nineteenth birthday, a scaffold peels off a Rourke Harbor tower and two men go to the hospital. Danny’s initials are on the inspection tag. He swears he never signed it.\nThen the man who owns the building pays Danny’s lawyer. No strings.\nCallum Rourke is forty-two, gray at the temples, and the CEO of Rourke Harbor Group. In ninety days his uncle wants his company. He can read. It just takes him four times as long, and he has hidden it for eleven years.\nSo he hires me, twenty-three, to read for him. I strike clause nine and write my own.\n“Everything important is on page ten,” I tell him. “Nobody reads that far.”\n“I do,” he says. “Slowly.”\nHe initials every change. He doesn’t change a word.\nI start it, or nothing happens. The problem is how badly I want to.\nDanny faces two felony counts, and somewhere in the Rourke files is the page that explains why the scaffold fell.\n✓ Age gap, 42 and 23: silver fox billionaire boss\n✓ Forbidden workplace romance: she works for him, and her brother is charged on his site\n✓ Her contract, her red pen: he signs without changing a word\n✓ High stakes: a scaffold collapse, felony charges, a company on the line\n✓ Open door, consent on the page, and she writes the rules\nBook 1 of Rourke Harbor Billionaires. Complete romance, HEA, no cliffhanger. 18+."
+  },
+  {
+    slug: "the-hour-keeper",
+    title: "THE HOUR KEEPER",
+    author: "kevin-saji",
+    series: "",
+    genres: ["scifi"],
+    subgenre: "Time-loop novella",
+    ku: true,
+    asin: "B0HW39T99B",
+    cover: "the-hour-keeper",
+    featured: true,
+    blurb: "He turned the clock back to save his daughter. Every turn is costing him his memories — and pushing more water toward the bridge.\nArthur Thomas wakes on the cold stone floor of the Wrenford clock tower with no memory of who he is. In his hand is a note, written by himself:\nYou are Arthur Thomas. You are fifty-eight years old. Your daughter is Clara. She is alive. The accident has not happened yet. Every backward turn pushes more water toward the bridge. Don't trust the second ticking.\nTwelve tally marks are scratched into the brass beside the winding gear. Twelve times he has turned the tower clock back an hour, trying to stop the old bridge from falling at six o'clock — with Clara on it. Twelve times the river has taken its price: a name, a smell, a face. Now the girl standing in the doorway, calling him \"Dad,\" is a stranger to him.\nTold backwards across twelve hours — from the last turn to the first — The Hour Keeper is a time-loop novella about a father's love, the memories we trade away, and the moment we must finally let the river flow.\nA complete, emotional story you can finish in one sitting."
+  },
   {
     slug: "premature-convergence",
     title: "Premature Convergence",
