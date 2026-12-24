@@ -144,7 +144,7 @@ window.BOOKS = [
     asin: "B0GTC9SX3B",
     cover: "bound-to-the-dominion",
     featured: true,
-    blurb: "Bound to the Dominion by Rowan Kade (Volkov Dominion Book 1) — adult dark mafia romance. Human-written prose; cover art as shown on the Amazon listing. Publisher: Atlas Ridge Holding."
+    blurb: "Bound to the Dominion by Rowan Kade (Volkov Dominion Book 1) — adult dark mafia romance. Cover art as shown on the Amazon listing. Publisher: Atlas Ridge Holding."
   },
   {
     slug: "corona-de-escarcha",
