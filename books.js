@@ -124,10 +124,28 @@ window.AUTHORS = {
   },
   "pasatiempos-imprescindibles": {
     name: "Pasatiempos Imprescindibles"
+  },
+  "rowan-kade": {
+    name: "Rowan Kade",
+    bio: "Rowan Kade writes dark mafia romance about dangerous men, defiant women, and the devastating price of power. The Volkov Dominion series explores obsession, ambition, betrayal, and the tension between possession and choice."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "bound-to-the-dominion",
+    title: "Bound to the Dominion",
+    author: "rowan-kade",
+    series: "The Volkov Dominion Series · Book 1",
+    genres: ["romance"],
+    subgenre: "Dark mafia romance",
+    ku: false,
+    comingSoon: false,
+    asin: "B0GTC9SX3B",
+    cover: "bound-to-the-dominion",
+    featured: true,
+    blurb: "Bound to the Dominion by Rowan Kade (Volkov Dominion Book 1) — adult dark mafia romance. Human-written prose; cover art as shown on the Amazon listing. Publisher: Atlas Ridge Holding."
+  },
   {
     slug: "corona-de-escarcha",
     title: "Corona de Escarcha",
