@@ -128,10 +128,42 @@ window.AUTHORS = {
   "rowan-kade": {
     name: "Rowan Kade",
     bio: "Rowan Kade writes dark mafia romance about dangerous men, defiant women, and the devastating price of power. The Volkov Dominion series explores obsession, ambition, betrayal, and the tension between possession and choice."
+  },
+  "isa-jasmine": {
+    name: "Isa Jasmine",
+    bio: "Isa Jasmine is the author of Married to the Amnesiac Billionaire and The Cat Who Matched Cupid."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "married-to-the-amnesiac-billionaire",
+    title: "Married to the Amnesiac Billionaire",
+    author: "isa-jasmine",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Fake-marriage billionaire MM rom-com",
+    ku: true,
+    comingSoon: false,
+    asin: "B0HTKG8RM7",
+    cover: "married-to-the-amnesiac-billionaire",
+    featured: true,
+    blurb: "He woke up from a coma convinced he had a husband. The husband didn’t exist. So his family hired one.\nSebastian Cole—billionaire, ice-cold CEO, chronically single—crashes his car the same day his cousin won’t shut up about a steamy MM billionaire romance. He wakes up with one name burned into his brain: Milo Parker, his beloved, dramatic, high-maintenance husband who can spend a fortune before breakfast.\nThere is no Milo Parker. There never was.\nEnter the real Milo: broke, beautiful, and desperate to pay for his grandmother’s surgery before it’s too late. The Cole family’s offer covers the operation insurance won’t—if Milo plays the spoiled trophy husband from Sebastian’s scrambled memory, makes himself unbearable, and gets Sebastian to ask for a divorce. Then Milo collects his pay, his grandmother lives, and he disappears.\nThe plan fails immediately. Because Sebastian isn’t repelled. He’s obsessed. Every tantrum gets rewarded. Every demand gets met. Every attempt to be a nightmare ends with six-foot-three of broad-shouldered, hopelessly devoted billionaire looking at Milo like he’s the best thing that ever happened to him—and remembering a married life that never happened.\nMilo is straight. Milo is definitely straight. Milo’s heart, unfortunately, did not get the memo.\nA steamy, slow-burn MM rom-com about amnesia, a fake marriage built on deception, a late-blooming gay awakening, and a billionaire who fell in love with a lie—and chose the man behind it anyway.\nStandalone. HEA guaranteed. Steamy slow-burn romance. No cheating, no cliffhanger. Content notes: deception and a fake marriage, amnesia after a car accident, a seriously ill grandparent, gambling-addicted parents, and brief workplace harassment."
+  },
+  {
+    slug: "the-cat-who-matched-cupid",
+    title: "The Cat Who Matched Cupid",
+    author: "isa-jasmine",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Cozy grumpy-sunshine MM romance novella",
+    ku: true,
+    comingSoon: false,
+    asin: "B0HVZMWG5R",
+    cover: "the-cat-who-matched-cupid",
+    featured: true,
+    blurb: "I do not belong to Leo Hart. He belongs to the draughty flat above the old bakery, the workshop across the lane, and—by extension—me.\nFor three winters, my routine was spotless: morning radiator naps, afternoon pigeon surveillance, and sitting squarely on my carpenter’s blueprints at one o’clock until he remembered to eat lunch.\nThen a November snowstorm blew a disaster of a new tenant into the bakery downstairs.\nKit Valentine arrives in boots with no tread, apologises to puddles, sings off-key to his yeast, and—worst of all—leaks shimmering golden magic everywhere he walks. He is a probationary Cupid with six weeks until the winter solstice to tie his last ten matches by hand, or Head Office will banish him to a century of celestial filing.\nWhat Kit cannot see is the thick golden thread growing straight from his own wrist across the snowy lane to Leo’s workshop.\nLeo Hart, naturally, cannot see magic at all. He can only see a freezing tenant in a thin jumper who needs beef stew, borrowed knitwear, properly fitted winter boots, and someone to stop the boiler from sounding like a dying badger. Between stealing measuring tapes, terrorising terriers, knocking down displays of chamomile tea, and dragging a stubborn Yorkshire carpenter out into the solstice dusk, it falls to one twelve-and-a-half-pound ginger cat to save the day—without a single ounce of overtime pay.\nInside this warm, laugh-out-loud winter treat: • A sassy, opinionated ginger cat playing matchmaker • Grumpy, big-hearted carpenter × chaotic sunshine Cupid • Snowy Yorkshire village bakery, cinnamon buns & glowing golden threads • Low-angst hurt/comfort, found family & a guaranteed, heartwarming HEA • Sweet & closed-door (kisses only)\nReading note: This is a complete ~10,900-word standalone novella (roughly a 45-minute read) told entirely from Toffee the cat’s point of view. It can be enjoyed completely on its own—or paired with the full-length human-POV novel, Cupid’s Grumpy Landlord (please note it contains light spoilers for the main novel’s romance)."
+  },
   {
     slug: "bound-to-the-dominion",
     title: "Bound to the Dominion",
