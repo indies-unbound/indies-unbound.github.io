@@ -132,10 +132,56 @@ window.AUTHORS = {
   "isa-jasmine": {
     name: "Isa Jasmine",
     bio: "Isa Jasmine is the author of Married to the Amnesiac Billionaire and The Cat Who Matched Cupid."
+  },
+  "veronica-denise-piva": {
+    name: "Veronica Denise Piva",
+    bio: "Veronica Denise Piva is an Italian author of family stories, a memoir and tender read-and-colour books for young children."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "la-casa-delle-cinque-sorelle",
+    title: "La casa delle cinque sorelle",
+    author: "veronica-denise-piva",
+    series: "",
+    genres: ["thriller"],
+    subgenre: "Family / women's fiction (Italian)",
+    ku: false,
+    comingSoon: false,
+    asin: "B0HWH46JH5",
+    cover: "la-casa-delle-cinque-sorelle",
+    featured: true,
+    blurb: "An Italian contemporary novel about five sisters, a house to protect and a letter never sent. Family, secrets and a new beginning. Book in Italian. Genre: family / women's fiction. Ebook 3,99 € / paperback 13,99 € on Amazon Italy: https://www.amazon.it/dp/B0HWH46JH5 Author bio: Veronica Denise Piva is an Italian author of family stories, a memoir and tender read-and-colour books for young children."
+  },
+  {
+    slug: "non-sono-sbagliata-sono-lilla",
+    title: "Non sono sbagliata, sono Lilla",
+    author: "veronica-denise-piva",
+    series: "",
+    genres: ["mystery"],
+    subgenre: "Children's read-and-colour book, ages 4+ (Italian)",
+    ku: false,
+    comingSoon: false,
+    asin: "B0HX3W88X3",
+    cover: "non-sono-sbagliata-sono-lilla",
+    featured: true,
+    blurb: "A tender Italian read-and-colour story for children aged 4+: Lilla, big drawings to colour and a hug on every page. Book in Italian. Genre: children's read-and-colour book, ages 4+. Paperback 9,99 € on Amazon Italy: https://www.amazon.it/dp/B0HX3W88X3 PDF 4,99 €: https://payhip.com/b/wdP3M Author bio: Veronica Denise Piva is an Italian author of family stories, a memoir and tender read-and-colour books for young children."
+  },
+  {
+    slug: "dentro-ai-suoi-occhi-dritto-al-mio-cuore",
+    title: "Dentro ai suoi occhi, dritto al mio cuore",
+    author: "veronica-denise-piva",
+    series: "",
+    genres: ["memoir"],
+    subgenre: "Memoir (Italian)",
+    ku: false,
+    comingSoon: false,
+    asin: "B0HXCVMBGP",
+    cover: "dentro-ai-suoi-occhi-dritto-al-mio-cuore",
+    featured: true,
+    blurb: "An Italian memoir about a woman, a mother and a father who never let go of her hand. Strength, love and family. Book in Italian. Genre: memoir. Ebook 4,99 € on Amazon Italy: https://www.amazon.it/dp/B0H0OL3Z25 Paperback 12,99 €: https://www.amazon.it/dp/B0HXCVMBGP Author bio: Veronica Denise Piva is an Italian author of family stories, a memoir and tender read-and-colour books for young children."
+  },
   {
     slug: "married-to-the-amnesiac-billionaire",
     title: "Married to the Amnesiac Billionaire",
