@@ -150,6 +150,20 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "atlantis-to-eden",
+    title: "Atlantis to Eden (Alpha to Omega Series Book 1)",
+    author: "travis-vought",
+    series: "Alpha to Omega Series · Book 1",
+    genres: ["nonfiction"],
+    subgenre: "Philosophy",
+    ku: false, // submitted as not Kindle+; Amazon UK shows the Kindle+ offer (same as his Book II, which is listed ku: true)
+    comingSoon: false,
+    asin: "B0GMD5DJTL",
+    cover: "atlantis-to-eden",
+    featured: true,
+    blurb: "A book about human sovereignty — that a person belongs to themselves, that freedom without an exit is theater, and that a livable civilization is built by ordinary care, not by rulers. Eden stands for innocence before choice, and Atlantis is not a lost city to recover, but a mature way of living that has to be chosen: love as labor, reversible consent, circulation of value instead of extraction, and accountability that keeps power small enough to answer."
+  },
+  {
     slug: "the-pakhans-witness",
     title: "The Pakhan's Witness: A Dark Bratva Forced Marriage Romance (The Vetrov Bratva Book 1)",
     author: "serafina-varenna",
