@@ -150,6 +150,19 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "the-pakhans-witness",
+    title: "The Pakhan's Witness: A Dark Bratva Forced Marriage Romance (The Vetrov Bratva Book 1)",
+    author: "serafina-varenna",
+    series: "The Vetrov Bratva · Book 1",
+    genres: ["romance"],
+    subgenre: "Dark mafia romance",
+    ku: true,
+    asin: "B0HS4H7RD1",
+    cover: "the-pakhans-witness",
+    featured: true,
+    blurb: "I was hired to help convict him. He's the only one who came for me before the killer did.\nI'm a court interpreter. For three hundred hours, Maxim Vetrov's voice has lived in my headphones. Low. Unhurried. The voice that orders men dead. Some nights it's the only thing that puts me to sleep.\nTonight, someone changed my transcript to bury him.\nAnd the FBI agent I trusted wants me to swear to the lie.\nAt four a.m., the Pakhan of Brighton Beach is standing in my apartment. Nineteen years older. Widower. Killer. Eight inches from my ear.\n\"The precinct will take twelve minutes tonight. Kessler will take less.\"\nThere's only one way the government can't make me testify against him.\nSo on Saturday, I marry him.\nHe says his vow in Russian. The judge asks me to translate.\nI've never changed a word in my life.\n\"He says he'll try not to get me killed.\"\nThe whole room laughs.\nMaxim doesn't. He says it again, in English, so no one can mistake it:\n\"Nobody touches you while I'm alive.\"\nI know every pause in his voice.\nI don't know his house, his hands, or which of his own blood wants us both dead.\n19-year age gap • Marriage of protection • Widower Bratva boss • Possessive, protective hero • Clever heroine • Open door • HEA\nBook 1 of The Vetrov Bratva. Maxim and Nina's love story is complete: no cheating, no cliffhanger for the couple. The family's bigger mystery continues in the series. 18+. Content note inside."
+  },
+  {
     slug: "pasatiempos-imprescindibles-142-retos-variados",
     title: "Pasatiempos imprescindibles: 142 retos con soluciones en letra grande: sudokus, sopas de letras, laberintos, nonogramas, criptogramas y más",
     author: "pasatiempos-imprescindibles",
