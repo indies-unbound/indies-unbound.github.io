@@ -17,13 +17,14 @@ window.SITE_CONFIG = {
 };
 
 window.GENRES = [
-  { key: "romance",  name: "Romance & Betrayal",    tagline: "Broken vows, second chances and the women who rebuild.", accent: "#e0566f" },
+  { key: "romance",  name: "Romance & Betrayal",    tagline: "Romantic comedy, suspense, second chances, broken vows and love stories of every kind.", accent: "#e0566f" },
   { key: "fantasy",  name: "Romantasy & Fantasy",   tagline: "Cursed gardens, crowns and magic with a cost.",           accent: "#b48cf0" },
   { key: "thriller", name: "Thrillers & Suspense",  tagline: "Quiet streets. Loud secrets. One more chapter.",           accent: "#e8b86d" },
   { key: "horror",   name: "Horror & Supernatural", tagline: "Things that should stay switched off. They won't.",       accent: "#c23b3b" },
   { key: "scifi",    name: "Sci-Fi & Speculative",  tagline: "Near futures, conspiracies and worlds just off-centre.",   accent: "#3ecf8e" },
   { key: "mystery",  name: "Mystery & Crime",       tagline: "Clues, detectives and the truth nobody wanted found.",    accent: "#5aa9e6" },
-  { key: "memoir",   name: "Memoir & True Stories", tagline: "Real lives, hard roads and the stories that shaped them.", accent: "#d99a6c" }
+  { key: "memoir",   name: "Memoir & True Stories", tagline: "Real lives, hard roads and the stories that shaped them.", accent: "#d99a6c" },
+  { key: "nonfiction", name: "Non-fiction",          tagline: "Practical ideas, real subjects and books for everyday life.", accent: "#7fb3a6" }
 ];
 
 window.AUTHORS = {
@@ -136,10 +137,61 @@ window.AUTHORS = {
   "veronica-denise-piva": {
     name: "Veronica Denise Piva",
     bio: "Veronica Denise Piva is an Italian author of family stories, a memoir and tender read-and-colour books for young children."
+  },
+  "geoff-bosley": {
+    name: "Geoff Bosley",
+    bio: "Geoff Bosley is a UK author, AI educator and speaker. He writes the way he talks: warm, self-deprecating and very British, and on the side of the person who feels left behind."
+  },
+  "georgie-brightwell": {
+    name: "Georgie Brightwell",
+    bio: "Georgie Brightwell writes funny, steamy novels with a dark little twist. She believes every great love story needs a good laugh, a hot sauna and at least one person who isn't who they say they are."
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "pasatiempos-imprescindibles-142-retos-variados",
+    title: "Pasatiempos imprescindibles: 142 retos con soluciones en letra grande: sudokus, sopas de letras, laberintos, nonogramas, criptogramas y más",
+    author: "pasatiempos-imprescindibles",
+    series: "",
+    genres: ["nonfiction"],
+    subgenre: "Puzzles & Activities (Spanish, paperback)",
+    ku: false,
+    comingSoon: false,
+    asin: "B0HW1MTC8R",
+    cover: "pasatiempos-imprescindibles-142-retos-variados",
+    featured: true,
+    blurb: "¿Buscas un libro de pasatiempos variado, claro y fácil de leer? «Pasatiempos imprescindibles» reúne 142 retos en formato grande (8,5 × 11 pulgadas), con cuadrículas y letras de buen tamaño para escribir con comodidad.\nDentro encontrarás:\n• 18 sudokus (fáciles, medios y difíciles)\n• 12 sopas de letras con temas variados\n• 8 laberintos cada vez más grandes\n• 10 nonogramas que esconden un dibujo\n• 12 criptogramas con refranes populares\n• 6 palabras encajadas\n• 48 letras revueltas\n• 28 acertijos y problemas de lógica\nCada sección empieza con una página que explica las reglas, y los pasatiempos van de menos a más difíciles (las estrellas de cada página indican el nivel). Al final del libro tienes todas las soluciones para comprobar tus respuestas.\nTapa blanda con interior en blanco y negro sobre papel blanco: ideal para llevar de viaje, para el rato de descanso o para regalar a quien disfruta del lápiz y el papel."
+  },
+  {
+    slug: "sex-salmon-and-saunas",
+    title: "Sex, Salmon & Saunas",
+    author: "georgie-brightwell",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Winter romcom",
+    ku: true, // from the author's submission; Amazon KU badge and US page not verified in HTML
+    comingSoon: false,
+    asin: "B0HQJY3WWF",
+    cover: "sex-salmon-and-saunas",
+    featured: true,
+    contentNote: "Content note: Author's Amazon listing notes explicit scenes and themes some readers may find distressing.",
+    blurb: "A snowbound lodge in Norway, a charming salmon fisherman, and one very steamy sauna that isn't on any map. Sex, Salmon & Saunas by Georgie Brightwell is a funny, steamy winter romcom with a dark little twist. Kindle edition just 99c until 2 January 2027, or free to read in Kindle Unlimited."
+  },
+  {
+    slug: "nobody-wants-ai-just-a-better-tuesday-afternoon",
+    title: "Nobody Wants AI: Just a Better Tuesday Afternoon",
+    author: "geoff-bosley",
+    series: "",
+    genres: ["nonfiction"],
+    subgenre: "Technology",
+    ku: false,
+    comingSoon: false,
+    asin: "B0HVVFL9K6",
+    cover: "nobody-wants-ai-just-a-better-tuesday-afternoon",
+    featured: true,
+    blurb: "Nobody Wants AI: Just a Better Tuesday Afternoon is a funny, human, practical book for people who have a job, a pulse and a vague sense that everyone else has already worked out what to do about AI. Geoff Bosley writes in plain English about how AI lands in ordinary lives, at work and at home."
+  },
   {
     slug: "la-casa-delle-cinque-sorelle",
     title: "La casa delle cinque sorelle",

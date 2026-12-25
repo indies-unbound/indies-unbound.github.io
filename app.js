@@ -281,6 +281,7 @@
         ${b.series ? `<span class="modal__series">${esc(b.series)}${b.comingSoon ? " · " + esc(b.statusLabel || "Coming soon") : ""}</span>` : b.comingSoon ? `<span class="modal__series">${esc(b.statusLabel || "Coming soon")}</span>` : ""}
         <div class="badges">${badgesHTML(b, true)}</div>
         <p class="modal__blurb">${esc(b.blurb)}</p>
+        ${b.contentNote ? `<p class="modal__content-note">${esc(b.contentNote)}</p>` : ""}
         <div class="modal__actions">${buy}${sample}<button class="btn btn--ghost" type="button" id="copyShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copy Share Link</button></div>
         <div class="author-spot"><div class="author-spot__avatar">${esc(a.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</div>
           <div><h4>${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h4><p>${esc(a.bio || "")}</p><div class="author-spot__links">${a.website ? `<a href="${esc(a.website)}" target="_blank" rel="noopener">Visit ${esc(a.name.split(" ")[0])}'s website →</a>` : ""}<button type="button" id="copyAuthor">Copy author link</button></div></div></div>

@@ -477,3 +477,6 @@ section{position:relative;z-index:2}
   .reader-invite__inner{padding:16px 13px}
   .reader-invite .btn{width:100%;justify-content:center}
 }
+
+/* Discreet content note inside the book modal only */
+.modal__content-note{margin:-14px 0 22px;font-size:.86rem;line-height:1.5;color:var(--muted)}
