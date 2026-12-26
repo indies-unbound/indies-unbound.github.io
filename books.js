@@ -155,9 +155,40 @@ window.AUTHORS = {
   "elske-morrow": {
     name: "Elske Morrow"
   },
+  "fawaz-srihan": {
+    name: "Fawaz Srihan"
+  },
 };
 
 window.BOOKS = [
+  {
+    slug: "love-in-the-age-of-ai",
+    title: "Love in the Age of AI",
+    author: "fawaz-srihan",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Illustrated contemporary romance",
+    ku: true,
+    comingSoon: false,
+    asin: "B0HQK2GP2F",
+    cover: "love-in-the-age-of-ai",
+    featured: true,
+    blurb: "She designed an app to make people feel understood. Then it spoke for her. At 2:14 a.m., Adam Vale receives a declaration of love in Maya Darwish's voice, but she has not sent it. Six weeks earlier, a broken tablet stand brought them together. Maya writes for a company selling effortless connection; Adam teaches technology while helping his mother communicate after a stroke. As private words cross a boundary and a familiar voice becomes a product, their relationship becomes something neither can automate. An illustrated contemporary novel of romance, grief, consent, ambition and the courage to choose for yourself."
+  },
+  {
+    slug: "when-homes-cross-the-sea",
+    title: "When Homes Cross the Sea",
+    author: "fawaz-srihan",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Illustrated romantic suspense",
+    ku: true,
+    comingSoon: false,
+    asin: "B0HQJS7BQK",
+    cover: "when-homes-cross-the-sea",
+    featured: true,
+    blurb: "One signature bought a life. Another could destroy their love. Engineer Younes Haddad signs a report he has not fully verified to buy his dying father a hospital bed. By morning, his name is being used to drive families from their homes. Elena Ferri came to the war-damaged city of Al-Marsa to audit an aid clinic. She did not expect to fall in love with the man repairing its roof—or that a missing photographer's last pictures would lead toward her father's shipping company. An illustrated novel of romantic suspense, family, grief, debt, loyalty, and hard-won joy."
+  },
   {
     slug: "the-wolf-she-couldnt-forget",
     title: "The Wolf She Couldn't Forget: A Steamy Grumpy Sunshine Human Mate Wolf Shifter Romance",
