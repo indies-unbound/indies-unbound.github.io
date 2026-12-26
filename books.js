@@ -148,10 +148,27 @@ window.AUTHORS = {
   },
   "sandeep-rao": {
     name: "Sandeep Rao"
+  },
+  "camille-wren": {
+    name: "Camille Wren"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "the-pack-next-door",
+    title: "The Pack Next Door",
+    author: "camille-wren",
+    series: "The Unclaimed · Book 1",
+    genres: ["romance"],
+    subgenre: "Adult why-choose Omegaverse romance",
+    ku: false,
+    comingSoon: false,
+    asin: "B0HQ1KNHPW",
+    cover: "the-pack-next-door",
+    featured: true,
+    blurb: "The Pack Next Door by Camille Wren, The Unclaimed Book 1, an adult why-choose Omegaverse romance. Cover art as shown on the Amazon listing. Published by Atlas Ridge Holding."
+  },
   {
     slug: "wrong-delivery",
     title: "Wrong Delivery: A Meet-Cute Romance Novella (Impossible Meet-Cute Book Series 1)",
