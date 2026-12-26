@@ -145,10 +145,169 @@ window.AUTHORS = {
   "georgie-brightwell": {
     name: "Georgie Brightwell",
     bio: "Georgie Brightwell writes funny, steamy novels with a dark little twist. She believes every great love story needs a good laugh, a hot sauna and at least one person who isn't who they say they are."
+  },
+  "sandeep-rao": {
+    name: "Sandeep Rao"
   }
 };
 
 window.BOOKS = [
+  {
+    slug: "wrong-delivery",
+    title: "Wrong Delivery: A Meet-Cute Romance Novella (Impossible Meet-Cute Book Series 1)",
+    author: "sandeep-rao",
+    series: "Impossible Meet-Cute Book Series · Book 1",
+    genres: ["romance"],
+    subgenre: "Sweet contemporary meet-cute romance novella",
+    ku: true,
+    asin: "B0HDSK92BL",
+    cover: "wrong-delivery",
+    featured: true,
+    blurb: `One wrong address. One unexpected knock. And a mistake that changes everything.
+
+She had her entire week planned out—and falling for a charming stranger on her doorstep was definitely not on the schedule. All she wanted was a quiet evening alone. Instead, she opens the door to a mixed-up delivery and a pair of eyes she can’t quite forget.
+
+He was only supposed to drop off the package and leave. Simple. Easy. Except there’s nothing simple about the stubborn, witty woman standing in front of him—or the instant spark neither of them saw coming.
+
+What starts as an accidental mix-up quickly turns into lingering conversations, shared smiles, and a connection that feels way too good to be a coincidence. When fate keeps throwing them together, they have to decide: was it really the wrong delivery, or did love show up at the exact right time?
+
+Why readers will love Wrong Delivery:
+
+The Ultimate Meet-Cute: An accidental doorstep encounter full of sparks
+
+Strangers to Lovers: Undeniable chemistry and heartwarming banter
+
+Feel-Good & Cozy: All the butterflies with low angst
+
+Quick One-Sitting Read: Perfect for a relaxing evening or weekend escape
+
+Guaranteed HEA: A sweet, satisfying Happily Ever After
+
+If you love fate-driven romances, witty banter, and swoon-worthy chemistry that makes you smile from page one, grab your copy of Wrong Delivery today!`
+  },
+  {
+    slug: "stuck-with-you",
+    title: "Stuck With You: A Meet-Cute Romance Novella (Impossible Meet-Cute Book Series 2)",
+    author: "sandeep-rao",
+    series: "Impossible Meet-Cute Book Series · Book 2",
+    genres: ["romance"],
+    subgenre: "Contemporary forced-proximity romance novella",
+    ku: true,
+    asin: "B0HDSNXQPR",
+    cover: "stuck-with-you",
+    featured: true,
+    blurb: `She photographs happily ever afters. He ends them for a living. Twelve hours in a broken elevator might just change everything.
+
+When Sophie Taylor gets trapped in a Chicago high-rise elevator during a brutal snowstorm, the last person she expects to spend the night with is Ethan Brooks—a cynical divorce attorney who stopped believing in love a long time ago.
+
+Sophie is a talented wedding photographer who spends her days capturing promises, first kisses, and happily ever afters. Ethan is a successful divorce attorney who has built his career helping people walk away from theirs.
+
+They couldn't be more different.
+
+Except now they're trapped together.
+
+With twelve hours between them and freedom, awkward silence slowly turns into teasing conversations, unexpected laughter, and brutally honest confessions. The longer they're stuck inside that elevator, the harder it becomes to pretend there isn't something happening between them.
+
+Sophie believes love is worth taking a chance on.
+
+Ethan believes love is just another promise waiting to be broken.
+
+But somewhere between the emergency lights, snow falling outside, and conversations that become far too personal, these two strangers discover a connection neither of them saw coming.
+
+Then the elevator doors finally open.
+
+Because falling for someone in a twelve-hour bubble is easy. The real question is whether their unexpected chemistry can survive once they're back in the real world.
+
+Stuck With You is a heartwarming forced proximity romance featuring an opposites-attract couple, a snowstorm, a trapped-in-an-elevator meet-cute, witty banter, emotional confessions, slow-burn chemistry, and a cozy contemporary Chicago setting.
+
+Perfect for readers who love:
+
+💕 Forced proximity romance
+
+💕 Opposites attract romance
+
+💕 Snowstorm romance
+
+💕 Elevator romance / trapped together romance
+
+💕 Wedding photographer romance
+
+💕 Lawyer romance
+
+💕 Contemporary Chicago romance
+
+💕 Slow-burn romantic chemistry
+
+💕 Emotional, feel-good romance
+
+💕 Happily-ever-after romance`
+  },
+  {
+    slug: "last-seat",
+    title: "Last Seat: A Meet-Cute Romance Novella (Impossible Meet-Cute Book Series 4)",
+    author: "sandeep-rao",
+    series: "Impossible Meet-Cute Book Series · Book 4",
+    genres: ["romance"],
+    subgenre: "Contemporary meet-cute romance novella",
+    ku: true,
+    asin: "B0HF7F8WM4",
+    cover: "last-seat",
+    featured: true,
+    blurb: `One seat left on a sold-out flight. Two strangers reach for it at the same time. The gate agent flips a coin.
+
+He wins. She's furious.
+
+Mia Anderson has a system for everything. Lists. Plans. Backup plans. Contingencies for her contingencies.
+
+The one thing she can't plan for?
+
+Turbulence at 30,000 feet.
+
+Mia isn't simply nervous about flying. She's terrified. Medication before every flight, lavender oil in both hands, and white knuckles until the plane touches down terrified.
+
+So when she reaches for the last seat on a sold-out flight to Miami and a handsome stranger reaches for it at exactly the same time, it's not just inconvenient.
+
+It's the universe laughing at her.
+
+Liam Hayes is a Brooklyn firefighter who saves people for a living. Cats from burning kitchens. Grandmothers from flooded basements. Strangers from collapsing staircases.
+
+He can't help it. Taking care of people is simply who he is.
+
+His ex called it a flaw. “You care too much about everyone except me.”
+
+Then the plane hits turbulence.
+
+Mia's carefully constructed control begins to crumble, and Liam does what he does best.
+
+He offers to help.
+
+Three hours. One armrest. Two complete strangers who couldn't be more different.
+
+But somewhere between nervous laughter, unexpected confessions, and a little turbulence, Mia and Liam discover the kind of connection neither of them planned for.
+
+Then they land in Miami.
+
+And suddenly, the stranger who made her feel safe at 30,000 feet is standing right in front of her in the real world.
+
+Can a connection born on a plane survive after the landing?
+
+Last Seat is a heartwarming contemporary romance novella featuring a firefighter hero, forced proximity, strangers-to-lovers chemistry, opposites attract, playful banter, emotional vulnerability, a nervous flyer, and a feel-good romance set between Brooklyn and Miami.
+
+Perfect for readers who love:
+
+✦ Forced proximity romance
+✦ Strangers-on-a-plane romance
+✦ Firefighter romance
+✦ Opposites-attract romance
+✦ Strangers-to-lovers romance
+✦ The protective hero trope
+✦ The “he offers her the window seat” trope
+✦ Emotional slow-burn romance
+✦ Funny and heartfelt contemporary romance
+✦ Travel romance with a Miami setting
+
+Sometimes fate doesn't give you the seat you wanted. It gives you the person you needed.`
+  },
   {
     slug: "atlantis-to-eden",
     title: "Atlantis to Eden (Alpha to Omega Series Book 1)",
