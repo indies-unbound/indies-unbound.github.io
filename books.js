@@ -151,10 +151,58 @@ window.AUTHORS = {
   },
   "camille-wren": {
     name: "Camille Wren"
-  }
+  },
+  "elske-morrow": {
+    name: "Elske Morrow"
+  },
 };
 
 window.BOOKS = [
+  {
+    slug: "the-wolf-she-couldnt-forget",
+    title: "The Wolf She Couldn't Forget: A Steamy Grumpy Sunshine Human Mate Wolf Shifter Romance",
+    author: "elske-morrow",
+    series: "The Wolf She Couldn't · Book 2",
+    genres: ["romance"],
+    subgenre: "Grumpy sunshine human mate wolf shifter romance",
+    ku: true,
+    asin: "B0HSNZ28BD",
+    cover: "the-wolf-she-couldnt-forget",
+    featured: true,
+    blurb: `She chases stories for a living. He just walked into hers and told her to go home.
+
+Daphne Lowry hosts Back Roads, a small podcast about the strange things people swear they saw. In a small mountain town called Cinder Falls, a deputy tells her about a dog that stood up into a man.
+
+The next morning, a stranger who smells of cold and horses sits down in her booth, uninvited.
+
+Wren doesn't do interviews. He doesn't do charm. He wants her recorder off and her car pointed out of town before she finds what his pack has spent years hiding.
+
+But Daphne never forgets anything. And the harder Wren pushes her away, the clearer it gets that the thing pulling them together isn't going to let go.
+
+When a good man dies on Ridge Road, she has one story left to file — and one reason not to.
+
+✓ Grumpy sunshine, human mate
+✓ Small town wolf shifter romance
+✓ Podcast heroine, investigative mystery
+✓ Fated mates, he pushes her away first
+✓ Spicy, open door, 18+
+✓ Complete romance, guaranteed HEA, no cliffhanger
+
+Book 2 of The Wolf She Couldn't. Standalone. Read free in Kindle Unlimited.`
+  },
+  {
+    slug: "snowed-in-with-her-younger-wolf",
+    title: "Snowed In with Her Younger Wolf: An Older Woman Younger Man Age Gap Steamy Wolf Shifter Romance (The Wolf She Couldn't Book 1)",
+    author: "elske-morrow",
+    series: "The Wolf She Couldn't · Book 1",
+    genres: ["romance"],
+    subgenre: "Older woman younger man age gap wolf shifter romance",
+    ku: true,
+    asin: "B0HSKZHJ4Y",
+    cover: "snowed-in-with-her-younger-wolf",
+    featured: true,
+    blurb: `A small-town shifter romance: snowed in with a younger wolf who refuses to let her walk away. 18+. Free to read with Kindle Unlimited. (The Wolf She Couldn't series)`
+  },
   {
     slug: "the-pack-next-door",
     title: "The Pack Next Door",
