@@ -158,9 +158,26 @@ window.AUTHORS = {
   "fawaz-srihan": {
     name: "Fawaz Srihan"
   },
+  "k-a": {
+    name: "K.A."
+  },
 };
 
 window.BOOKS = [
+  {
+    slug: "before-i-log-off",
+    title: "Before I Log Off",
+    author: "k-a",
+    series: "",
+    genres: ["nonfiction"],
+    subgenre: "Guided journal (paperback)",
+    ku: false,
+    comingSoon: false,
+    asin: "B0HWK6XLNZ",
+    cover: "before-i-log-off",
+    featured: true,
+    blurb: "Give yourself five minutes at the end of the workday. Before I Log Off is an undated 90-day guided paperback journal for busy adults and professionals. Each daily page gives you room to notice what you appreciated, record a small win, and choose a simple intention for tomorrow. More reflection pages help you look back on accomplishments and lessons. Start in January and by the end of March, you can have your own record of the things you accomplished, appreciated, and learned. The journal is undated, so you can begin any day without feeling behind. 120-page paperback by independent author K.A."
+  },
   {
     slug: "love-in-the-age-of-ai",
     title: "Love in the Age of AI",
