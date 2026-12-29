@@ -165,6 +165,20 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "the-cow-who-wouldnt-be-eaten",
+    title: "The Cow Who Wouldn't Be Eaten: Elroy's Journey Around the World",
+    author: "tim-lloyd",
+    series: "",
+    genres: ["fantasy"],
+    subgenre: "Family / all-ages animal adventure",
+    ku: false,
+    comingSoon: false,
+    asin: "B0HTK9G3TT",
+    cover: "the-cow-who-wouldnt-be-eaten",
+    featured: true,
+    blurb: "FOR ALL AGES — a family / all-ages animal adventure. Elroy is a cow who refuses to be eaten and sets out on a journey around the world, choosing his own path."
+  },
+  {
     slug: "before-i-log-off",
     title: "Before I Log Off",
     author: "k-a",
