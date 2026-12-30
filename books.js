@@ -1325,7 +1325,7 @@ Sometimes fate doesn't give you the seat you wanted. It gives you the person you
     series: "",
     genres: ["thriller"],
     subgenre: "British psychological thriller",
-    ku: true, // Richard's own advert artwork says "Read now on Kindle Unlimited"
+    ku: false, // Richard's own advert artwork says "Read now on Kindle Unlimited"
     asin: "B0HJBFNPMM",
     cover: "the-neighbours-silence-v2",
     promo: true,
