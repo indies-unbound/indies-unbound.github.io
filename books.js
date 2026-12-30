@@ -165,6 +165,20 @@ window.AUTHORS = {
 
 window.BOOKS = [
   {
+    slug: "letters-from-the-rose-cafe",
+    title: "Letters from the Rose Café: A Cozy Valentine's Day Romance Novel",
+    author: "fatima-chkhounti",
+    series: "",
+    genres: ["romance"],
+    subgenre: "Cozy romance",
+    ku: true,
+    comingSoon: false,
+    asin: "B0HY19CNH1",
+    cover: "letters-from-the-rose-cafe",
+    featured: true,
+    blurb: "On the first of February, Clara inherits her grandmother's Café des Roses in the French village of Saint-Lys-sur-Loire, and mysterious letters begin to appear. Letters from the Rose Café is a cozy Valentine's Day romance about coming home and the quiet ways love finds us. Available on Kindle and through Kindle Unlimited."
+  },
+  {
     slug: "the-cow-who-wouldnt-be-eaten",
     title: "The Cow Who Wouldn't Be Eaten: Elroy's Journey Around the World",
     author: "tim-lloyd",
