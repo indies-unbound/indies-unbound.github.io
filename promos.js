@@ -198,6 +198,23 @@
       <div class="promo-grid">${cardsHtml}</div>
     `;
 
+    if (promo.bookfunnelUrl && /^https:\/\/books\.bookfunnel\.com\//.test(promo.bookfunnelUrl)) {
+      const more = document.createElement("p");
+      more.className = "promo-header__sub";
+      const a = document.createElement("a");
+      a.href = promo.bookfunnelUrl;
+      a.className = "inline-gold-link";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "See the full Dark Enchantment collection on BookFunnel";
+      more.appendChild(a);
+      const free = document.createElement("p");
+      free.className = "promo-header__fair";
+      free.textContent = "For authors: taking part is completely free and optional, including sharing. Choosing not to take part won't affect your existing listings.";
+      const header = panel.querySelector(".promo-header");
+      header.append(more, free);
+    }
+
     panel.querySelectorAll(".js-promo-amz").forEach(a => {
       a.addEventListener("click", () => {
         const bSlug = a.getAttribute("data-book") || "";
@@ -334,7 +351,7 @@
 
   initPrivacy();
 
-  fetch("promos.json?v=20261231-refurb")
+  fetch("promos.json?v=20261231-dark-enchantment")
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(data => {
       const rawPromos = Array.isArray(data.promos) ? data.promos : [];

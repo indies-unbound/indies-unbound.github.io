@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-31",
   "rules": {
     "freeParticipation": true,
     "noEbookHosting": true,
@@ -8,7 +8,22 @@
     "noPaidPriority": true,
     "rotation": "deterministic-daily-equal-weight"
   },
-  "promos": [],
+  "promos": [
+    {
+      "slug": "dark-enchantment-jan-2027",
+      "title": "Dark Enchantment",
+      "subtitle": "Gothic romantasy and fantasy romance on Kindle+",
+      "genre": "Gothic Romantasy & Fantasy Romance",
+      "season": "New Year 2027",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-31",
+      "description": "Dark magic, dangerous promises and love against the odds. Start the new year with gothic romantasy and fantasy romance from independent authors, available on Kindle+. Browse freely, with no sign-up needed.",
+      "books": [
+        "the-garden-of-broken-promises"
+      ],
+      "bookfunnelUrl": "https://books.bookfunnel.com/indiesunbound-dark-enchantment-jan27/5mnvj7s1ft"
+    }
+  ],
   "proposedCycle": {
     "recruitmentDays": 14,
     "preparationDays": 3,
