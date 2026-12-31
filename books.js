@@ -7,8 +7,8 @@
    ===================================================================== */
 window.SITE_CONFIG = {
   brand: "Indies Unbound",
-  // Founding Authors: FREE for Year 1 (no card). £15/year after Year 1, only if they stay.
-  // Optional: a renewal/payment link for Year 2+. Leave "" — nothing is shown.
+  // Free membership & listings for authors.
+  // Optional: a renewal/payment link. Leave "" — nothing is shown.
   renewalLink: "",
   // TODO(Richard): optional. An email address for submissions (opens the
   // visitor's email app), or a form endpoint URL (e.g. Formspree) for POST.
@@ -1305,7 +1305,7 @@ Sometimes fate doesn't give you the seat you wanted. It gives you the person you
     comingSoon: false,
     asin: "B0HVR4D1CX",
     link: "https://richard-pidwell-author.piddypids.chatgpt.site/",
-    // Amazon Attribution links (Indies Unbound Website) — used for this book's Amazon UK/US pre-order buttons
+    // Amazon Attribution links (Indies Unbound Website) — used for this book's Amazon UK/US buttons
     amazonUK: "https://www.amazon.co.uk/dp/B0HVR4D1CX?maas=maas_adg_C782EC42A609F202CA5E2D450A01095E_afap_abs&ref_=aa_maas&tag=maas",
     amazonUS: "https://www.amazon.com/dp/B0HVR4D1CX?maas=maas_adg_5424A15E452ECD27728158B53CC726B0_afap_abs&ref_=aa_maas&tag=maas",
     // Garden-only wording: replaces "Coming soon" text and the Amazon button labels for this book only (new release, 18 December 2026)

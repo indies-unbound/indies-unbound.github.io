@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-25",
+  "rules": {
+    "freeParticipation": true,
+    "noEbookHosting": true,
+    "noPayments": true,
+    "noCompulsorySharing": true,
+    "noPaidPriority": true,
+    "rotation": "deterministic-daily-equal-weight"
+  },
+  "promos": [],
+  "proposedCycle": {
+    "recruitmentDays": 14,
+    "preparationDays": 3,
+    "livePromotionDays": 14,
+    "optIn": "email reply only",
+    "note": "Proposed standard cycle. No new FormSubmit form until the outstanding FormSubmit data-protection questions are resolved."
+  }
+}

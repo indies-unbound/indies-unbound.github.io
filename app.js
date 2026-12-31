@@ -10,18 +10,18 @@
   const state = { genre: "all", q: "", ku: false };
 
   /* ---------- referral tracking ---------- */
-  const REF_KEY = "iu_ref";
+  /* Current-visit referral only: the ?ref= tag is read from the URL on load and
+     kept in memory while the visitor moves between #hash views. Nothing is saved
+     to cookies, localStorage or sessionStorage. */
+  let visitRef = null;
   function initReferral() {
     const params = new URLSearchParams(location.search);
     const raw = params.get("ref");
     if (raw) {
       const slug = raw.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
-      if (slug) {
-        try { localStorage.setItem(REF_KEY, JSON.stringify({ slug, firstSeen: new Date().toISOString(), landing: location.pathname + location.hash })); } catch (e) { /* storage blocked */ }
-      }
+      if (slug) visitRef = slug;
     }
-    let ref = null;
-    try { ref = JSON.parse(localStorage.getItem(REF_KEY) || "null"); } catch (e) { ref = null; }
+    const ref = visitRef ? { slug: visitRef } : null;
     if (ref && ref.slug) {
       const name = AUTHORS[ref.slug]?.name || ref.slug.split("-").map(w => w[0]?.toUpperCase() + w.slice(1)).join(" ");
       const badge = $("#refBadge");
@@ -46,7 +46,7 @@
     const authors = new Set(BOOKS.map(b => b.author)).size;
     const open = GENRES.filter(g => !BOOKS.some(b => b.genres.includes(g.key))).length;
     $("#heroStats").innerHTML = [
-      [BOOKS.length, "Founding titles"], [GENRES.length, "Genre shelves"], [authors, authors === 1 ? "Founding author" : "Authors"],
+      [BOOKS.length, "Indie titles"], [GENRES.length, "Genre shelves"], [authors, "Authors"],
       ["£0", "For readers"]
     ].map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("") + (open ? "" : "");
   }
@@ -55,8 +55,10 @@
   const featured = BOOKS.filter(b => b.featured);
   function renderSpotlight() {
     const stage = $("#spotlightStage");
+    // Hidden carousel covers sit in the hero viewport, so native lazy-loading still fetches them.
+    // Defer their sources until the cover is current or adjacent (see setSpot).
     stage.innerHTML = featured.map((b, i) =>
-      `<a class="spot-cover" href="#book/${esc(b.slug)}" data-i="${i}" aria-label="Open ${esc(b.title)}">${coverHTML(b, "250px").replace('loading="lazy"', i < 3 ? 'loading="eager"' : 'loading="lazy"')}</a>`).join("");
+      `<a class="spot-cover" href="#book/${esc(b.slug)}" data-i="${i}" aria-label="Open ${esc(b.title)}"><picture><source type="image/webp" data-srcset="assets/covers/${esc(b.cover)}.webp"><img data-src="assets/covers/${esc(b.cover)}.jpg" alt="Cover of ${esc(b.title)} by ${esc(authorOf(b).name)}" width="600" height="900" decoding="async"></picture></a>`).join("");
     $("#spotPrev").addEventListener("click", () => { setSpot(spotIdx - 1); restartSpot(); });
     $("#spotNext").addEventListener("click", () => { setSpot(spotIdx + 1); restartSpot(); });
     $(".spotlight").addEventListener("keydown", e => {
@@ -80,10 +82,16 @@
       if (d > n / 2) d -= n; if (d < -n / 2) d += n;
       el.dataset.pos = Math.abs(d) <= 1 ? String(d) : "hidden";
       el.tabIndex = d === 0 ? 0 : -1;
+      if (Math.abs(d) <= 2) {
+        const source = el.querySelector("source[data-srcset]");
+        const img = el.querySelector("img[data-src]");
+        if (source) { source.srcset = source.getAttribute("data-srcset"); source.removeAttribute("data-srcset"); }
+        if (img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); }
+      }
     });
     $("#spotCount").textContent = `${spotIdx + 1} of ${n}`;
     const b = featured[spotIdx], g = genreOf(b.genres[0]);
-    $("#spotlightMeta").innerHTML = `<span class="tag" style="color:${g.accent}">${esc(g.name)}${b.comingSoon ? " · " + (b.statusLabel ? `<span class="status--sentence">${esc(b.statusLabel)}</span>` : "Coming soon") : ""}</span><h3>${esc(b.title)}</h3><p>${esc(b.series || b.subgenre)} · ${esc(authorOf(b).name)}</p>`;
+    $("#spotlightMeta").innerHTML = `<span class="tag" style="color:${g.accent}">${esc(g.name)}${b.comingSoon ? " · " + (b.statusLabel ? `<span class="status--sentence">${esc(b.statusLabel)}</span>` : "Coming soon") : ""}</span><h2>${esc(b.title)}</h2><p>${esc(b.series || b.subgenre)} · ${esc(authorOf(b).name)}</p>`;
   }
   function restartSpot() { clearInterval(spotTimer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) spotTimer = setInterval(() => setSpot(spotIdx + 1), 5000); }
 
@@ -104,6 +112,8 @@
 
   /* ---------- genres & shelves ---------- */
   function renderPills() {
+    const mobileGenres = $("#mobileGenres");
+    if (mobileGenres) mobileGenres.innerHTML = GENRES.map(g => '<a class="pill" href="#shelf-' + esc(g.key) + '" style="--a:' + esc(g.accent) + '">' + esc(g.name) + '</a>').join("");
     const count = k => BOOKS.filter(b => b.genres.includes(k)).length;
     $("#pills").innerHTML = `<button class="pill" role="tab" data-g="all" style="--a:var(--gold)">All Genres <span class="n">${BOOKS.length}</span></button>` +
       GENRES.map(g => `<button class="pill" role="tab" data-g="${g.key}" style="--a:${g.accent}">${esc(g.name)} <span class="n">${count(g.key) || "open"}</span></button>`).join("");
@@ -131,8 +141,8 @@
     </button>`;
   }
   const openCardHTML = (g, wide) => wide
-    ? `<a class="open-card open-card--wide" href="#join" data-claim="${g.key}"><div class="open-card__plus">+</div><div><strong>Open Indie Shelf — Claim a Founding Spot (Free Year 1)</strong><span>No ${esc(g.name.toLowerCase())} books are listed yet. Be the first name readers see on this shelf — free for Year 1, no card needed.</span><em>List your book →</em></div></a>`
-    : `<a class="open-card" href="#join" data-claim="${g.key}"><div class="open-card__plus">+</div><strong>Your book here</strong><span>Open spot on this shelf</span><em>Free Year 1 · Join →</em></a>`;
+    ? `<a class="open-card open-card--wide" href="#join" data-claim="${g.key}"><div class="open-card__plus">+</div><div><strong>Open Indie Shelf — List Your Book Free</strong><span>No ${esc(g.name.toLowerCase())} books are listed yet. Be the first name readers see on this shelf — free to list, no card needed.</span><em>List your book →</em></div></a>`
+    : `<a class="open-card" href="#join" data-claim="${g.key}"><div class="open-card__plus">+</div><strong>Your book here</strong><span>Open spot on this shelf</span><em>Free to list · Join →</em></a>`;
 
   function renderShelves() {
     $$(".pill").forEach(p => p.setAttribute("aria-selected", p.dataset.g === state.genre));
@@ -181,6 +191,7 @@
   function gcCount(vars) {
     const fire = () => {
       try {
+        try { if (localStorage.getItem("skipgc") === "t") return true; } catch (e) { /* storage blocked */ }
         if (window.goatcounter && typeof window.goatcounter.count === "function") {
           window.goatcounter.count(vars);
           return true;
@@ -220,7 +231,9 @@
   let lastFocus = null;
   const amazon = (b, tld) => `https://www.amazon.${tld}/dp/${encodeURIComponent(b.asin)}`;
   // Optional per-book Amazon Attribution overrides (amazonUK / amazonUS); otherwise built from the ASIN as before.
-  const amazonHref = (b, tld) => (tld === "co.uk" ? b.amazonUK : b.amazonUS) || amazon(b, tld);
+  // Only http(s) URLs from catalogue data may become link targets (blocks javascript:, data: and similar schemes).
+  const safeHttpUrl = u => { if (typeof u !== "string" || !u.trim()) return ""; try { const x = new URL(u.trim()); return (x.protocol === "https:" || x.protocol === "http:") ? x.href : ""; } catch (e) { return ""; } };
+  const amazonHref = (b, tld) => safeHttpUrl(tld === "co.uk" ? b.amazonUK : b.amazonUS) || amazon(b, tld);
   const defaultSampleUrl = b => `https://read.amazon.com/sample/${encodeURIComponent(b.asin)}?clientId=share`;
   function sampleHref(b) {
     if (b.sampleUrl) {
@@ -258,6 +271,8 @@
     if (picks.length) sections.push(`<section class="more"><h4>Other books on the ${esc(g.name)} shelf</h4><div class="more__row">${picks.map(x => miniHTML(x, true)).join("")}</div></section>`);
     return sections.length ? `<div class="modal__more">${sections.join("")}</div>` : "";
   }
+  // IU-01: promo artwork missing or not current for these covers; the optional artwork link stays hidden until an approved image exists.
+  const PROMO_ART_UNAVAILABLE = new Set(["the-neighbours-silence-v2"]);
   function bindMini(root) {
     $$(".mini", root).forEach(m => m.addEventListener("click", () => { location.hash = "book/" + m.dataset.slug; }));
   }
@@ -266,15 +281,15 @@
     const g = genreOf(b.genres[0]), a = authorOf(b);
     lastFocus = lastFocus || document.activeElement;
     const buy = (b.asin || (b.amazonUK && b.amazonUS))
-      ? `<a class="btn btn--amazon" href="${esc(amazonHref(b, "co.uk"))}" target="_blank" rel="noopener">${b.amazonLabelUK ? esc(b.amazonLabelUK) : "🇬🇧 Amazon UK"}</a><a class="btn btn--amazon" href="${esc(amazonHref(b, "com"))}" target="_blank" rel="noopener">${b.amazonLabelUS ? esc(b.amazonLabelUS) : "🇺🇸 Amazon US"}</a>`
-      : `<a class="btn btn--gold" href="${esc(b.link || a.website)}" target="_blank" rel="noopener">${b.comingSoon ? "Follow for release news" : "Find it on the author's site"} →</a>`;
+      ? `<a class="btn btn--amazon" href="${esc(amazonHref(b, "co.uk"))}" target="_blank" rel="noopener noreferrer">${b.amazonLabelUK ? esc(b.amazonLabelUK) : "🇬🇧 Amazon UK"}</a><a class="btn btn--amazon" href="${esc(amazonHref(b, "com"))}" target="_blank" rel="noopener noreferrer">${b.amazonLabelUS ? esc(b.amazonLabelUS) : "🇺🇸 Amazon US"}</a>`
+      : `<a class="btn btn--gold" href="${esc(safeHttpUrl(b.link) || safeHttpUrl(a.website) || "#")}" target="_blank" rel="noopener noreferrer">${b.comingSoon ? "Follow for release news" : "Find it on the author's site"} →</a>`;
     const sample = (b.asin && b.format !== "paperback" && sampleHref(b))
-      ? `<a class="btn btn--sample" href="${esc(sampleHref(b))}" target="_blank" rel="noopener">Read a sample</a>`
+      ? `<a class="btn btn--sample" href="${esc(sampleHref(b))}" target="_blank" rel="noopener noreferrer">Read a sample</a>`
       : "";
     $(".modal__panel").style.setProperty("--a", g.accent);
     $("#modalBody").innerHTML = `
       <div><div class="modal__cover">${coverHTML(b, "360px").replace('loading="lazy"', 'loading="eager"')}</div>
-        ${b.promo ? `<p class="modal__promo"><a href="assets/promos/${esc(b.cover)}.webp" target="_blank" rel="noopener">View the author's promo artwork ↗</a></p>` : ""}</div>
+        ${b.promo && !PROMO_ART_UNAVAILABLE.has(b.cover) ? `<p class="modal__promo"><a href="assets/promos/${esc(b.cover)}.webp" target="_blank" rel="noopener noreferrer">View the author's promo artwork ↗</a></p>` : ""}</div>
       <div>
         <div class="modal__genre">${b.genres.map(k => esc(genreOf(k).name)).join(" · ")}${b.subgenre ? " · " + esc(b.subgenre) : ""}</div>
         <h2 id="modalTitle">${esc(b.title)}</h2>
@@ -284,7 +299,7 @@
         ${b.contentNote ? `<p class="modal__content-note">${esc(b.contentNote)}</p>` : ""}
         <div class="modal__actions">${buy}${sample}<button class="btn btn--ghost" type="button" id="copyShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copy Share Link</button></div>
         <div class="author-spot"><div class="author-spot__avatar">${esc(a.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</div>
-          <div><h4>${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h4><p>${esc(a.bio || "")}</p><div class="author-spot__links">${a.website ? `<a href="${esc(a.website)}" target="_blank" rel="noopener">Visit ${esc(a.name.split(" ")[0])}'s website →</a>` : ""}<button type="button" id="copyAuthor">Copy author link</button></div></div></div>
+          <div><h4>${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h4><p>${esc(a.bio || "")}</p><div class="author-spot__links">${safeHttpUrl(a.website) ? `<a href="${esc(safeHttpUrl(a.website))}" target="_blank" rel="noopener noreferrer">Visit ${esc(a.name.split(" ")[0])}'s website →</a>` : ""}<button type="button" id="copyAuthor">Copy author link</button></div></div></div>
       </div>${moreHTML(b, g, a)}`;
     $("#copyShare").addEventListener("click", () => copy(shareLink(b), "Share link copied — paste it anywhere!"));
     $("#copyAuthor").addEventListener("click", () => copy(authorLink(b.author), "Author link copied — paste it anywhere!"));
@@ -316,7 +331,7 @@
             <p class="author-view__count">${n} ${n === 1 ? "book" : "books"} on Indies Unbound</p>
             <h2 id="modalTitle">${esc(a.name)}${a.founder ? ` <span class="badge badge--founder" style="vertical-align:middle">Founding author</span>` : ""}</h2>
             ${a.bio ? `<p class="author-view__bio">${esc(a.bio)}</p>` : ""}
-            <div class="modal__actions"><button class="btn btn--gold btn--sm" type="button" id="copyAuthor">Copy author link</button>${a.website ? `<a class="btn btn--ghost btn--sm" href="${esc(a.website)}" target="_blank" rel="noopener">Author's website →</a>` : ""}</div>
+            <div class="modal__actions"><button class="btn btn--gold btn--sm" type="button" id="copyAuthor">Copy author link</button>${safeHttpUrl(a.website) ? `<a class="btn btn--ghost btn--sm" href="${esc(safeHttpUrl(a.website))}" target="_blank" rel="noopener noreferrer">Author's website →</a>` : ""}</div>
           </div>
         </div>
         <div class="author-view__grid">${list.map(x => miniHTML(x, false)).join("")}</div>
@@ -339,7 +354,9 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); lastFocus = null;
   }
   function route() {
-    const h = decodeURIComponent(location.hash);
+    let h;
+    try { h = decodeURIComponent(location.hash); }
+    catch (e) { h = location.hash; } // malformed escape such as #book/%: treat as an unknown route, keep browsing available
     if (h.startsWith("#book/")) openModal(h.slice(6));
     else if (h.startsWith("#author/")) openAuthor(h.slice(8));
     else closeModal(true);
@@ -396,9 +413,10 @@
     const file = input?.files?.[0];
     if (!file) return "";
     if (file.size > MAX_COVER_BYTES) return "Please keep the cover image under 5 MB.";
-    const typeOk = !file.type || COVER_TYPE_OK[file.type];
+    // Both the file name extension and, when the browser reports one, the MIME type must be a supported image type.
+    const typeOk = !file.type || !!COVER_TYPE_OK[file.type];
     const extOk = COVER_EXT_OK.test(file.name || "");
-    if (!typeOk && !extOk) return "Please upload a PNG, JPG or WebP image.";
+    if (!typeOk || !extOk) return "Please upload a PNG, JPG or WebP image.";
     return "";
   }
   function checkCover(input) {
@@ -450,13 +468,26 @@
   /* ---------- join form ---------- */
   const ASIN_RE = /^[A-Z0-9]{10}$/i;
   const asinFrom = v => { v = v.trim(); if (ASIN_RE.test(v)) return v.toUpperCase(); const m = v.match(/\/(?:dp|gp\/product|d)\/([A-Z0-9]{10})/i); return m ? m[1].toUpperCase() : null; };
-  const amazonOk = v => { const t = v.trim(); if (!t) return false; if (ASIN_RE.test(t)) return true; try { const u = new URL(/^https?:\/\//i.test(t) ? t : "https://" + t); return /(^|\.)amazon\./i.test(u.hostname) || /^(a\.co|amzn\.(to|eu))$/i.test(u.hostname); } catch (e) { return false; } };
+  // Real Amazon storefronts only: amazon.<country TLD>, optionally with a subdomain such as www. or smile.
+  const AMAZON_HOST_RE = /^(?:[a-z0-9-]+\.)*amazon\.(?:com|co\.uk|de|fr|es|it|nl|se|pl|com\.be|ie|ca|com\.mx|com\.br|co\.jp|in|com\.au|sg|ae|sa|eg|com\.tr|cn)$/i;
+  const amazonOk = v => {
+    const t = v.trim(); if (!t) return false; if (ASIN_RE.test(t)) return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(t) && !/^https?:\/\//i.test(t)) return false; // reject javascript:, data:, ftp: etc.
+    if (/\s/.test(t)) return false;
+    try {
+      const u = new URL(/^https?:\/\//i.test(t) ? t : "https://" + t);
+      if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+      if (u.username || u.password || u.port) return false;
+      const h = u.hostname.toLowerCase();
+      return AMAZON_HOST_RE.test(h) || /^(?:www\.)?(?:a\.co|amzn\.(?:to|eu|asia))$/i.test(h);
+    } catch (e) { return false; }
+  };
   const slugify = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
 
   function initForm() {
     const form = $("#joinForm");
-    // Founding offer: Year 1 free, no card. Renewal link only shown if configured.
-    $("#payBox").innerHTML = `<p><strong style="color:var(--gold2)">Founding Authors: Free for Year 1.</strong> No card, no payment details. We're keeping it free while founding authors build reader traffic together.</p><p style="margin:0">After Year 1 it's £15/year — only if you choose to stay.${CFG.renewalLink ? ` <a href="${esc(CFG.renewalLink)}" target="_blank" rel="noopener" style="color:var(--gold)">Renewal details →</a>` : ""}</p>`;
+    // Free membership & listings, no card, no renewal fee. Renewal link only shown if configured (dormant: CFG.renewalLink is "").
+    $("#payBox").innerHTML = `<p style="margin:0"><strong style="color:var(--gold2)">Free membership &amp; listings.</strong> There is nothing to pay.${safeHttpUrl(CFG.renewalLink) ? ` <a href="${esc(safeHttpUrl(CFG.renewalLink))}" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Renewal details →</a>` : ""}</p>`;
     const updateShare = () => { const n = slugify($("#f-author").value) || "your-name"; $("#shareExample").textContent = `${baseUrl()}?ref=${n}`; };
     updateShare(); $("#f-author").addEventListener("input", updateShare);
     $("#f-blurb").addEventListener("input", e => $("#blurbCount").textContent = `${e.target.value.length} / 3000`);
@@ -650,5 +681,101 @@
 
   /* ---------- boot ---------- */
   $("#year").textContent = new Date().getFullYear();
-  initReferral(); renderStats(); renderSpotlight(); renderNewShelf(); renderPills(); renderShelves(); initFilters(); initForm(); initUpdateForm(); initSubmittedBanner(); initModal();
+  initPrivacy();
+  initReferral(); renderStats(); renderSpotlight(); renderNewShelf(); initCommunitySpotlight(); renderPills(); renderShelves(); initFilters(); initForm(); initUpdateForm(); initSubmittedBanner(); initModal();
+
+
+  /* ---------- Community Spotlight (monthly winner, displayed in listed order) ---------- */
+  function initCommunitySpotlight() {
+    const sec = $("#communitySpotlight");
+    const grid = $("#communitySpotlightGrid");
+    if (!sec || !grid) return;
+    const bookMap = new Map(BOOKS.map(b => [b.slug, b]));
+    fetch("spotlight.json?v=20261231-spotlight-v3")
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(data => {
+        const host = location.hostname;
+        const localPreview = host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]";
+        const raw = Array.isArray(data.entries) ? data.entries : [];
+        const visible = (!localPreview && data.isDemoPlaceholder) ? [] : raw.filter(e => localPreview || !e.isDemoPlaceholder);
+        const items = visible.map(e => ({ entry: e, book: bookMap.get(e.bookSlug) })).filter(x => x.book);
+        if (!items.length) {
+          // No winner yet: show the section's existing explanation (first competition start date to be announced) with an empty grid.
+          grid.innerHTML = "";
+          sec.hidden = false;
+          if (location.hash === "#communitySpotlight") sec.scrollIntoView({ block: "start" });
+          return;
+        }
+        grid.innerHTML = items.map(({ entry, book }) => {
+          const author = AUTHORS[book.author];
+          const authorName = author ? author.name : book.author;
+          return `<a class="community-spot__card" href="#book/${esc(book.slug)}">
+            <div class="community-spot__cover">
+              <picture>
+                <source srcset="assets/covers/${esc(book.cover)}.webp" type="image/webp">
+                <img src="assets/covers/${esc(book.cover)}.jpg" alt="Cover of ${esc(book.title)}" width="600" height="900" loading="lazy" decoding="async">
+              </picture>
+              ${book.ku ? '<span class="community-spot__ku">Kindle+</span>' : ""}
+            </div>
+            <div class="community-spot__body">
+              <p class="community-spot__badge">${esc(entry.badge || "Community Pick")}</p>
+              <h3>${esc(book.title)}</h3>
+              <p class="community-spot__author">${esc(authorName)}</p>
+              <p class="community-spot__note">${esc(entry.blurbNote || "")}</p>
+              <span class="community-spot__link" aria-hidden="true">Explore the book →</span>
+            </div>
+          </a>`;
+        }).join("");
+        sec.hidden = false;
+      })
+      .catch(() => { /* keep section hidden if unavailable */ });
+  }
+
+  /* ---------- privacy notice + GoatCounter opt-out ---------- */
+  function gcOptedOut() { try { return localStorage.getItem("skipgc") === "t"; } catch (e) { return false; } }
+  function initPrivacy() {
+    const box = $("#privacyModal");
+    if (!box) return;
+    const status = $("#gcStatus"), btn = $("#gcToggle");
+    let opener = null;
+    const render = () => {
+      const off = gcOptedOut();
+      status.textContent = off ? "Statistics: Off" : "Statistics: On";
+      btn.textContent = off ? "Turn statistics back on" : "Opt out of statistics";
+      btn.setAttribute("aria-pressed", off ? "true" : "false");
+    };
+    const open = from => {
+      opener = from || document.activeElement;
+      render();
+      box.hidden = false; document.body.classList.add("modal-open");
+      box.querySelector(".modal__close").focus();
+    };
+    const close = () => {
+      if (box.hidden) return;
+      box.hidden = true;
+      if ($("#modal").hidden) document.body.classList.remove("modal-open");
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    };
+    $$(".js-privacy").forEach(a => a.addEventListener("click", e => { e.preventDefault(); open(a); }));
+    box.addEventListener("click", e => { if (e.target.closest("[data-privacy-close]")) close(); });
+    document.addEventListener("keydown", e => {
+      if (box.hidden) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key === "Tab") {
+        const f = $$('button, a[href], [tabindex]:not([tabindex="-1"])', box).filter(x => !x.disabled && x.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    btn.addEventListener("click", () => {
+      try {
+        if (gcOptedOut()) localStorage.removeItem("skipgc");
+        else localStorage.setItem("skipgc", "t");
+      } catch (e) { /* storage blocked */ }
+      render();
+    });
+    if (location.hash === "#privacy") open(null);
+  }
 })();

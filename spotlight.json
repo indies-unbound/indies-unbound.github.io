@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-25",
+  "policy": "opt-in-monthly-winner",
+  "note": "New for 2027: the Indies Unbound Community Spotlight. We'll count visits that arrive through each author's personal Indies Unbound sharing links. The author who generates the most eligible visits during the monthly competition will receive additional visibility in our homepage Community Spotlight the following month. Share your links as often as you like. We count visits rather than individual readers and will take reasonable steps to exclude artificial traffic. Participation is entirely free, completely optional and will never affect your existing book listings. The first competition's start date will be announced. No author has won yet.",
+  "entries": [],
+  "eligibility": {
+    "optInOnly": true,
+    "freeParticipation": true,
+    "noCompulsorySharing": true,
+    "noMinimumClicksOrFollowers": true,
+    "noPaidPriority": true,
+    "selection": "The author who generates the most eligible visits through their personal Indies Unbound sharing links during the monthly competition",
+    "display": "Homepage Community Spotlight section for the following month",
+    "affectsListings": false,
+    "neverRewarded": [
+      "Clicks on Amazon product links",
+      "Kindle+ page reads",
+      "Reviews or ratings",
+      "Follower counts"
+    ]
+  }
+}

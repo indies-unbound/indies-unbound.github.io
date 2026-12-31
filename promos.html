@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-fFPEJc3XkERHSr7enCDHB6rTWdr88+fFyAmDssykhfo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://indies-unbound.goatcounter.com; font-src 'self'; connect-src 'self' https://indies-unbound.goatcounter.com; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Indie Book Promos &amp; Events — Indies Unbound</title>
+<meta name="description" content="Browse free genre and seasonal indie book showcases on Indies Unbound. Discover independent books on Amazon UK, Amazon US and Kindle+ with no sign-up required.">
+<link rel="canonical" href="https://indies-unbound.github.io/promos.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indies-unbound.github.io/promos.html">
+<meta property="og:site_name" content="Indies Unbound">
+<meta property="og:title" content="Free Indie Book Promos &amp; Events — Indies Unbound">
+<meta property="og:description" content="Genre-specific and seasonal indie book showcases. Free for readers to browse and free for indie authors to join — direct Amazon and Kindle+ links only.">
+<meta property="og:image" content="https://indies-unbound.github.io/assets/og-card-v3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Indie Book Promos &amp; Events — Indies Unbound">
+<meta name="twitter:description" content="Genre-specific and seasonal indie book showcases. Free for readers and free for indie authors.">
+<meta name="twitter:image" content="https://indies-unbound.github.io/assets/og-card-v3.jpg">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Cpath d='M18 46V18h6v28zm11 0V18h6v28zm11 0 4-28 6 1-4 28z' fill='%23e8b86d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=20261231-refurb">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Free Indie Book Promos & Events — Indies Unbound",
+  "url": "https://indies-unbound.github.io/promos.html",
+  "description": "Free genre-specific and seasonal independent book promotions on Indies Unbound. Direct Amazon UK, Amazon US and Kindle+ discovery links with no ebook hosting, no membership fees and no paid placement.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Indies Unbound",
+    "url": "https://indies-unbound.github.io/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Indies Unbound home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand__word">Indies <em>Unbound</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html#genres">Genre Shelves</a>
+      <a href="promos.html" aria-current="page" style="color:var(--gold2)">Book Promos</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="index.html#join" class="nav__join">For Authors</a>
+    </nav>
+    <div class="nav__tools">
+      <label class="ku-toggle" title="Show only Kindle+ books">
+        <input type="checkbox" id="promoKuToggle">
+        <span class="ku-toggle__track"><span class="ku-toggle__thumb"></span></span>
+        <span class="ku-toggle__label">Kindle+ only</span>
+      </label>
+    </div>
+  </div>
+</header>
+<nav class="path-bar" aria-label="Reader and author areas">
+  <a href="readers.html">I'm a Reader</a>
+  <a href="authors.html">I'm an Author</a>
+</nav>
+
+<main id="main" class="promo-main">
+  <section class="promo-hero">
+    <div class="promo-hero__inner">
+      <p class="eyebrow"><span class="dot"></span> Free Community Book Showcases</p>
+      <h1>Genre &amp; seasonal indie book promos.</h1>
+      <p class="lede">Hand-grouped indie reads arranged by mood and season. Every book rotates fairly each day and links straight to Amazon UK, Amazon US and Kindle+ — free to browse, with no sign-up and no paid priority.</p>
+      <div class="promo-ref-banner" id="promoRefBanner" hidden></div>
+    </div>
+  </section>
+
+  <section class="promo-events" aria-label="Promotional events">
+    <div class="promo-tabs" id="promoTabs" role="tablist" aria-label="Choose a book promotion"></div>
+    <div id="promoActivePanel"></div>
+  </section>
+
+  <section class="promo-authors" id="author-tools" aria-labelledby="promoAuthorTitle">
+    <details class="promo-share-box">
+      <summary class="promo-share-box__summary">
+        <span id="promoAuthorTitle">For participating authors: Free participation &amp; personal share link</span>
+      </summary>
+      <div class="promo-share-box__body">
+        <p>Community promotions are <strong>100% free</strong> for listed Indies Unbound authors — no ebook hosting, no fees, no paid priority slots, and <strong>no compulsory sharing</strong>. Books rotate in an equal-weight daily order so every author gets fair visibility.</p>
+        <p>If you'd like to share a showcase with your readers whenever it suits you, pick your event and name below to copy your personal link (visits are counted in aggregate only, with no cookies):</p>
+        <div class="promo-share-controls">
+          <label class="field">
+            <span>Event</span>
+            <select id="sharePromoSelect"></select>
+          </label>
+          <label class="field">
+            <span>Author</span>
+            <select id="shareAuthorSelect"></select>
+          </label>
+        </div>
+        <div class="promo-share-output">
+          <code id="shareLinkOut"></code>
+          <button type="button" class="btn btn--gold btn--sm" id="copyPromoShareBtn">Copy share link</button>
+        </div>
+        <p class="promo-share-note">Not in an upcoming showcase yet? <a href="index.html#join">List your book free</a> on Indies Unbound or reply to any author update email to join the next genre event.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand__word">Indies <em>Unbound</em></span></a>
+      <p class="footer__note">A community-powered indie bookshop. Permanent free membership &amp; listings for indie authors; free for readers to browse. Amazon links go straight to the author's listing. <a href="#privacy" class="js-privacy footer__privacy">Privacy</a></p>
+    </div>
+    <div class="footer__links">
+      <a href="index.html#genres">Genre Shelves</a>
+      <a href="promos.html">Book Promos</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#join">For Authors</a>
+      <a href="readers.html">I'm a Reader</a>
+      <a href="authors.html">I'm an Author</a>
+      <a href="https://www.facebook.com/groups/indiesunbound/" target="_blank" rel="noopener noreferrer">Facebook Group</a>
+    </div>
+  </div>
+  <p class="footer__copy">© <span id="year"></span> Indies Unbound · Books &amp; covers © their authors.</p>
+</footer>
+
+<!-- PRIVACY NOTICE -->
+<div class="modal privacy-modal" id="privacyModal" hidden>
+  <div class="modal__backdrop" data-privacy-close></div>
+  <div class="modal__panel privacy-modal__panel" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <button class="modal__close" data-privacy-close aria-label="Close privacy notice">✕</button>
+    <div class="privacy-modal__body">
+      <p class="eyebrow">Privacy</p>
+      <h2 id="privacyTitle">Privacy at Indies Unbound</h2>
+      <h3>Readers</h3>
+      <p>Indies Unbound is free to browse, with no sign-up and no ads. We don't use cookies.</p>
+      <p><strong>Visit statistics.</strong> We use GoatCounter, a privacy-friendly statistics service, to count page views, promo views and Amazon clicks in aggregate so we can improve the site and share summary figures with authors. GoatCounter doesn't use cookies and doesn't store your IP address or full browser details. We rely on the UK rules that allow cookieless statistics without consent where there is a simple way to opt out (in force since 5 February 2026). You can opt out below; your choice is remembered in this browser only.</p>
+      <div class="privacy-stats">
+        <span id="gcStatus" role="status" aria-live="polite">Statistics: On</span>
+        <button type="button" class="btn btn--sm btn--ghost" id="gcToggle" aria-pressed="false">Opt out of statistics</button>
+      </div>
+      <p><strong>Author share links.</strong> For Community Spotlight, we use GoatCounter to count visits that arrive through a link tagged with a valid author tag (<code>?ref=</code>). Each author is counted once per browser tab, as a visit rather than an individual reader. To avoid double counting, the tab keeps a temporary list of already counted author tags in session storage (sessionStorage), which is cleared when the tab closes. No cookies are used. If you opt out of statistics using the button above, no author referral statistics are sent and no author referral data is stored.</p>
+      <h3>Amazon and Facebook</h3>
+      <p>Links to Amazon and Facebook take you to those sites, which have their own privacy policies.</p>
+    </div>
+  </div>
+</div>
+
+<script src="books.js?v=20261231-refurb"></script>
+<script src="promos.js?v=20261231-refurb"></script>
+<script src="referral.js?v=20261231-refurb"></script>
+<script data-goatcounter="https://indies-unbound.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
