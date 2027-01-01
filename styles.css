@@ -719,3 +719,7 @@ section{position:relative;z-index:2}
   .editor-shelf__panel{padding:18px 12px}
   .editor-shelf .section-head{margin-bottom:14px}
 }
+
+/* Static book page link inside the book pop-up (SEO pages, Jan 2027) */
+.modal__actions .bp-view-page{align-self:center;font-size:.88rem;font-weight:600;color:var(--gold);text-decoration:none;padding:6px 4px}
+.modal__actions .bp-view-page:hover{text-decoration:underline}
